@@ -80,6 +80,7 @@ h2{font-size:clamp(44px,7vw,112px)}
 .hero-in{position:relative;z-index:3;width:100%}
 .hero h1{font-size:clamp(52px,min(12vw,16vh),190px)}
 .hero h1 .l{display:block;overflow:hidden}
+.hero h1 .l:nth-child(3){padding-top:.14em;margin-top:-.04em}
 .hero h1 .l span{display:block;transform:translateY(110%);transition:transform 1.4s var(--ease)}
 .hero.in h1 .l span{transform:none}
 .hero.in h1 .l:nth-child(2) span{transition-delay:.12s}
@@ -264,9 +265,9 @@ footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
   <section class="hero" id="hero">
     <canvas id="gl" aria-hidden="true"></canvas>
         <div class="hero-in">
-      <h1><span class="l"><span>Des sites</span></span><span class="l"><span>et des pubs</span></span><span class="l"><span>qui font vendre.</span></span></h1>
+      <h1><span class="l"><span>Votre produit,</span></span><span class="l"><span>en haute</span></span><span class="l"><span>fréquence.</span></span></h1>
       <div class="hero-row">
-        <p>Haute Vibe est une nouvelle agence de communication fondée par deux associés. Nous créons votre site web et les publicités de vos produits pour TikTok et Instagram, du concept au montage.</p>
+        <p>Sites web, pubs TikTok et Instagram : on crée tout ce qui fait passer votre produit de «&nbsp;jamais vu&nbsp;» à «&nbsp;je le veux&nbsp;».</p>
         <div class="ctas">
           <a href="#showreel" class="pill fill mag" data-cursor="Lecture">Voir le showreel</a>
           <a href="#contact" class="pill mag">Lancer mon projet</a>
@@ -366,7 +367,7 @@ footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
 
   <section class="band cta" id="contact">
     <div class="wrap">
-      <h2>Lançons<br>votre produit.</h2>
+      <h2>Votre produit<br>mérite son moment.</h2>
       <div class="cgrid">
         <div class="info">
           <p>Parlez-nous de votre produit et de vos envies. Nous revenons vers vous avec une première idée de site ou de pub.</p>
@@ -558,9 +559,9 @@ const SCENES = [
     const per = 2.4, ph0 = (t % per) / per;
     { const bgc = [[PUR, TEAL], [TEAL, LAV], [LAV, PUR], [PUR, ACC]][Math.floor(t / per) % 4], gg = c.createLinearGradient(px, py, px + pw, py + ph); gg.addColorStop(0, bgc[0]); gg.addColorStop(1, bgc[1]); c.fillStyle = gg; c.fillRect(px, py, pw, ph);
       c.globalAlpha = .55; c.fillStyle = vgrad(c, px, py, px + pw, py + ph, t); blob(c, px + pw * (.5 + .15 * Math.sin(t * .7)), py + ph * .38, pw * .42, t, 2); c.fill(); c.globalAlpha = 1;
-      const W4 = ['ÇA', 'VA', 'TE', 'PLAIRE'], wi = Math.floor(ph0 * 5), q = (ph0 * 5) % 1;
+      const W4 = ['VU', 'SUR', 'TIKTOK'], wi = Math.floor(ph0 * 4), q = (ph0 * 4) % 1;
       c.textAlign = 'center'; c.textBaseline = 'middle';
-      W4.forEach((w, j) => { if (j > wi) return; const sc = j === wi ? .6 + .4 * ez(q * 2.5) + .08 * Math.sin(Math.min(1, q * 2.5) * Math.PI) : 1, fs = pw * (j === 3 ? .19 : .22) * sc; c.font = `${fs}px Anton, Impact, sans-serif`; c.fillStyle = j === 3 ? LIME : INK; c.fillText(w, px + pw / 2, py + ph * (.17 + j * .125)); }); }
+      W4.forEach((w, j) => { if (j > wi) return; const sc = j === wi ? .6 + .4 * ez(q * 2.5) + .08 * Math.sin(Math.min(1, q * 2.5) * Math.PI) : 1, fs = pw * (j === 2 ? .24 : .26) * sc; c.font = `${fs}px Anton, Impact, sans-serif`; c.fillStyle = j === 2 ? LIME : INK; c.fillText(w, px + pw / 2, py + ph * (.18 + j * .14)); }); }
     for (let j = 0; j < 3; j++) { const q = ((t * .45) + j / 3) % 1, by1 = py + ph * (.74 - q * .3), bw1 = pw * [.5, .42, .56][j]; c.globalAlpha = Math.min(1, (1 - q) * 3, q * 6); c.fillStyle = 'rgba(242,238,247,.92)'; rr(c, px + pw * .06, by1, bw1, ph * .04, ph * .02); c.fill(); c.fillStyle = [ACC, LAV, LIME][j]; c.beginPath(); c.arc(px + pw * .06 + ph * .02, by1 + ph * .02, ph * .012, 0, 7); c.fill(); c.fillStyle = BK; c.font = `700 ${Math.max(8, Math.round(pw * .038))}px Manrope, sans-serif`; c.textAlign = 'left'; c.fillText(['Je le veux !', 'Lien stp', 'Trop beau 😍'][j], px + pw * .06 + ph * .04, by1 + ph * .021); } c.globalAlpha = 1;
     const sh = c.createLinearGradient(0, py + ph * .55, 0, py + ph); sh.addColorStop(0, 'rgba(13,6,20,0)'); sh.addColorStop(1, 'rgba(13,6,20,.85)'); c.fillStyle = sh; c.fillRect(px, py + ph * .55, pw, ph * .45);
     const tp = c.createLinearGradient(0, py, 0, py + ph * .14); tp.addColorStop(0, 'rgba(13,6,20,.6)'); tp.addColorStop(1, 'rgba(13,6,20,0)'); c.fillStyle = tp; c.fillRect(px, py, pw, ph * .14);
