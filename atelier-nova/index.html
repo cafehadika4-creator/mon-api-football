@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atelier Nova — Sites &amp; pubs</title>
-<meta name="description" content="Atelier Nova, agence de communication : création de sites web et de publicités produit pour TikTok et Instagram.">
+<title>Haute Vibe — Agence</title>
+<meta name="description" content="Haute Vibe, agence de communication : création de sites web et de publicités produit pour TikTok et Instagram.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%230d0614'/%3E%3Cpath d='M6 26c4-10 7-10 10 0s7 10 10 0 7-10 10 0' fill='none' stroke='%2300e1d1' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -53,7 +54,9 @@ h2{font-size:clamp(44px,7vw,112px)}
 .nav{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px var(--pad);mix-blend-mode:difference;transition:transform .5s var(--ease)}
 .nav.hide{transform:translateY(-110%)}
 .logo{font-family:Anton,sans-serif;font-size:24px;text-transform:uppercase;display:flex;align-items:center;gap:10px}
-.logo i{width:12px;height:12px;border-radius:50%;background:conic-gradient(var(--acc),var(--lav),var(--lime),var(--acc))}
+.mk{width:1.5em;height:1em;flex:none;overflow:visible}
+.wv{fill:none;stroke:url(#vibe);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:14 6;animation:vibe 1.6s linear infinite}
+@keyframes vibe{to{stroke-dashoffset:-40}}
 .links{display:flex;gap:28px;font-size:15px}
 .links a{position:relative}
 .links a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
@@ -192,7 +195,7 @@ textarea{resize:vertical;min-height:110px}
 footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
 .fgrid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
 .fgrid .logo{color:var(--ink);font-size:clamp(56px,11vw,180px);line-height:.9}
-.fgrid .logo i{width:.18em;height:.18em}
+.fgrid .logo .wv{stroke-width:4}
 .flinks{display:flex;gap:24px;flex-wrap:wrap}
 .flinks a:hover{color:var(--acc)}
 .legal{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
@@ -218,7 +221,7 @@ footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
   .nav .pill{display:none}
 }
 @media (prefers-reduced-motion:reduce){
-  .grain,.mq-track,.rec i{animation:none}
+  .grain,.mq-track,.rec i,.wv{animation:none}
   .hero h1 .l span,.hero-row{transition:none}
 }
 </style>
@@ -227,13 +230,14 @@ footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
 
 <div id="loader" aria-hidden="true">
   <div class="bar top"></div><div class="bar bot"></div>
-  <div class="lc"><span id="lc">0</span><small>Atelier Nova — moteur, ça tourne</small></div>
+  <div class="lc"><span id="lc">0</span><small>Haute Vibe — on monte le son</small></div>
 </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="vibe" x1="0" x2="1"><stop offset="0" stop-color="#00e1d1"/><stop offset=".5" stop-color="#9a6caa"/><stop offset="1" stop-color="#7eac01"/></linearGradient></defs></svg>
 <div class="grain" aria-hidden="true"></div>
 <div class="cursor" id="cur" aria-hidden="true"><span id="curtxt"></span></div>
 
 <header class="nav" id="nav">
-  <a href="#top" class="logo"><i></i>Atelier Nova</a>
+  <a href="#top" class="logo" aria-label="Haute Vibe, retour en haut"><svg class="mk" viewBox="0 0 48 32" aria-hidden="true"><path class="wv" d="M3 18c5-12 9-12 13 0s8 12 13 0 9-12 13 0 4 6 4 6"/></svg><span>Haute Vibe</span></a>
   <nav class="links" aria-label="Navigation principale">
     <a href="#showreel">Showreel</a><a href="#expertises">Services</a><a href="#formats">Formats</a><a href="#methode">Méthode</a>
   </nav>
@@ -247,7 +251,7 @@ footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
     <div class="hero-in">
       <h1><span class="l"><span>Des sites</span></span><span class="l"><span>et des pubs</span></span><span class="l"><span>qui font vendre.</span></span></h1>
       <div class="hero-row">
-        <p>Atelier Nova est une nouvelle agence de communication. Nous créons votre site web et les publicités de vos produits pour TikTok et Instagram, du concept au montage.</p>
+        <p>Haute Vibe est une nouvelle agence de communication fondée par deux associés. Nous créons votre site web et les publicités de vos produits pour TikTok et Instagram, du concept au montage.</p>
         <div class="ctas">
           <a href="#showreel" class="pill fill mag" data-cursor="Lecture">Voir le showreel</a>
           <a href="#contact" class="pill mag">Lancer mon projet</a>
@@ -338,7 +342,7 @@ footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
       <div class="cgrid">
         <div class="info">
           <p>Parlez-nous de votre produit et de vos envies. Nous revenons vers vous avec une première idée de site ou de pub.</p>
-          <span>bonjour@ateliernova.fr</span>
+          <span>bonjour@hautevibe.fr</span>
           <span>+33 1 23 45 67 89</span>
           <span>Paris &amp; à distance</span>
         </div>
@@ -362,10 +366,10 @@ footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
 
 <footer>
   <div class="fgrid">
-    <a href="#top" class="logo"><i></i>Atelier Nova</a>
+    <a href="#top" class="logo" aria-label="Haute Vibe, retour en haut"><svg class="mk" viewBox="0 0 48 32" aria-hidden="true"><path class="wv" d="M3 18c5-12 9-12 13 0s8 12 13 0 9-12 13 0 4 6 4 6"/></svg><span>Haute Vibe</span></a>
     <div class="flinks"><a href="#">TikTok</a><a href="#">Instagram</a><a href="#">LinkedIn</a></div>
   </div>
-  <div class="legal"><span>© <span id="yr">2026</span> Atelier Nova. Tous droits réservés.</span><span><a href="#">Mentions légales</a> · <a href="#">Confidentialité</a></span></div>
+  <div class="legal"><span>© <span id="yr">2026</span> Haute Vibe. Tous droits réservés.</span><span><a href="#">Mentions légales</a> · <a href="#">Confidentialité</a></span></div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -669,8 +673,8 @@ form.addEventListener('submit', e => {
   if (bad) { fnote.textContent = 'Il manque votre nom, un e-mail valide ou votre message.'; bad[0].focus(); return; }
   const subject = `Projet — ${f.besoin.value}${f.societe.value.trim() ? ' — ' + f.societe.value.trim() : ''}`;
   const body = `Nom : ${f.nom.value.trim()}\nE-mail : ${f.email.value.trim()}\nMarque : ${f.societe.value.trim() || '—'}\nBesoin : ${f.besoin.value}\n\n${f.message.value.trim()}`;
-  fnote.textContent = `Merci ${f.nom.value.trim()}. Votre messagerie va s'ouvrir avec le message prêt. Si rien ne s'ouvre, écrivez-nous à bonjour@ateliernova.fr.`;
-  try { location.href = `mailto:bonjour@ateliernova.fr?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`; } catch (err) {}
+  fnote.textContent = `Merci ${f.nom.value.trim()}. Votre messagerie va s'ouvrir avec le message prêt. Si rien ne s'ouvre, écrivez-nous à bonjour@hautevibe.fr.`;
+  try { location.href = `mailto:bonjour@hautevibe.fr?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`; } catch (err) {}
 });
 form.querySelectorAll('input,textarea').forEach(el => el.addEventListener('input', () => { el.classList.remove('invalid'); el.removeAttribute('aria-invalid'); }));
 }
