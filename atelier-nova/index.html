@@ -126,6 +126,23 @@ h2{font-size:clamp(44px,7vw,112px)}
 .panel:nth-child(3) .tags li{border-color:rgba(126,172,1,.6)}
 .panel:nth-child(4) .tags li{border-color:rgba(119,213,215,.5)}
 
+/* Galerie */
+.gal{padding-left:0;padding-right:0}
+.gal .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px;padding:0 var(--pad)}
+.gal .wrap{padding:0 var(--pad);max-width:none}
+.gtrack{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:8px var(--pad) 24px;scrollbar-width:none}
+.gtrack::-webkit-scrollbar{display:none}
+.gcard{flex:0 0 min(78vw,420px);scroll-snap-align:start;position:relative;border-radius:18px;overflow:hidden;background:var(--bg2);aspect-ratio:4/5;transition:transform .6s var(--ease)}
+.gcard img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02);transition:transform 1.2s var(--ease)}
+.gcard:hover img{transform:scale(1.1)}
+.gcard figcaption{position:absolute;left:0;right:0;bottom:0;padding:48px 22px 20px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;background:linear-gradient(transparent,rgba(13,6,20,.85))}
+.gcard b{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:30px;line-height:1}
+.gcard span{font-size:14px;color:var(--aqua);text-align:right}
+.gfoot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.gnav{display:flex;gap:10px}
+.gnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);font-size:18px;transition:background .3s,color .3s,border-color .3s}
+.gnav button:hover{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+
 /* Formats */
 .work .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
 .rows{list-style:none;border-top:1px solid var(--line)}
@@ -238,7 +255,7 @@ footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
 <header class="nav" id="nav">
   <a href="#top" class="logo" aria-label="Haute Vibe, retour en haut"><svg class="mk" viewBox="0 0 48 32" aria-hidden="true"><path class="wv" d="M3 18c5-12 9-12 13 0s8 12 13 0 9-12 13 0 4 6 4 6"/></svg><span>Haute Vibe</span></a>
   <nav class="links" aria-label="Navigation principale">
-    <a href="#showreel">Showreel</a><a href="#expertises">Services</a><a href="#formats">Formats</a><a href="#methode">Méthode</a>
+    <a href="#showreel">Showreel</a><a href="#expertises">Services</a><a href="#visuels">Visuels</a><a href="#formats">Formats</a><a href="#methode">Méthode</a>
   </nav>
   <a href="#contact" class="pill mag">Parlons projet</a>
 </header>
@@ -290,6 +307,20 @@ footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
       <article class="panel"><canvas data-scene="2" aria-hidden="true"></canvas><div class="pmeta"><h3>Pubs Instagram</h3><p>Reels, stories et carrousels pour montrer vos produits sous leur meilleur angle et faire revenir vos abonnés.</p><ul class="tags"><li>Reels</li><li>Stories</li><li>Carrousels</li></ul></div></article>
       <article class="panel"><canvas data-scene="3" aria-hidden="true"></canvas><div class="pmeta"><h3>Visuels &amp; motion produit</h3><p>Packshots, animations et vidéos produit qui servent partout : sur le site, en pub et sur vos réseaux.</p><ul class="tags"><li>Packshot</li><li>Motion design</li><li>Vidéo 4K</li></ul></div></article>
     </div>
+  </section>
+
+  <section class="band gal" id="visuels">
+    <div class="wrap">
+      <div class="head"><h2>Des produits<br>qui donnent envie.</h2><p class="lead">Lumière, matière, couleur : chaque visuel est pensé pour arrêter le regard, puis faire cliquer.</p></div>
+    </div>
+    <div class="gtrack" id="gtrack">
+      <figure class="gcard" data-cursor="Zoom"><img src="img/parfum.jpg" alt="Flacon de parfum en verre dépoli sur fond turquoise et violet" loading="lazy" width="1080" height="1080"><figcaption><b>Parfum</b><span>Packshot &amp; vidéo produit</span></figcaption></figure>
+      <figure class="gcard" data-cursor="Zoom"><img src="img/sneaker.jpg" alt="Sneaker blanche sans logo en lévitation" loading="lazy" width="1080" height="1080"><figcaption><b>Sneaker</b><span>Pub TikTok</span></figcaption></figure>
+      <figure class="gcard" data-cursor="Zoom"><img src="img/serum.jpg" alt="Flacon de sérum avec pipette" loading="lazy" width="1080" height="1080"><figcaption><b>Sérum</b><span>Reels Instagram</span></figcaption></figure>
+      <figure class="gcard" data-cursor="Zoom"><img src="img/ecouteurs.jpg" alt="Écouteurs sans fil blancs et leur boîtier" loading="lazy" width="1080" height="1080"><figcaption><b>Écouteurs</b><span>Boutique en ligne</span></figcaption></figure>
+      <figure class="gcard" data-cursor="Zoom"><img src="img/montre.jpg" alt="Montre minimaliste au cadran dégradé" loading="lazy" width="1080" height="1080"><figcaption><b>Montre</b><span>Campagne Instagram</span></figcaption></figure>
+    </div>
+    <div class="wrap gfoot"><p class="note">Visuels d'exemple sans marque, créés pour la maquette.</p><div class="gnav"><button type="button" id="gprev" aria-label="Visuel précédent">←</button><button type="button" id="gnext" aria-label="Visuel suivant">→</button></div></div>
   </section>
 
   <section class="band work" id="formats">
@@ -470,6 +501,14 @@ function wave(c, x, y, w, amp, t, lw, col) {
   for (let i = 0; i <= 64; i++) { const k = i / 64, yy = y + Math.sin(k * Math.PI * 4 - t * 3) * amp * (.6 + .4 * Math.sin(t * 1.3 + k * 3)); if (i) c.lineTo(x + k * w, yy); else c.moveTo(x + k * w, yy); }
   c.stroke();
 }
+const PH = ['parfum', 'sneaker', 'serum', 'ecouteurs', 'montre'].map(n => { const im = new Image(); im.decoding = 'async'; im.src = `img/${n}.jpg`; return im; });
+const ready = im => im.complete && im.naturalWidth > 0;
+function photo(c, im, x, y, w, h, r, z, ox) {
+  if (!ready(im)) return false;
+  const s = Math.max(w / im.naturalWidth, h / im.naturalHeight) * (z || 1), dw = im.naturalWidth * s, dh = im.naturalHeight * s;
+  c.save(); rr(c, x, y, w, h, r || 0); c.clip(); c.drawImage(im, x + (w - dw) / 2 + (ox || 0) * w, y + (h - dh) / 2, dw, dh); c.restore(); return true;
+}
+const pick = (t, per) => PH[Math.floor(t / per) % PH.length];
 function title(c, W, H, s, u) {
   const fs = Math.round(H * .095); s = s.toUpperCase();
   c.font = `${fs}px Anton, Impact, sans-serif`; c.textAlign = 'left'; c.textBaseline = 'middle';
@@ -496,9 +535,10 @@ const SCENES = [
     c.fillStyle = '#9c90aa'; c.fillRect(ix, top + bh * .31, iw * .38 * k(1.6), bh * .025); c.fillRect(ix, top + bh * .35, iw * .3 * k(1.7), bh * .025);
     c.fillStyle = ACC; rr(c, ix, top + bh * .41, iw * .16 * k(2), bh * .07, bh * .035); c.fill();
     const hg = c.createLinearGradient(ix + iw * .5, top, ix + iw, top + bh * .45); hg.addColorStop(0, ACC); hg.addColorStop(.5, LAV); hg.addColorStop(1, LIME);
-    c.save(); c.globalAlpha = k(2.4); c.fillStyle = hg; rr(c, ix + iw * .52, top + bh * .08, iw * .48, bh * .42, bw * .015); c.fill();
-    wave(c, ix + iw * .57, top + bh * .29, iw * .38, bh * .07, t, Math.max(3, bh * .022), INK); c.restore();
-    for (let i = 0; i < 3; i++) { const kk = k(3 + i * .4); c.fillStyle = ['#e9e3f0', '#e4f6f6', '#eef3df'][i]; rr(c, ix + i * iw * .34, top + bh * .58 + (1 - kk) * bh * .1, iw * .31, bh * .2, bw * .012); c.save(); c.globalAlpha = kk; c.fill(); c.restore(); }
+    c.save(); c.globalAlpha = k(2.4);
+    if (!photo(c, PH[1], ix + iw * .52, top + bh * .08, iw * .48, bh * .42, bw * .015, 1.05 + .05 * Math.sin(t * .8))) { c.fillStyle = hg; rr(c, ix + iw * .52, top + bh * .08, iw * .48, bh * .42, bw * .015); c.fill(); }
+    c.restore();
+    for (let i = 0; i < 3; i++) { const kk = k(3 + i * .4), cx0 = ix + i * iw * .34, cy0 = top + bh * .58 + (1 - kk) * bh * .1; c.save(); c.globalAlpha = kk; if (!photo(c, PH[[0, 2, 4][i]], cx0, cy0, iw * .31, bh * .2, bw * .012, 1.2)) { c.fillStyle = ['#e9e3f0', '#e4f6f6', '#eef3df'][i]; rr(c, cx0, cy0, iw * .31, bh * .2, bw * .012); c.fill(); } c.restore(); }
     const cxp = ix + iw * .08 + Math.sin(p * Math.PI) * iw * .05, cyp = top + bh * .445 + (1 - ez(p * 3)) * bh * .3;
     if (p > .5 && p < .62) { c.strokeStyle = LIME; c.lineWidth = 3; c.beginPath(); c.arc(cxp, cyp, (p - .5) * bh * 1.2, 0, 7); c.stroke(); }
     c.fillStyle = BK; c.beginPath(); c.moveTo(cxp, cyp); c.lineTo(cxp, cyp + bh * .07); c.lineTo(cxp + bh * .018, cyp + bh * .052); c.lineTo(cxp + bh * .045, cyp + bh * .05); c.closePath(); c.fill();
@@ -509,11 +549,11 @@ const SCENES = [
     c.globalAlpha = 1;
     c.save(); rr(c, px, py, pw, ph, pw * .12); c.clip();
     const g = c.createLinearGradient(0, py, 0, py + ph); g.addColorStop(0, TEAL); g.addColorStop(1, PUR); c.fillStyle = g; c.fillRect(px, py, pw, ph);
-    for (let i = 0; i < 3; i++) wave(c, px + pw * .08, py + ph * (.22 + i * .08), pw * .7, ph * .03 * (1 + i * .3), t + i * .5, Math.max(2, pw * .03), [ACC, AQUA, LIME][i]);
-    const pr = pw * .13 * (1 + .08 * Math.sin(t * 4)), pcy = py + ph * .58;
-    c.fillStyle = 'rgba(242,238,247,.18)'; c.beginPath(); c.arc(W / 2, pcy, pr * (1.5 + .3 * Math.sin(t * 4)), 0, 7); c.fill();
-    c.fillStyle = INK; c.beginPath(); c.arc(W / 2, pcy, pr, 0, 7); c.fill();
-    c.fillStyle = PUR; c.beginPath(); c.moveTo(W / 2 - pr * .3, pcy - pr * .45); c.lineTo(W / 2 + pr * .5, pcy); c.lineTo(W / 2 - pr * .3, pcy + pr * .45); c.closePath(); c.fill();
+    const per = 2.4, ph0 = (t % per) / per;
+    photo(c, pick(t, per), px, py, pw, ph, 0, 1.12 + .12 * ph0, -.04 + .08 * ph0);
+    const sh = c.createLinearGradient(0, py + ph * .55, 0, py + ph); sh.addColorStop(0, 'rgba(13,6,20,0)'); sh.addColorStop(1, 'rgba(13,6,20,.85)'); c.fillStyle = sh; c.fillRect(px, py + ph * .55, pw, ph * .45);
+    const tp = c.createLinearGradient(0, py, 0, py + ph * .14); tp.addColorStop(0, 'rgba(13,6,20,.6)'); tp.addColorStop(1, 'rgba(13,6,20,0)'); c.fillStyle = tp; c.fillRect(px, py, pw, ph * .14);
+    if (ph0 < .12) { c.fillStyle = `rgba(242,238,247,${.5 * (1 - ph0 / .12)})`; c.fillRect(px, py, pw, ph); }
     c.fillStyle = INK; c.font = `700 ${Math.max(10, Math.round(pw * .055))}px Manrope, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('Pour toi', W / 2, py + ph * .06);
     [0, 1, 2].forEach(i => { const yy = py + ph * (.5 + i * .1), pulse = i === 0 ? 1 + .25 * Math.max(0, Math.sin(t * 5)) : 1; c.fillStyle = 'rgba(242,238,247,.9)'; c.beginPath(); c.arc(px + pw * .88, yy, pw * .045, 0, 7); c.fill(); c.fillStyle = i === 0 ? LIME : PUR; if (i === 0) heart(c, px + pw * .88, yy - pw * .01, pw * .025 * pulse); else { c.beginPath(); c.arc(px + pw * .88, yy, pw * .018, 0, 7); c.fill(); } });
     c.fillStyle = INK; c.fillRect(px + pw * .06, py + ph * .8, pw * .45, ph * .018); c.fillStyle = 'rgba(242,238,247,.7)'; c.fillRect(px + pw * .06, py + ph * .84, pw * .62, ph * .013); c.fillRect(px + pw * .06, py + ph * .87, pw * .38, ph * .013);
@@ -536,16 +576,20 @@ const SCENES = [
     const cols = [PUR, ACC, LAV, TEAL, LIME, AQUA, LAV, PUR, ACC];
     for (let i = 0; i < 9; i++) {
       const k = ez(p * 4 - i * .25), x = gx + (i % 3) * cell, y = gy + Math.floor(i / 3) * cell, s = cell * .92 * k;
-      c.fillStyle = cols[i]; rr(c, x + (cell - s) / 2, y + (cell - s) / 2, s, s, cell * .06); c.fill();
-      if (k > .9 && i % 3 === 1) { c.fillStyle = INK; heart(c, x + cell / 2, y + cell / 2 - cell * .05, cell * .12 * (1 + .2 * Math.sin(t * 6 + i))); }
-      if (k > .9 && i === 4) wave(c, x + cell * .15, y + cell * .5, cell * .7, cell * .1, t, Math.max(2, cell * .05), INK);
-    }
+      if (!photo(c, PH[i % 5], x + (cell - s) / 2, y + (cell - s) / 2, s, s, cell * .06, 1.15)) { c.fillStyle = cols[i]; rr(c, x + (cell - s) / 2, y + (cell - s) / 2, s, s, cell * .06); c.fill(); }
+      if (k > .9 && i % 4 === 1) { c.fillStyle = INK; heart(c, x + cell / 2, y + cell / 2 - cell * .05, cell * .12 * (1 + .2 * Math.sin(t * 6 + i))); }
+          }
   } },
   { bg: PUR, word: 'En mouvement', draw(c, W, H, t) {
     const g = c.createRadialGradient(W / 2, H * .45, 0, W / 2, H * .45, Math.max(W, H) * .7); g.addColorStop(0, TEAL); g.addColorStop(.45, PUR); g.addColorStop(1, BK); c.fillStyle = g; c.fillRect(0, 0, W, H);
     const sweep = ((t * .35) % 1.4 - .2) * W; const lg = c.createLinearGradient(sweep - W * .15, 0, sweep + W * .15, 0); lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(.5, 'rgba(255,255,255,.12)'); lg.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = lg; c.fillRect(0, 0, W, H);
     for (let i = 0; i < 16; i++) { const q = (t * .2 + i / 16) % 1; c.strokeStyle = `rgba(242,238,247,${(1 - q) * .5})`; c.lineWidth = 1.5; c.beginPath(); c.arc(W * (.1 + (i * 53 % 80) / 100), H * (1 - q), Math.max(3, H * .012) * (1 + q), 0, 7); c.stroke(); }
-    wave(c, W * .2, H * .45, W * .6, H * .13, t, Math.max(6, H * .035));
+    wave(c, W * .1, H * .45, W * .8, H * .13, t, Math.max(6, H * .035));
+    const cs = Math.min(W * .34, H * .66), per = 3;
+    c.save(); c.translate(W / 2, H * .45 + Math.sin(t * 1.4) * H * .02); c.rotate(Math.sin(t * .9) * .05);
+    c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = cs * .15; c.shadowOffsetY = cs * .06; c.fillStyle = BK; rr(c, -cs / 2, -cs / 2, cs, cs, cs * .06); c.fill(); c.shadowColor = 'transparent';
+    photo(c, pick(t, per), -cs / 2, -cs / 2, cs, cs, cs * .06, 1.04 + .06 * ((t % per) / per));
+    c.restore();
     const R = Math.min(W, H) * .34;
     [[ACC, 'c'], [LIME, 's'], [LAV, 't'], [AQUA, 's']].forEach(([col, sh], i) => {
       const a = t * .7 + i * Math.PI / 2, x = W / 2 + Math.cos(a) * R * 1.35, y = H * .45 + Math.sin(a) * R * .6, z = H * .05 * (1 + .2 * Math.sin(t * 3 + i));
@@ -649,7 +693,7 @@ if (hasGS && !reduced) {
     const track = $('#track');
     G.to(track, { x: () => -(track.scrollWidth - innerWidth), ease: 'none', scrollTrigger: { trigger: '#expertises', pin: true, scrub: 1, start: 'top top', end: () => '+=' + (track.scrollWidth - innerWidth), invalidateOnRefresh: true } });
   });
-  $$('h2, .stat, .prow, .panel .pmeta, .step').forEach(el => G.from(el, { y: 60, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
+  $$('h2, .stat, .prow, .panel .pmeta, .step, .gcard').forEach(el => G.from(el, { y: 60, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
   const mq = $('#mqin');
   ST.create({ onUpdate: self => { const v = G.utils.clamp(-14, 14, self.getVelocity() / 250); G.to(mq, { skewX: -v, duration: .5, ease: 'power3.out', overwrite: true }); } });
   addEventListener('load', () => ST.refresh());
@@ -657,6 +701,18 @@ if (hasGS && !reduced) {
   $$('#mani .w').forEach(w => { w.style.opacity = 1; });
   setP(1);
 }
+
+/* ---------- Galerie ---------- */
+const gtrack = $('#gtrack');
+const gstep = d => { const card = gtrack.querySelector('.gcard'); gtrack.scrollBy({ left: d * (card.offsetWidth + 20), behavior: reduced ? 'auto' : 'smooth' }); };
+$('#gprev').addEventListener('click', () => gstep(-1));
+$('#gnext').addEventListener('click', () => gstep(1));
+gtrack.tabIndex = 0;
+gtrack.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); gstep(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); gstep(-1); } });
+if (fine) $$('.gcard').forEach(cd => {
+  cd.addEventListener('mousemove', e => { const r = cd.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; cd.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`; });
+  cd.addEventListener('mouseleave', () => { cd.style.transform = ''; });
+});
 
 /* ---------- Contact form ---------- */
 const form = $('#form'), fnote = $('#fnote');
