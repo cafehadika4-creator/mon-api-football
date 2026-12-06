@@ -57,6 +57,25 @@ h2{font-size:clamp(44px,7vw,112px)}
 .mk{width:1.5em;height:1em;flex:none;overflow:visible}
 .wv{fill:none;stroke:url(#vibe);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:14 6;animation:vibe 1.6s linear infinite}
 @keyframes vibe{to{stroke-dashoffset:-40}}
+/* ---------- Glitch, machine à écrire, explosion ---------- */
+.glitch{position:relative;display:inline-block!important}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;opacity:0}
+.glitch::before{color:var(--acc);animation:gl1 4.2s steps(1) infinite}
+.glitch::after{color:var(--lime);animation:gl2 4.2s steps(1) infinite}
+.glitch.dark::before{color:var(--pur)}.glitch.dark::after{color:var(--teal)}
+@keyframes gl1{0%,86%,100%{opacity:0;transform:none;clip-path:none}87%{opacity:.9;transform:translate(-6px,2px);clip-path:inset(10% 0 60% 0)}89%{opacity:.9;transform:translate(5px,-2px);clip-path:inset(55% 0 20% 0)}91%{opacity:.9;transform:translate(-3px,0);clip-path:inset(30% 0 45% 0)}93%{opacity:0}}
+@keyframes gl2{0%,86%,100%{opacity:0;transform:none;clip-path:none}88%{opacity:.9;transform:translate(6px,-1px);clip-path:inset(65% 0 5% 0)}90%{opacity:.9;transform:translate(-5px,3px);clip-path:inset(5% 0 70% 0)}92%{opacity:.9;transform:translate(3px,0);clip-path:inset(40% 0 35% 0)}94%{opacity:0}}
+.glitch.jolt{animation:jolt 4.2s steps(1) infinite}
+@keyframes jolt{0%,86%,94%,100%{transform:none}88%{transform:skewX(-8deg)}90%{transform:skewX(6deg) translateX(3px)}92%{transform:none}}
+.tw .c{opacity:0}.tw .c.on{opacity:1}
+.caret{display:inline-block;width:0;position:relative}
+.caret::after{content:'';position:absolute;left:1px;top:-.95em;width:2px;height:1.15em;background:var(--acc);animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.manifesto .w.hl,.manifesto .w.hl2{cursor:crosshair;transition:color .6s}
+.manifesto .w.boom{color:transparent!important;transition:none}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+@media (prefers-reduced-motion:reduce){.glitch::before,.glitch::after,.glitch.jolt,.caret::after{animation:none}}
+
 .lk{position:relative;display:inline-block;padding:.32em 1.05em 0 0;line-height:1}
 .lv{display:block;font:400 1.45em/1 Anton,sans-serif;letter-spacing:.06em;background:linear-gradient(90deg,var(--acc),var(--lav) 55%,var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
 .lh{position:absolute;left:44%;top:56%;transform:translate(-50%,-50%) rotate(-8deg);font:400 1.3em/1.2 'Great Vibes',cursive;font-style:normal;text-transform:none;white-space:nowrap;color:var(--ink);text-shadow:0 .06em .2em rgba(13,6,20,.85)}
@@ -255,9 +274,9 @@ footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
   <section class="hero" id="hero">
     <canvas id="gl" aria-hidden="true"></canvas>
         <div class="hero-in">
-      <h1><span class="l"><span>Votre produit,</span></span><span class="l"><span>en haute</span></span><span class="l"><span>fréquence.</span></span></h1>
+      <h1><span class="l"><span>Votre produit,</span></span><span class="l"><span>en haute</span></span><span class="l"><span><span class="glitch jolt" data-text="fréquence.">fréquence.</span></span></span></h1>
       <div class="hero-row">
-        <p>Sites web, pubs TikTok et Instagram : on crée tout ce qui fait passer votre produit de «&nbsp;jamais vu&nbsp;» à «&nbsp;je le veux&nbsp;».</p>
+        <p class="tw" id="tw">Sites web, pubs TikTok et Instagram : on crée tout ce qui fait passer votre produit de «&nbsp;jamais vu&nbsp;» à «&nbsp;je le veux&nbsp;».</p>
         <div class="ctas">
           <a href="#showreel" class="pill fill mag" data-cursor="Lecture">Voir le showreel</a>
           <a href="#contact" class="pill mag">Lancer mon projet</a>
@@ -343,7 +362,7 @@ footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
 
   <section class="band cta" id="contact">
     <div class="wrap">
-      <h2>Votre produit<br>mérite son moment.</h2>
+      <h2>Votre produit<br>mérite son <span class="glitch dark" data-text="moment.">moment.</span></h2>
       <div class="cgrid">
         <div class="info">
           <p>Racontez-nous votre marque et vos objectifs. Sous 48 h, on revient vers vous avec une première idée concrète de site ou de campagne.</p>
@@ -396,6 +415,17 @@ const tc = t => { const f = Math.floor(t * 24); return [Math.floor(f / 86400), M
 /* ---------- Loader + hero entrance ---------- */
 const hero = $('#hero');
 const heroIn = () => hero.classList.add('in');
+/* ---------- Machine à écrire (accroche du haut) ---------- */
+const tw = $('#tw');
+if (tw && !reduced) {
+  const txt = tw.textContent; tw.setAttribute('aria-label', txt);
+  tw.innerHTML = [...txt].map(c => `<span class="c" aria-hidden="true">${c.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</span>`).join('');
+  const cs = [...tw.querySelectorAll('.c')], caret = document.createElement('span'); caret.className = 'caret'; caret.setAttribute('aria-hidden', 'true'); tw.prepend(caret);
+  let i = 0; const type = () => { if (i >= cs.length) return; cs[i].classList.add('on'); cs[i].after(caret); const ch = cs[i++].textContent; setTimeout(type, /[,:.»]/.test(ch) ? 260 : 22 + Math.random() * 38); };
+  new MutationObserver((m, o) => { if (hero.classList.contains('in')) { o.disconnect(); setTimeout(type, 1300); } }).observe(hero, { attributes: true, attributeFilter: ['class'] });
+  if (hero.classList.contains('in')) setTimeout(type, 1300);
+}
+
 const loader = $('#loader');
 if (reduced) { loader.remove(); heroIn(); }
 else {
@@ -669,6 +699,34 @@ $$('[data-count]').forEach(el => countIO.observe(el));
 /* ---------- Method timeline ---------- */
 const stepsEl = $('#steps'), stepEls = $$('.step');
 const setP = p => { stepsEl.style.setProperty('--p', p); stepEls.forEach((s, i) => s.classList.toggle('on', p >= i / (stepEls.length - 1) - .02)); };
+
+
+/* ---------- Mots qui explosent en particules ---------- */
+if (fine && !reduced) {
+  const fx = document.createElement('canvas'); fx.id = 'fx'; fx.setAttribute('aria-hidden', 'true'); document.body.append(fx);
+  const fc = fx.getContext('2d'); let parts = [], running = false, lastF = 0;
+  const loop = now => {
+    const dt = Math.min(.05, (now - lastF) / 1000 || .016); lastF = now;
+    const d = Math.min(devicePixelRatio || 1, 2), W = Math.round(innerWidth * d), H = Math.round(innerHeight * d);
+    if (fx.width !== W || fx.height !== H) { fx.width = W; fx.height = H; }
+    fc.clearRect(0, 0, W, H);
+    parts = parts.filter(p => (p.life -= dt) > 0);
+    parts.forEach(p => { p.vy += 900 * dt; p.vx *= .985; p.x += p.vx * dt; p.y += p.vy * dt; fc.globalAlpha = Math.min(1, p.life * 2); fc.fillStyle = p.c; fc.fillRect(p.x * d, p.y * d, p.s * d, p.s * d); });
+    fc.globalAlpha = 1;
+    if (parts.length) requestAnimationFrame(loop); else { running = false; fc.clearRect(0, 0, W, H); }
+  };
+  $$('#mani .w.hl, #mani .w.hl2').forEach(w => {
+    let cool = 0;
+    w.addEventListener('mouseenter', () => {
+      if (performance.now() < cool || +getComputedStyle(w).opacity < .5) return; cool = performance.now() + 1400;
+      const r = w.getBoundingClientRect(), base = w.classList.contains('hl2') ? [LIME, AQUA, INK] : [ACC, LAV, INK];
+      for (let k = 0; k < 140; k++) { const x = r.left + Math.random() * r.width, y = r.top + Math.random() * r.height, a = Math.atan2(y - (r.top + r.height / 2), x - (r.left + r.width / 2)) + (Math.random() - .5) * 1.2, v = 180 + Math.random() * 520;
+        parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 260, s: 2 + Math.random() * 4, c: base[k % 3], life: .7 + Math.random() * .7 }); }
+      w.classList.add('boom'); setTimeout(() => w.classList.remove('boom'), 650);
+      if (!running) { running = true; lastF = performance.now(); requestAnimationFrame(loop); }
+    });
+  });
+}
 
 /* ---------- GSAP scroll choreography ---------- */
 if (hasGS && !reduced) {
