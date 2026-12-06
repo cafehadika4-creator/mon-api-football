@@ -51,7 +51,7 @@ h2{font-size:clamp(44px,7vw,112px)}
 #loader.done .bar{height:0}#loader.done .lc{opacity:0}
 
 /* Nav */
-.nav{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px var(--pad);mix-blend-mode:difference;transition:transform .5s var(--ease)}
+.nav{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--pad);background:rgba(13,6,20,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:transform .5s var(--ease)}
 .nav.hide{transform:translateY(-110%)}
 .logo{font-family:Anton,sans-serif;font-size:24px;text-transform:uppercase;display:flex;align-items:center;gap:10px}
 .mk{width:1.5em;height:1em;flex:none;overflow:visible}
@@ -73,12 +73,12 @@ h2{font-size:clamp(44px,7vw,112px)}
 .hero::before,.hero::after{content:"";position:absolute;left:0;right:0;height:7vh;background:#06030a;z-index:2}
 .hero::before{top:0}.hero::after{bottom:0}
 .hud{position:absolute;z-index:3;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;color:rgba(242,238,247,.75)}
-.hud.t{top:calc(7vh + 72px)}.hud.b{bottom:calc(7vh + 14px)}
+.hud.b{bottom:calc(7vh + 14px)}
 .rec{display:flex;align-items:center;gap:8px}
 .rec i{width:9px;height:9px;border-radius:50%;background:var(--lime);animation:blink 1.2s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
 .hero-in{position:relative;z-index:3;width:100%}
-.hero h1{font-size:clamp(60px,12.5vw,210px)}
+.hero h1{font-size:clamp(52px,min(12vw,16vh),190px)}
 .hero h1 .l{display:block;overflow:hidden}
 .hero h1 .l span{display:block;transform:translateY(110%);transition:transform 1.4s var(--ease)}
 .hero.in h1 .l span{transform:none}
@@ -94,7 +94,6 @@ h2{font-size:clamp(44px,7vw,112px)}
 .gs .manifesto .w{opacity:.14}
 .manifesto .w.hl{color:var(--acc)}
 .manifesto .w.hl2{color:var(--lime)}
-.mani-foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:48px;color:var(--mut)}
 
 /* Reel */
 .reel{padding:0 var(--pad) clamp(80px,10vw,140px)}
@@ -247,8 +246,7 @@ footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
 <main id="top">
   <section class="hero" id="hero">
     <canvas id="gl" aria-hidden="true"></canvas>
-    <div class="hud t mono" aria-hidden="true"><span class="rec"><i></i>REC</span><span id="tc">00:00:00:00</span></div>
-    <div class="hero-in">
+        <div class="hero-in">
       <h1><span class="l"><span>Des sites</span></span><span class="l"><span>et des pubs</span></span><span class="l"><span>qui font vendre.</span></span></h1>
       <div class="hero-row">
         <p>Haute Vibe est une nouvelle agence de communication fondée par deux associés. Nous créons votre site web et les publicités de vos produits pour TikTok et Instagram, du concept au montage.</p>
@@ -258,19 +256,18 @@ footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
         </div>
       </div>
     </div>
-    <div class="hud b mono" aria-hidden="true"><span>Prise 01 — Lancement</span><span class="hide-s">9:16 · 16:9 · 4K</span></div>
+    <div class="hud b mono" aria-hidden="true"><span class="rec"><i></i>REC <span id="tc">00:00:00:00</span></span><span class="hide-s">9:16 · 16:9 · 4K</span></div>
   </section>
 
   <section class="band manifesto">
     <div class="wrap">
       <p id="mani">Votre produit mérite mieux qu'un scroll. Nous construisons le site qui convertit et la pub qui arrête le pouce, du premier plan jusqu'à l'achat.</p>
-      <div class="mani-foot"><span>Notre promesse</span><span>Web · TikTok · Instagram</span></div>
     </div>
   </section>
 
   <section class="reel" id="showreel">
     <div class="reel-frame" id="reelFrame" data-cursor="Pause">
-      <canvas id="reel" aria-label="Showreel animé : site web, pub TikTok, Instagram, produit"></canvas>
+      <canvas id="reel" aria-label="Showreel animé : site web, pub TikTok, Instagram, motion design"></canvas>
       <div class="reel-ui">
         <div class="row top mono"><span>Showreel</span><span id="rtc">00:00:00:00</span></div>
         <div>
@@ -279,7 +276,7 @@ footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
         </div>
       </div>
     </div>
-    <div class="chapters" id="chap"><span class="on">Sites web</span><span>Pubs TikTok</span><span>Instagram</span><span>Mise en valeur produit</span></div>
+    <div class="chapters" id="chap"><span class="on">Sites web</span><span>Pubs TikTok</span><span>Instagram</span><span>Motion design</span></div>
   </section>
 
   <section class="exp" id="expertises">
@@ -467,22 +464,19 @@ if (!shader) glc.classList.add('nogl');
 /* ---------- Motion-design scenes (drawn live on canvas) ---------- */
 function rr(c, x, y, w, h, r) { r = Math.max(0, Math.min(r, w / 2, h / 2)); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
 function heart(c, x, y, r) { c.beginPath(); c.arc(x - r * .5, y, r * .6, 0, 7); c.arc(x + r * .5, y, r * .6, 0, 7); c.moveTo(x - r * 1.05, y + r * .2); c.lineTo(x, y + r * 1.25); c.lineTo(x + r * 1.05, y + r * .2); c.fill(); }
-function bottle(c, x, y, w, h, spin) {
-  const sw = w * (.75 + .25 * Math.abs(Math.cos(spin)));
-  const g = c.createLinearGradient(x - sw / 2, 0, x + sw / 2, 0); g.addColorStop(0, PUR); g.addColorStop(.45, LAV); g.addColorStop(1, PUR);
-  c.fillStyle = BK; rr(c, x - sw * .26, y - h, sw * .52, h * .16, sw * .08); c.fill();
-  c.fillStyle = LAV; rr(c, x - sw * .2, y - h * .86, sw * .4, h * .16, sw * .06); c.fill();
-  c.fillStyle = g; rr(c, x - sw / 2, y - h * .72, sw, h * .72, sw * .28); c.fill();
-  c.fillStyle = LIME; c.fillRect(x - sw / 2, y - h * .45, sw, h * .14);
-  c.fillStyle = 'rgba(255,255,255,.35)'; rr(c, x - sw * .3 + Math.sin(spin) * sw * .15, y - h * .66, sw * .08, h * .55, sw * .04); c.fill();
+function wave(c, x, y, w, amp, t, lw, col) {
+  if (col) c.strokeStyle = col; else { const g = c.createLinearGradient(x, 0, x + w, 0); g.addColorStop(0, ACC); g.addColorStop(.5, LAV); g.addColorStop(1, LIME); c.strokeStyle = g; }
+  c.lineWidth = lw; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath();
+  for (let i = 0; i <= 64; i++) { const k = i / 64, yy = y + Math.sin(k * Math.PI * 4 - t * 3) * amp * (.6 + .4 * Math.sin(t * 1.3 + k * 3)); if (i) c.lineTo(x + k * w, yy); else c.moveTo(x + k * w, yy); }
+  c.stroke();
 }
 function title(c, W, H, s, u) {
-  const fs = Math.round(H * .14); s = s.toUpperCase();
-  c.font = `${fs}px Anton, Impact, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
-  const bw = c.measureText(s).width + fs * .9, bh = fs * 1.45, x = (W - bw) / 2, y = H / 2 - bh / 2;
+  const fs = Math.round(H * .095); s = s.toUpperCase();
+  c.font = `${fs}px Anton, Impact, sans-serif`; c.textAlign = 'left'; c.textBaseline = 'middle';
+  const bw = c.measureText(s).width + fs * .9, bh = fs * 1.4, x = W * .05, y = H * .72 - bh;
   c.fillStyle = BK; c.fillRect(x, y, bw * ez(u * 3.2), bh);
   c.save(); c.beginPath(); c.rect(x, y, bw, bh); c.clip();
-  c.fillStyle = INK; c.fillText(s, W / 2, H / 2 + (1 - ez(u * 3.2 - .2)) * bh); c.restore();
+  c.fillStyle = INK; c.fillText(s, x + fs * .45, y + bh / 2 + (1 - ez(u * 3.2 - .2)) * bh); c.restore();
   const g = c.createLinearGradient(x, 0, x + bw, 0); g.addColorStop(0, ACC); g.addColorStop(.5, LAV); g.addColorStop(1, LIME);
   c.fillStyle = g; c.fillRect(x, y + bh, bw * ez(u * 3.2 - .35), Math.max(3, H * .012));
 }
@@ -503,7 +497,7 @@ const SCENES = [
     c.fillStyle = ACC; rr(c, ix, top + bh * .41, iw * .16 * k(2), bh * .07, bh * .035); c.fill();
     const hg = c.createLinearGradient(ix + iw * .5, top, ix + iw, top + bh * .45); hg.addColorStop(0, ACC); hg.addColorStop(.5, LAV); hg.addColorStop(1, LIME);
     c.save(); c.globalAlpha = k(2.4); c.fillStyle = hg; rr(c, ix + iw * .52, top + bh * .08, iw * .48, bh * .42, bw * .015); c.fill();
-    c.globalAlpha = k(2.4); bottle(c, ix + iw * .76, top + bh * .46, iw * .09, bh * .34, t * 2); c.restore();
+    wave(c, ix + iw * .57, top + bh * .29, iw * .38, bh * .07, t, Math.max(3, bh * .022), INK); c.restore();
     for (let i = 0; i < 3; i++) { const kk = k(3 + i * .4); c.fillStyle = ['#e9e3f0', '#e4f6f6', '#eef3df'][i]; rr(c, ix + i * iw * .34, top + bh * .58 + (1 - kk) * bh * .1, iw * .31, bh * .2, bw * .012); c.save(); c.globalAlpha = kk; c.fill(); c.restore(); }
     const cxp = ix + iw * .08 + Math.sin(p * Math.PI) * iw * .05, cyp = top + bh * .445 + (1 - ez(p * 3)) * bh * .3;
     if (p > .5 && p < .62) { c.strokeStyle = LIME; c.lineWidth = 3; c.beginPath(); c.arc(cxp, cyp, (p - .5) * bh * 1.2, 0, 7); c.stroke(); }
@@ -515,10 +509,11 @@ const SCENES = [
     c.globalAlpha = 1;
     c.save(); rr(c, px, py, pw, ph, pw * .12); c.clip();
     const g = c.createLinearGradient(0, py, 0, py + ph); g.addColorStop(0, TEAL); g.addColorStop(1, PUR); c.fillStyle = g; c.fillRect(px, py, pw, ph);
-    const bounce = Math.abs(Math.sin(t * 2.4)) * ph * .05;
-    c.fillStyle = 'rgba(0,225,209,.25)'; c.beginPath(); c.ellipse(W / 2, py + ph * .62, pw * .3, ph * .025, 0, 0, 7); c.fill();
-    bottle(c, W / 2, py + ph * .6 - bounce, pw * .32, ph * .42, t * 1.8);
-    for (let i = 0; i < 6; i++) { const a = t * 1.5 + i; c.fillStyle = i % 2 ? LIME : AQUA; c.beginPath(); c.arc(W / 2 + Math.cos(a) * pw * .32, py + ph * .4 + Math.sin(a * 1.3) * ph * .15, Math.max(2, pw * .015), 0, 7); c.fill(); }
+    for (let i = 0; i < 3; i++) wave(c, px + pw * .08, py + ph * (.22 + i * .08), pw * .7, ph * .03 * (1 + i * .3), t + i * .5, Math.max(2, pw * .03), [ACC, AQUA, LIME][i]);
+    const pr = pw * .13 * (1 + .08 * Math.sin(t * 4)), pcy = py + ph * .58;
+    c.fillStyle = 'rgba(242,238,247,.18)'; c.beginPath(); c.arc(W / 2, pcy, pr * (1.5 + .3 * Math.sin(t * 4)), 0, 7); c.fill();
+    c.fillStyle = INK; c.beginPath(); c.arc(W / 2, pcy, pr, 0, 7); c.fill();
+    c.fillStyle = PUR; c.beginPath(); c.moveTo(W / 2 - pr * .3, pcy - pr * .45); c.lineTo(W / 2 + pr * .5, pcy); c.lineTo(W / 2 - pr * .3, pcy + pr * .45); c.closePath(); c.fill();
     c.fillStyle = INK; c.font = `700 ${Math.max(10, Math.round(pw * .055))}px Manrope, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('Pour toi', W / 2, py + ph * .06);
     [0, 1, 2].forEach(i => { const yy = py + ph * (.5 + i * .1), pulse = i === 0 ? 1 + .25 * Math.max(0, Math.sin(t * 5)) : 1; c.fillStyle = 'rgba(242,238,247,.9)'; c.beginPath(); c.arc(px + pw * .88, yy, pw * .045, 0, 7); c.fill(); c.fillStyle = i === 0 ? LIME : PUR; if (i === 0) heart(c, px + pw * .88, yy - pw * .01, pw * .025 * pulse); else { c.beginPath(); c.arc(px + pw * .88, yy, pw * .018, 0, 7); c.fill(); } });
     c.fillStyle = INK; c.fillRect(px + pw * .06, py + ph * .8, pw * .45, ph * .018); c.fillStyle = 'rgba(242,238,247,.7)'; c.fillRect(px + pw * .06, py + ph * .84, pw * .62, ph * .013); c.fillRect(px + pw * .06, py + ph * .87, pw * .38, ph * .013);
@@ -543,19 +538,21 @@ const SCENES = [
       const k = ez(p * 4 - i * .25), x = gx + (i % 3) * cell, y = gy + Math.floor(i / 3) * cell, s = cell * .92 * k;
       c.fillStyle = cols[i]; rr(c, x + (cell - s) / 2, y + (cell - s) / 2, s, s, cell * .06); c.fill();
       if (k > .9 && i % 3 === 1) { c.fillStyle = INK; heart(c, x + cell / 2, y + cell / 2 - cell * .05, cell * .12 * (1 + .2 * Math.sin(t * 6 + i))); }
-      if (k > .9 && i === 4) bottle(c, x + cell / 2, y + cell * .85, cell * .28, cell * .6, t * 2);
+      if (k > .9 && i === 4) wave(c, x + cell * .15, y + cell * .5, cell * .7, cell * .1, t, Math.max(2, cell * .05), INK);
     }
   } },
-  { bg: TEAL, word: 'Votre produit', draw(c, W, H, t) {
-    const g = c.createRadialGradient(W / 2, H * .45, 0, W / 2, H * .45, Math.max(W, H) * .7); g.addColorStop(0, ACC); g.addColorStop(.35, TEAL); g.addColorStop(1, PUR); c.fillStyle = g; c.fillRect(0, 0, W, H);
-    const sweep = ((t * .35) % 1.4 - .2) * W; const lg = c.createLinearGradient(sweep - W * .15, 0, sweep + W * .15, 0); lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(.5, 'rgba(255,255,255,.18)'); lg.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = lg; c.fillRect(0, 0, W, H);
-    for (let i = 0; i < 16; i++) { const q = (t * .2 + i / 16) % 1; c.strokeStyle = `rgba(242,238,247,${(1 - q) * .6})`; c.lineWidth = 1.5; c.beginPath(); c.arc(W * (.1 + (i * 53 % 80) / 100), H * (1 - q), Math.max(3, H * .012) * (1 + q), 0, 7); c.stroke(); }
-    c.fillStyle = 'rgba(13,6,20,.35)'; c.beginPath(); c.ellipse(W / 2, H * .8, H * .28, H * .05, 0, 0, 7); c.fill();
-    c.strokeStyle = AQUA; c.lineWidth = 2; c.beginPath(); c.ellipse(W / 2, H * .8, H * .3, H * .055, 0, 0, 7); c.stroke();
-    bottle(c, W / 2, H * .8, H * .22, H * .62, t * 1.4);
-    c.save(); c.translate(W / 2 + H * .3, H * .3); c.rotate(t * .8);
-    c.fillStyle = LIME; c.beginPath(); for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2, rad = i % 2 ? H * .09 : H * .11; c.lineTo(Math.cos(a) * rad, Math.sin(a) * rad); } c.closePath(); c.fill();
-    c.rotate(-t * .8 - .2); c.fillStyle = BK; c.font = `${Math.round(H * .045)}px Anton, Impact, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('NOUVEAU', 0, 0); c.restore();
+  { bg: PUR, word: 'En mouvement', draw(c, W, H, t) {
+    const g = c.createRadialGradient(W / 2, H * .45, 0, W / 2, H * .45, Math.max(W, H) * .7); g.addColorStop(0, TEAL); g.addColorStop(.45, PUR); g.addColorStop(1, BK); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    const sweep = ((t * .35) % 1.4 - .2) * W; const lg = c.createLinearGradient(sweep - W * .15, 0, sweep + W * .15, 0); lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(.5, 'rgba(255,255,255,.12)'); lg.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = lg; c.fillRect(0, 0, W, H);
+    for (let i = 0; i < 16; i++) { const q = (t * .2 + i / 16) % 1; c.strokeStyle = `rgba(242,238,247,${(1 - q) * .5})`; c.lineWidth = 1.5; c.beginPath(); c.arc(W * (.1 + (i * 53 % 80) / 100), H * (1 - q), Math.max(3, H * .012) * (1 + q), 0, 7); c.stroke(); }
+    wave(c, W * .2, H * .45, W * .6, H * .13, t, Math.max(6, H * .035));
+    const R = Math.min(W, H) * .34;
+    [[ACC, 'c'], [LIME, 's'], [LAV, 't'], [AQUA, 's']].forEach(([col, sh], i) => {
+      const a = t * .7 + i * Math.PI / 2, x = W / 2 + Math.cos(a) * R * 1.35, y = H * .45 + Math.sin(a) * R * .6, z = H * .05 * (1 + .2 * Math.sin(t * 3 + i));
+      c.save(); c.translate(x, y); c.rotate(t * 1.5 + i); c.fillStyle = col; c.beginPath();
+      if (sh === 'c') c.arc(0, 0, z, 0, 7); else if (sh === 's') rr(c, -z, -z, 2 * z, 2 * z, z * .3); else { c.moveTo(0, -z * 1.2); c.lineTo(z * 1.1, z * .8); c.lineTo(-z * 1.1, z * .8); c.closePath(); }
+      c.fill(); c.restore();
+    });
   } }
 ];
 const paint = (c, W, H, i, t, u, txt) => { const S = SCENES[i]; c.fillStyle = S.bg; c.fillRect(0, 0, W, H); S.draw(c, W, H, t); if (txt) title(c, W, H, S.word, u); };
