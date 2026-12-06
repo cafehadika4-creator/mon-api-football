@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier Nova — Agence de communication</title>
+<meta name="description" content="Atelier Nova, agence de communication : stratégie de marque, identité visuelle, réseaux sociaux, contenus et campagnes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f1ea; --ink:#141414; --muted:#5d5a54; --line:#d9d4c8;
+    --accent:#ff4d2e; --dark:#121212; --card:#fbf9f4;
+    --serif:"Instrument Serif", Georgia, serif;
+    --sans:"Inter", system-ui, -apple-system, sans-serif;
+    --wrap:1200px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+  .eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02;letter-spacing:-.01em}
+  em{font-style:italic;color:var(--accent)}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(244,241,234,.88);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+  header.scrolled{border-color:var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{font-family:var(--serif);font-size:28px;display:flex;align-items:center;gap:10px}
+  .logo span{width:12px;height:12px;border-radius:50%;background:var(--accent);display:inline-block}
+  .menu{display:flex;gap:32px;align-items:center;font-size:15px}
+  .menu a:not(.btn){color:var(--muted);transition:color .2s}
+  .menu a:not(.btn):hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:999px;font-size:15px;font-weight:500;transition:background .2s,transform .2s;border:0;cursor:pointer;font-family:var(--sans)}
+  .btn:hover{background:var(--accent);transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:var(--bg)}
+  .burger{display:none;background:none;border:0;width:40px;height:40px;cursor:pointer}
+  .burger i{display:block;width:22px;height:2px;background:var(--ink);margin:5px auto;transition:.2s}
+  .burger[aria-expanded="true"] i:first-child{transform:translateY(3.5px) rotate(45deg)}
+  .burger[aria-expanded="true"] i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+
+  /* Hero */
+  .hero{padding:96px 0 72px}
+  .hero h1{font-size:clamp(56px,9.5vw,148px);max-width:12ch}
+  .hero-bottom{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;margin-top:56px;align-items:end}
+  .hero p{font-size:20px;color:var(--muted);max-width:44ch}
+  .hero-ctas{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+
+  /* Marquee */
+  .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:22px 0;white-space:nowrap}
+  .marquee-track{display:inline-flex;gap:64px;animation:scroll 40s linear infinite;font-family:var(--serif);font-size:32px;color:var(--muted)}
+  .marquee-track span::after{content:"✦";color:var(--accent);margin-left:64px;font-size:20px;vertical-align:middle}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  section{padding:120px 0}
+  .section-head{display:grid;grid-template-columns:1fr 2fr;gap:48px;margin-bottom:64px}
+  .section-head h2{font-size:clamp(40px,5.5vw,72px)}
+
+  /* Services */
+  .services{border-top:1px solid var(--line)}
+  .service{display:grid;grid-template-columns:80px 1.2fr 1.5fr 40px;gap:32px;padding:36px 0;border-bottom:1px solid var(--line);align-items:start;transition:padding .3s}
+  .service:hover{padding-left:12px}
+  .service .num{font-size:14px;color:var(--muted);padding-top:10px}
+  .service h3{font-size:40px}
+  .service p{color:var(--muted)}
+  .service ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .service li{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--ink)}
+  .service .arrow{font-size:28px;color:var(--accent);opacity:0;transition:opacity .3s}
+  .service:hover .arrow{opacity:1}
+
+  /* Work */
+  .work{background:var(--dark);color:#f4f1ea}
+  .work .eyebrow{color:#9a968e}
+  .projects{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+  .project{grid-column:span 6;cursor:pointer}
+  .project.wide{grid-column:span 7}.project.narrow{grid-column:span 5}
+  .visual{aspect-ratio:4/3;border-radius:6px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:transform .5s}
+  .project:hover .visual{transform:scale(.985)}
+  .visual .mark{font-family:var(--serif);font-size:clamp(40px,5vw,72px);color:rgba(255,255,255,.95);text-align:center;line-height:1}
+  .v1{background:radial-gradient(circle at 30% 30%,#ff8a5b,#ff4d2e 45%,#7a1405)}
+  .v2{background:linear-gradient(135deg,#1f3b2f,#4f8a6a)}
+  .v3{background:linear-gradient(160deg,#e9d8b4,#b98c4e)}
+  .v3 .mark{color:#2b1d0b}
+  .v4{background:conic-gradient(from 200deg at 60% 40%,#2335d8,#7f8cff,#14166b,#2335d8)}
+  .project-meta{display:flex;justify-content:space-between;margin-top:16px;gap:16px}
+  .project-meta h3{font-size:30px}
+  .project-meta p{color:#9a968e;font-size:15px}
+  .project-meta .tag{font-size:13px;color:#9a968e;white-space:nowrap;padding-top:8px}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+  .stat{padding:40px 24px 0 0}
+  .stat + .stat{border-left:1px solid var(--line);padding-left:24px}
+  .stat b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(56px,6vw,88px);line-height:1}
+  .stat span{color:var(--muted);font-size:15px}
+
+  /* Process */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:32px;min-height:280px;display:flex;flex-direction:column}
+  .step .n{font-family:var(--serif);font-size:56px;color:var(--accent);line-height:1}
+  .step h3{font-size:30px;margin:auto 0 10px}
+  .step p{color:var(--muted);font-size:15px}
+
+  /* Testimonial */
+  .quote{text-align:center;max-width:960px;margin:0 auto}
+  .quote blockquote{font-family:var(--serif);font-size:clamp(32px,4.2vw,56px);line-height:1.12}
+  .quote cite{display:block;margin-top:32px;font-style:normal;color:var(--muted);font-size:15px}
+  .quote cite b{color:var(--ink);font-weight:500}
+
+  /* Contact */
+  .contact{background:var(--accent);color:var(--dark)}
+  .contact .eyebrow{color:rgba(18,18,18,.7)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+  .contact h2{font-size:clamp(52px,7vw,104px)}
+  .contact-info{margin-top:40px;display:grid;gap:6px;font-size:18px;justify-items:start}
+  .contact-info a{border-bottom:1px solid currentColor}
+  form{display:grid;gap:20px}
+  .field{display:grid;gap:6px}
+  label{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+  input,select,textarea{font:inherit;background:transparent;border:0;border-bottom:1.5px solid var(--dark);padding:10px 0;color:var(--dark);outline:none;border-radius:0}
+  input::placeholder,textarea::placeholder{color:rgba(18,18,18,.5)}
+  input:focus,select:focus,textarea:focus{border-bottom-width:3px}
+  input.invalid,textarea.invalid{border-bottom-color:#fff;border-bottom-style:dashed}
+  textarea{resize:vertical;min-height:110px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .contact .btn{justify-self:start;margin-top:8px}
+  .contact .btn:hover{background:#f4f1ea;color:var(--dark)}
+  .form-note{font-size:15px;min-height:1.5em}
+
+  footer{background:var(--dark);color:#9a968e;padding:64px 0 40px;font-size:15px}
+  .foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+  .foot .logo{color:#f4f1ea}
+  .foot h4{color:#f4f1ea;font-weight:500;margin-bottom:12px;font-size:15px}
+  .foot a{display:block;margin:4px 0}
+  .foot a:hover{color:#f4f1ea}
+  .legal{margin-top:56px;padding-top:24px;border-top:1px solid #2a2a2a;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  /* Reveal (only hidden when JS is running) */
+  .js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+  .js .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}.marquee-track{animation:none}html{scroll-behavior:auto}}
+
+  /* Responsive */
+  @media (max-width:960px){
+    .menu{position:fixed;inset:72px 0 auto 0;background:var(--bg);flex-direction:column;padding:24px;gap:20px;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .3s;z-index:-1}
+    .menu.open{transform:none}
+    .burger{display:block}
+    .hero-bottom,.section-head,.contact-grid{grid-template-columns:1fr}
+    .hero-ctas{justify-content:flex-start}
+    .service{grid-template-columns:48px 1fr}
+    .service > div{grid-column:2}
+    .service .arrow{display:none}
+    .project,.project.wide,.project.narrow{grid-column:span 12}
+    .stats,.steps{grid-template-columns:1fr 1fr}
+    .stat:nth-child(3){border-left:0;padding-left:0}
+    .foot{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:560px){
+    section{padding:80px 0}
+    .hero{padding:56px 0 48px}
+    .stats,.steps,.row{grid-template-columns:1fr}
+    .stat + .stat{border-left:0;padding-left:0}
+    .service h3{font-size:32px}
+  }
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#top" class="logo"><span></span>Atelier Nova</a>
+    <nav class="menu" id="menu">
+      <a href="#services">Expertises</a>
+      <a href="#realisations">Réalisations</a>
+      <a href="#methode">Méthode</a>
+      <a href="#contact" class="btn">Parlons projet →</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow reveal">Agence de communication — Paris &amp; à distance</p>
+      <h1 class="reveal">On fait parler les marques <em>qui ont</em> quelque chose à dire.</h1>
+      <div class="hero-bottom">
+        <p class="reveal">Stratégie, identité, contenus et campagnes : nous construisons des marques claires, cohérentes et mémorables — du premier atelier jusqu'au dernier post.</p>
+        <div class="hero-ctas reveal">
+          <a href="#realisations" class="btn ghost">Voir nos projets</a>
+          <a href="#contact" class="btn">Démarrer un projet →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Stratégie de marque</span><span>Identité visuelle</span><span>Social media</span><span>Relations presse</span><span>Production vidéo</span><span>Campagnes digitales</span>
+      <span>Stratégie de marque</span><span>Identité visuelle</span><span>Social media</span><span>Relations presse</span><span>Production vidéo</span><span>Campagnes digitales</span>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow reveal">01 — Expertises</p>
+        <h2 class="reveal">Tout ce qu'il faut pour être <em>vu</em>, compris et choisi.</h2>
+      </div>
+      <div class="services">
+        <div class="service reveal">
+          <span class="num">01</span>
+          <h3>Stratégie de marque</h3>
+          <div><p>Positionnement, plateforme de marque, messages clés : on clarifie qui vous êtes avant de dire quoi que ce soit.</p>
+          <ul><li>Audit</li><li>Plateforme de marque</li><li>Naming</li></ul></div>
+          <span class="arrow">↗</span>
+        </div>
+        <div class="service reveal">
+          <span class="num">02</span>
+          <h3>Identité visuelle</h3>
+          <div><p>Logo, typographie, couleurs, charte graphique : un système visuel qui tient sur une carte de visite comme sur un abribus.</p>
+          <ul><li>Logo</li><li>Charte graphique</li><li>Print</li></ul></div>
+          <span class="arrow">↗</span>
+        </div>
+        <div class="service reveal">
+          <span class="num">03</span>
+          <h3>Réseaux sociaux &amp; contenus</h3>
+          <div><p>Ligne éditoriale, calendrier, création et animation de communauté sur Instagram, LinkedIn et TikTok.</p>
+          <ul><li>Community management</li><li>Vidéo courte</li><li>Rédaction</li></ul></div>
+          <span class="arrow">↗</span>
+        </div>
+        <div class="service reveal">
+          <span class="num">04</span>
+          <h3>Campagnes &amp; relations presse</h3>
+          <div><p>Lancements, campagnes payantes, événements et relations médias pour faire du bruit au bon endroit.</p>
+          <ul><li>Social ads</li><li>RP</li><li>Événementiel</li></ul></div>
+          <span class="arrow">↗</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="realisations" class="work">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow reveal">02 — Réalisations</p>
+        <h2 class="reveal">Quelques histoires qu'on a aidé à <em>raconter</em>.</h2>
+      </div>
+      <div class="projects">
+        <article class="project wide reveal">
+          <div class="visual v1"><div class="mark">Maison<br>Solène</div></div>
+          <div class="project-meta"><div><h3>Maison Solène</h3><p>Refonte d'identité d'une marque de cosmétiques naturels</p></div><span class="tag">Identité · 2026</span></div>
+        </article>
+        <article class="project narrow reveal">
+          <div class="visual v2"><div class="mark">Verdure</div></div>
+          <div class="project-meta"><div><h3>Verdure</h3><p>Lancement d'une app d'agriculture urbaine</p></div><span class="tag">Campagne · 2026</span></div>
+        </article>
+        <article class="project narrow reveal">
+          <div class="visual v3"><div class="mark">Le Comptoir</div></div>
+          <div class="project-meta"><div><h3>Le Comptoir</h3><p>Stratégie social media pour un groupe de restaurants</p></div><span class="tag">Social · 2025</span></div>
+        </article>
+        <article class="project wide reveal">
+          <div class="visual v4"><div class="mark">Kinetik</div></div>
+          <div class="project-meta"><div><h3>Kinetik</h3><p>Plateforme de marque et vidéo de lancement d'une startup SaaS</p></div><span class="tag">Stratégie · 2025</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat reveal"><b data-count="120">120</b><span>marques accompagnées</span></div>
+        <div class="stat reveal"><b data-count="12">12</b><span>années d'expérience</span></div>
+        <div class="stat reveal"><b data-count="98" data-suffix="%">98%</b><span>de clients qui reviennent</span></div>
+        <div class="stat reveal"><b data-count="14">14</b><span>talents dans l'équipe</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="methode" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow reveal">03 — Méthode</p>
+        <h2 class="reveal">Une méthode simple, <em>sans jargon</em>.</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><span class="n">1</span><h3>Écouter</h3><p>Ateliers, entretiens et audit pour comprendre votre marché, vos clients et vos ambitions.</p></div>
+        <div class="step reveal"><span class="n">2</span><h3>Définir</h3><p>Une stratégie claire et partagée : cibles, messages, canaux, objectifs mesurables.</p></div>
+        <div class="step reveal"><span class="n">3</span><h3>Créer</h3><p>Identité, contenus, campagnes : on produit, on teste, on ajuste avec vous.</p></div>
+        <div class="step reveal"><span class="n">4</span><h3>Mesurer</h3><p>Suivi des résultats et bilans réguliers pour faire mieux à chaque itération.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap quote reveal">
+      <blockquote>« Ils ont compris notre marque mieux que nous. En six mois, notre communauté a triplé et nos ventes en ligne ont suivi. »</blockquote>
+      <cite><b>Claire Martin</b> — Fondatrice, Maison Solène</cite>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <p class="eyebrow">04 — Contact</p>
+        <h2>Un projet ? On en parle.</h2>
+        <div class="contact-info">
+          <a href="mailto:bonjour@ateliernova.fr">bonjour@ateliernova.fr</a>
+          <span>+33 1 23 45 67 89</span>
+          <span>12 rue des Arts, 75011 Paris</span>
+        </div>
+      </div>
+      <form id="form" novalidate>
+        <div class="row">
+          <div class="field"><label for="nom">Nom</label><input id="nom" name="nom" placeholder="Votre nom" autocomplete="name" required></div>
+          <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" placeholder="vous@entreprise.fr" autocomplete="email" required></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="societe">Entreprise</label><input id="societe" name="societe" placeholder="Nom de l'entreprise" autocomplete="organization"></div>
+          <div class="field"><label for="besoin">Besoin</label>
+            <select id="besoin" name="besoin">
+              <option>Stratégie de marque</option><option>Identité visuelle</option><option>Réseaux sociaux</option><option>Campagne / RP</option><option>Autre</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label for="message">Message</label><textarea id="message" name="message" placeholder="Parlez-nous de votre projet…" required></textarea></div>
+        <button class="btn" type="submit">Envoyer le message →</button>
+        <p class="form-note" id="note" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><a href="#top" class="logo"><span></span>Atelier Nova</a><p style="margin-top:12px;max-width:32ch">Agence de communication indépendante. Stratégie, design et contenus.</p></div>
+      <div><h4>Agence</h4><a href="#services">Expertises</a><a href="#realisations">Réalisations</a><a href="#methode">Méthode</a></div>
+      <div><h4>Suivez-nous</h4><a href="#">Instagram</a><a href="#">LinkedIn</a><a href="#">Behance</a></div>
+      <div><h4>Contact</h4><a href="mailto:bonjour@ateliernova.fr">bonjour@ateliernova.fr</a><a href="#contact">Nous écrire</a></div>
+    </div>
+    <div class="legal"><span>© <span id="year">2026</span> Atelier Nova. Tous droits réservés.</span><span><a href="#" style="display:inline">Mentions légales</a> · <a href="#" style="display:inline">Confidentialité</a></span></div>
+  </div>
+</footer>
+
+<script>
+  // Header border on scroll
+  const header = document.querySelector('header');
+  const onScroll = () => header.classList.toggle('scrolled', scrollY > 10);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Mobile menu
+  const burger = document.getElementById('burger'), menu = document.getElementById('menu');
+  const setMenu = open => {
+    menu.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+  };
+  burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+  // Reveal on scroll + counters
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const count = el => {
+    const target = +el.dataset.count, suffix = el.dataset.suffix || '', start = performance.now();
+    if (reduced) { el.textContent = target + suffix; return; }
+    const tick = t => {
+      const p = Math.min((t - start) / 1400, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    const n = e.target.querySelector('[data-count]');
+    if (n) count(n);
+    io.unobserve(e.target);
+  }), { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Contact form: validate, then open the visitor's mail client pre-filled
+  const form = document.getElementById('form'), note = document.getElementById('note');
+  const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const f = form.elements;
+    const checks = [
+      [f.nom, f.nom.value.trim() !== ''],
+      [f.email, emailOk(f.email.value.trim())],
+      [f.message, f.message.value.trim() !== '']
+    ];
+    checks.forEach(([el, ok]) => { el.classList.toggle('invalid', !ok); el.setAttribute('aria-invalid', !ok); });
+    const firstBad = checks.find(([, ok]) => !ok);
+    if (firstBad) {
+      note.textContent = 'Merci de renseigner votre nom, un e-mail valide et votre message.';
+      firstBad[0].focus();
+      return;
+    }
+    const subject = `Nouveau projet — ${f.besoin.value}${f.societe.value.trim() ? ' — ' + f.societe.value.trim() : ''}`;
+    const body = `Nom : ${f.nom.value.trim()}\nE-mail : ${f.email.value.trim()}\nEntreprise : ${f.societe.value.trim() || '—'}\nBesoin : ${f.besoin.value}\n\n${f.message.value.trim()}`;
+    location.href = `mailto:bonjour@ateliernova.fr?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    note.textContent = `Merci ${f.nom.value.trim()} ! Votre messagerie s'ouvre pour envoyer le message. Nous répondons sous 48 h.`;
+    form.reset();
+  });
+  form.querySelectorAll('input, textarea').forEach(el => el.addEventListener('input', () => {
+    el.classList.remove('invalid'); el.removeAttribute('aria-invalid');
+  }));
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
