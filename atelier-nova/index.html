@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atelier Nova — Studio</title>
-<meta name="description" content="Atelier Nova, agence de communication : stratégie, identité, films de marque, motion design et campagnes.">
+<title>Atelier Nova — Sites &amp; pubs</title>
+<meta name="description" content="Atelier Nova, agence de communication : création de sites web et de publicités produit pour TikTok et Instagram.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 /*
-VOICE   : studio de cinéma — sobre, nocturne, précis, chaque mouvement a une intention.
-IDEA    : la page se comporte comme un film : chargement en compte, letterbox, timecode, plans, générique.
-PICTURE : un plan d'ouverture en WebGL (encre et lumière), un showreel en motion design, des boucles par expertise.
-COLOUR  : noir pellicule, blanc écran, une seule flamme orange (#ff4a1c) et sa lueur pêche.
+VOICE   : jeune studio, énergique et précis ; on vend des produits, chaque mouvement sert l'attention.
+IDEA    : la page se comporte comme une pub en tournage : compte, letterbox, timecode, plans, générique.
+PICTURE : plan d'ouverture WebGL aux couleurs de la marque, showreel et boucles en motion design (site, TikTok, Instagram, produit).
+COLOUR  : nuit violette, turquoise #00e1d1 en tête, aqua, lavande, violet, bleu canard, lime en étincelle.
 TYPE    : Anton pour les titres d'affiche, Manrope pour le texte, mono seulement pour le timecode.
 */
-:root{color-scheme:dark;--bg:#08080a;--bg2:#111114;--ink:#f3efe8;--mut:#8f8b85;--acc:#ff4a1c;--acc2:#ffb199;--line:rgba(243,239,232,.12);--pad:max(5vw,18px);--ease:cubic-bezier(.16,1,.3,1)}
+:root{color-scheme:dark;--bg:#0d0614;--bg2:#170c22;--ink:#f2eef7;--mut:#a59cb2;--acc:#00e1d1;--aqua:#77d5d7;--lav:#9a6caa;--pur:#5e0970;--teal:#026a8f;--lime:#7eac01;--line:rgba(242,238,247,.12);--pad:max(5vw,18px);--ease:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
 html{scroll-padding-top:72px}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -28,6 +28,7 @@ h2{font-size:clamp(44px,7vw,112px)}
 .band{padding:clamp(80px,12vw,160px) var(--pad)}
 .wrap{max-width:1400px;margin:0 auto}
 .lead{color:var(--mut);font-size:17px;max-width:46ch}
+.note{color:var(--mut);font-size:14px}
 :focus-visible{outline:2px solid var(--acc);outline-offset:4px}
 
 /* Grain + cursor */
@@ -38,43 +39,43 @@ h2{font-size:clamp(44px,7vw,112px)}
 .has-cursor,.has-cursor a,.has-cursor button,.has-cursor [data-cursor]{cursor:none}
 .cursor.hov{width:44px;height:44px;margin:-22px 0 0 -22px}
 .cursor.big{width:104px;height:104px;margin:-52px 0 0 -52px;background:var(--acc);mix-blend-mode:normal}
-.cursor span{font-size:13px;font-weight:700;color:#08080a}
+.cursor span{font-size:13px;font-weight:700;color:var(--bg)}
 
 /* Loader */
 #loader{position:fixed;inset:0;z-index:95;pointer-events:none}
-#loader .bar{position:absolute;left:0;right:0;height:50.5%;background:#000;transition:height 1.3s var(--ease)}
+#loader .bar{position:absolute;left:0;right:0;height:50.5%;background:#06030a;transition:height 1.3s var(--ease)}
 #loader .top{top:0}#loader .bot{bottom:0}
-#loader .lc{position:absolute;inset:0;display:grid;place-items:center;font-family:Anton,sans-serif;font-size:clamp(80px,18vw,240px);color:var(--ink);transition:opacity .4s}
-#loader .lc small{position:absolute;bottom:12vh;font:500 13px "JetBrains Mono",monospace;color:var(--mut);letter-spacing:.05em}
+#loader .lc{position:absolute;inset:0;display:grid;place-items:center;font-family:Anton,sans-serif;font-size:clamp(80px,18vw,240px);color:var(--acc);transition:opacity .4s}
+#loader .lc small{position:absolute;bottom:12vh;font:500 13px "JetBrains Mono",monospace;color:var(--mut)}
 #loader.done .bar{height:0}#loader.done .lc{opacity:0}
 
 /* Nav */
 .nav{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px var(--pad);mix-blend-mode:difference;transition:transform .5s var(--ease)}
 .nav.hide{transform:translateY(-110%)}
 .logo{font-family:Anton,sans-serif;font-size:24px;text-transform:uppercase;display:flex;align-items:center;gap:10px}
-.logo i{width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.logo i{width:12px;height:12px;border-radius:50%;background:conic-gradient(var(--acc),var(--lav),var(--lime),var(--acc))}
 .links{display:flex;gap:28px;font-size:15px}
 .links a{position:relative}
 .links a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
 .links a:hover::after{transform:scaleX(1);transform-origin:left}
 .pill{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid currentColor;font-size:15px;font-weight:500;transition:background .3s,color .3s,transform .3s var(--ease)}
 .pill:hover{background:var(--ink);color:var(--bg)}
-.pill.fill{background:var(--acc);border-color:var(--acc);color:#0b0b0f}
-.pill.fill:hover{background:var(--ink);border-color:var(--ink)}
+.pill.fill{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.pill.fill:hover{background:var(--lime);border-color:var(--lime)}
 
 /* Hero */
 .hero{position:relative;height:100svh;min-height:600px;overflow:hidden;display:flex;align-items:flex-end;padding:0 var(--pad) calc(7vh + 48px)}
 #gl{position:absolute;inset:0;width:100%;height:100%}
-#gl.nogl{background:radial-gradient(circle at 70% 35%,#ff6a3d 0,#7a1405 35%,#0b0b0f 70%)}
-.hero::before,.hero::after{content:"";position:absolute;left:0;right:0;height:7vh;background:#000;z-index:2}
+#gl.nogl{background:radial-gradient(circle at 70% 35%,#00e1d1 0,#026a8f 25%,#5e0970 55%,#0d0614 80%)}
+.hero::before,.hero::after{content:"";position:absolute;left:0;right:0;height:7vh;background:#06030a;z-index:2}
 .hero::before{top:0}.hero::after{bottom:0}
-.hud{position:absolute;z-index:3;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;color:rgba(243,239,232,.75)}
+.hud{position:absolute;z-index:3;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;color:rgba(242,238,247,.75)}
 .hud.t{top:calc(7vh + 72px)}.hud.b{bottom:calc(7vh + 14px)}
 .rec{display:flex;align-items:center;gap:8px}
-.rec i{width:9px;height:9px;border-radius:50%;background:var(--acc);animation:blink 1.2s steps(2) infinite}
+.rec i{width:9px;height:9px;border-radius:50%;background:var(--lime);animation:blink 1.2s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
 .hero-in{position:relative;z-index:3;width:100%}
-.hero h1{font-size:clamp(60px,12.5vw,210px);letter-spacing:-.005em}
+.hero h1{font-size:clamp(60px,12.5vw,210px)}
 .hero h1 .l{display:block;overflow:hidden}
 .hero h1 .l span{display:block;transform:translateY(110%);transition:transform 1.4s var(--ease)}
 .hero.in h1 .l span{transform:none}
@@ -82,13 +83,14 @@ h2{font-size:clamp(44px,7vw,112px)}
 .hero.in h1 .l:nth-child(3) span{transition-delay:.24s}
 .hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:28px;opacity:0;transform:translateY(20px);transition:opacity 1s .6s,transform 1.2s .6s var(--ease)}
 .hero.in .hero-row{opacity:1;transform:none}
-.hero-row p{max-width:42ch;color:rgba(243,239,232,.82);font-size:18px}
+.hero-row p{max-width:44ch;color:rgba(242,238,247,.85);font-size:18px}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
 
 /* Manifesto */
 .manifesto p{font-family:Anton,sans-serif;text-transform:uppercase;font-size:clamp(34px,5.4vw,84px);line-height:1.02;max-width:20ch}
 .gs .manifesto .w{opacity:.14}
 .manifesto .w.hl{color:var(--acc)}
+.manifesto .w.hl2{color:var(--lime)}
 .mani-foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:48px;color:var(--mut)}
 
 /* Reel */
@@ -97,12 +99,13 @@ h2{font-size:clamp(44px,7vw,112px)}
 .reel-frame:fullscreen{border-radius:0;aspect-ratio:auto}
 #reel{position:absolute;inset:0;width:100%;height:100%}
 .reel-ui{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(12px,2vw,24px);pointer-events:none}
-.reel-ui .row{display:flex;justify-content:space-between;align-items:center;gap:12px;color:rgba(243,239,232,.85)}
-.reel-ui button{pointer-events:auto;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(8,8,10,.55);backdrop-filter:blur(8px);font-size:14px;font-weight:500}
-.prog{height:2px;background:rgba(243,239,232,.2);margin-top:10px;position:relative}
-.prog i{position:absolute;left:0;top:0;bottom:0;background:var(--acc);width:0}
+.reel-ui .row{display:flex;justify-content:space-between;align-items:center;gap:12px;color:rgba(242,238,247,.9)}
+.reel-ui .row.top span{background:rgba(13,6,20,.5);padding:4px 10px;border-radius:999px}
+.reel-ui button{pointer-events:auto;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(13,6,20,.6);backdrop-filter:blur(8px);font-size:14px;font-weight:500}
+.prog{height:3px;background:rgba(242,238,247,.2);margin-top:10px;position:relative;border-radius:3px;overflow:hidden}
+.prog i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--acc),var(--lime));width:0}
 .chapters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px;color:var(--mut);font-size:14px}
-.chapters span{border-top:1px solid var(--line);padding-top:10px;transition:color .3s,border-color .3s}
+.chapters span{border-top:2px solid var(--line);padding-top:10px;transition:color .3s,border-color .3s}
 .chapters span.on{color:var(--ink);border-color:var(--acc)}
 
 /* Expertises */
@@ -116,72 +119,82 @@ h2{font-size:clamp(44px,7vw,112px)}
 .pmeta p{color:var(--mut)}
 .tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
 .tags li{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.panel:nth-child(1) .tags li{border-color:rgba(0,225,209,.4)}
+.panel:nth-child(2) .tags li{border-color:rgba(154,108,170,.6)}
+.panel:nth-child(3) .tags li{border-color:rgba(126,172,1,.6)}
+.panel:nth-child(4) .tags li{border-color:rgba(119,213,215,.5)}
 
-/* Work */
+/* Formats */
 .work .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
-.note{color:var(--mut);font-size:14px}
 .rows{list-style:none;border-top:1px solid var(--line)}
-.prow{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto 80px;gap:24px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line);overflow:hidden}
-.prow::before{content:"";position:absolute;inset:0;background:var(--acc);transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--ease);z-index:0}
+.prow{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto) 110px;gap:24px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line);overflow:hidden}
+.prow::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--acc),var(--aqua) 50%,var(--lime));transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--ease);z-index:0}
 .prow:hover::before{transform:scaleY(1)}
 .prow>*{position:relative;z-index:1;transition:transform .6s var(--ease),color .3s}
-.prow .rn{font-family:Anton,sans-serif;text-transform:uppercase;font-size:clamp(36px,6vw,92px);line-height:1}
+.prow .rn{font-family:Anton,sans-serif;text-transform:uppercase;font-size:clamp(34px,5.6vw,88px);line-height:1}
 .prow .rc{color:var(--mut)}
-.prow .ry{text-align:right;font-family:"JetBrains Mono",monospace;font-size:14px;color:var(--mut)}
-.prow:hover .rn{transform:translateX(24px);color:#0b0b0f}
-.prow:hover .rc,.prow:hover .ry{color:#0b0b0f}
-.preview{position:fixed;left:0;top:0;width:340px;aspect-ratio:4/3;border-radius:14px;overflow:hidden;pointer-events:none;z-index:70;transform:scale(0);transition:transform .5s var(--ease);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.prow .ry{text-align:right;font-family:"JetBrains Mono",monospace;font-size:14px;color:var(--acc);white-space:nowrap}
+.prow:hover .rn{transform:translateX(24px);color:var(--bg)}
+.prow:hover .rc,.prow:hover .ry{color:var(--bg)}
+.pv-wrap{position:fixed;left:0;top:0;z-index:70;pointer-events:none}
+.preview{width:340px;aspect-ratio:4/3;border-radius:14px;overflow:hidden;transform:scale(0);transition:transform .5s var(--ease);box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .preview.on{transform:scale(1)}
 .preview canvas{width:100%;height:100%;display:block}
-.pv-wrap{position:fixed;left:0;top:0;z-index:70;pointer-events:none}
 
-/* Numbers */
+/* Engagements + méthode */
 .ngrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
 .stat{padding:32px 20px 0 0}
 .stat+.stat{border-left:1px solid var(--line);padding-left:20px}
-.stat b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(56px,7vw,110px);line-height:1}
-.stat span{color:var(--mut);font-size:15px}
-.chart{margin-top:clamp(56px,7vw,96px);background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,36px)}
-.chart-h{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px}
-.chart-h h3{font-size:clamp(26px,2.6vw,40px)}
-.fig{position:relative;min-height:340px}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.fig .ln{fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:stroke-dashoffset 2.6s var(--ease)}
-.fig .ar{transition:opacity 1.4s 1s}
-.fig text{fill:var(--mut);font:12px Manrope,sans-serif}
-.fig .lab{fill:var(--ink);font:700 14px Manrope,sans-serif}
+.stat b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(56px,7vw,110px);line-height:1;white-space:nowrap}
+.stat:nth-child(1) b{color:var(--acc)}.stat:nth-child(2) b{color:var(--lav)}.stat:nth-child(3) b{color:var(--lime)}.stat:nth-child(4) b{color:var(--aqua)}
+.stat>span{color:var(--mut);font-size:15px}
+.stat b span{font:inherit;color:inherit}
+.method{margin-top:clamp(64px,8vw,112px)}
+.method .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.steps{position:relative;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-top:40px;--p:0}
+.rail{position:absolute;left:0;right:0;top:9px;height:3px;background:var(--line);border-radius:3px}
+.rail i{position:absolute;inset:0;background:linear-gradient(90deg,var(--acc),var(--lav),var(--lime));transform-origin:left;transform:scaleX(var(--p));border-radius:3px}
+.step{position:relative}
+.step::before{content:"";position:absolute;top:-38px;left:0;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--line);transition:background .4s,border-color .4s,box-shadow .4s}
+.step.on::before{background:var(--acc);border-color:var(--acc);box-shadow:0 0 0 8px rgba(0,225,209,.15)}
+.step .sd{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--acc)}
+.step h3{font-size:clamp(30px,3vw,44px);margin:8px 0 10px}
+.step p{color:var(--mut);font-size:15px}
 
 /* Marquee */
 .mq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0}
 .mq-in{will-change:transform}
-.mq-track{display:inline-flex;white-space:nowrap;gap:56px;animation:mq 30s linear infinite;font-family:Anton,sans-serif;text-transform:uppercase;font-size:clamp(36px,5vw,72px);color:transparent;-webkit-text-stroke:1px rgba(243,239,232,.55)}
-.mq-track span::after{content:"●";color:var(--acc);-webkit-text-stroke:0;font-size:.35em;margin-left:56px;vertical-align:middle}
+.mq-track{display:inline-flex;white-space:nowrap;gap:56px;animation:mq 30s linear infinite;font-family:Anton,sans-serif;text-transform:uppercase;font-size:clamp(36px,5vw,72px);color:transparent;-webkit-text-stroke:1px rgba(242,238,247,.55)}
+.mq-track span::after{content:"●";color:var(--lime);-webkit-text-stroke:0;font-size:.35em;margin-left:56px;vertical-align:middle}
+.mq-track span:nth-child(3n+2)::after{color:var(--acc)}
+.mq-track span:nth-child(3n)::after{color:var(--lav)}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* CTA */
-.cta{position:relative;overflow:hidden;background:var(--acc);color:#0b0b0f}
+.cta{position:relative;overflow:hidden;background:linear-gradient(125deg,#00e1d1 0%,#77d5d7 38%,#9a6caa 100%);color:var(--bg)}
 .cta h2{font-size:clamp(56px,10vw,170px)}
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);margin-top:clamp(40px,6vw,80px)}
-.info{display:grid;gap:8px;align-content:start;font-size:18px}
-.info p{opacity:.75;font-size:16px;margin-bottom:12px;max-width:36ch}
+.info{display:grid;gap:8px;align-content:start;font-size:18px;font-weight:500}
+.info p{font-size:16px;margin-bottom:12px;max-width:36ch;font-weight:400}
 form{display:grid;gap:22px}
 .frow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
 .field{display:grid;gap:6px}
 label{font-size:14px;font-weight:700}
-input,select,textarea{font:inherit;font-size:16px;background:transparent;border:0;border-bottom:1.5px solid #0b0b0f;padding:10px 0;color:#0b0b0f;outline:none;border-radius:0;min-height:44px}
-input::placeholder,textarea::placeholder{color:rgba(11,11,15,.5)}
+input,select,textarea{font:inherit;font-size:16px;background:transparent;border:0;border-bottom:1.5px solid var(--bg);padding:10px 0;color:var(--bg);outline:none;border-radius:0;min-height:44px}
+input::placeholder,textarea::placeholder{color:rgba(13,6,20,.55)}
 input:focus,select:focus,textarea:focus{border-bottom-width:3px}
 .invalid{border-bottom-style:dashed!important;border-bottom-color:#fff!important}
 textarea{resize:vertical;min-height:110px}
-.cta .pill{justify-self:start;background:#0b0b0f;color:var(--ink);border-color:#0b0b0f}
-.cta .pill:hover{background:var(--ink);color:#0b0b0f}
-.fnote{min-height:1.5em;font-size:15px}
+.cta .pill{justify-self:start;background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.cta .pill:hover{background:var(--pur);border-color:var(--pur)}
+.fnote{min-height:1.5em;font-size:15px;font-weight:500}
 
 footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
 .fgrid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
 .fgrid .logo{color:var(--ink);font-size:clamp(56px,11vw,180px);line-height:.9}
+.fgrid .logo i{width:.18em;height:.18em}
 .flinks{display:flex;gap:24px;flex-wrap:wrap}
-.flinks a:hover{color:var(--ink)}
+.flinks a:hover{color:var(--acc)}
 .legal{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
 
 @media (max-width:900px){
@@ -192,13 +205,15 @@ footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
   .stat:nth-child(3){border-left:0;padding-left:0}
   .cgrid{grid-template-columns:minmax(0,1fr)}
   .chapters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:56px}
+  .rail{display:none}
 }
 @media (max-width:600px){
   .hud .hide-s{display:none}
   .reel-frame{aspect-ratio:4/3}
   .prow{grid-template-columns:minmax(0,1fr) auto;padding:22px 0}
   .prow .rc{grid-row:2;font-size:14px}
-  .ngrid,.frow{grid-template-columns:minmax(0,1fr)}
+  .ngrid,.frow,.steps{grid-template-columns:minmax(0,1fr)}
   .stat+.stat{border-left:0;padding-left:0}
   .nav .pill{display:none}
 }
@@ -212,7 +227,7 @@ footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
 
 <div id="loader" aria-hidden="true">
   <div class="bar top"></div><div class="bar bot"></div>
-  <div class="lc"><span id="lc">0</span><small>Atelier Nova — chargement de la bobine</small></div>
+  <div class="lc"><span id="lc">0</span><small>Atelier Nova — moteur, ça tourne</small></div>
 </div>
 <div class="grain" aria-hidden="true"></div>
 <div class="cursor" id="cur" aria-hidden="true"><span id="curtxt"></span></div>
@@ -220,7 +235,7 @@ footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
 <header class="nav" id="nav">
   <a href="#top" class="logo"><i></i>Atelier Nova</a>
   <nav class="links" aria-label="Navigation principale">
-    <a href="#showreel">Showreel</a><a href="#expertises">Expertises</a><a href="#projets">Projets</a><a href="#chiffres">Résultats</a>
+    <a href="#showreel">Showreel</a><a href="#expertises">Services</a><a href="#formats">Formats</a><a href="#methode">Méthode</a>
   </nav>
   <a href="#contact" class="pill mag">Parlons projet</a>
 </header>
@@ -230,95 +245,102 @@ footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
     <canvas id="gl" aria-hidden="true"></canvas>
     <div class="hud t mono" aria-hidden="true"><span class="rec"><i></i>REC</span><span id="tc">00:00:00:00</span></div>
     <div class="hero-in">
-      <h1><span class="l"><span>Des marques</span></span><span class="l"><span>qu'on ne quitte</span></span><span class="l"><span>plus des yeux.</span></span></h1>
+      <h1><span class="l"><span>Des sites</span></span><span class="l"><span>et des pubs</span></span><span class="l"><span>qui font vendre.</span></span></h1>
       <div class="hero-row">
-        <p>Atelier Nova est une agence de communication qui pense comme un studio de cinéma : stratégie, identité, films de marque et motion design.</p>
+        <p>Atelier Nova est une nouvelle agence de communication. Nous créons votre site web et les publicités de vos produits pour TikTok et Instagram, du concept au montage.</p>
         <div class="ctas">
           <a href="#showreel" class="pill fill mag" data-cursor="Lecture">Voir le showreel</a>
-          <a href="#contact" class="pill mag">Démarrer un projet</a>
+          <a href="#contact" class="pill mag">Lancer mon projet</a>
         </div>
       </div>
     </div>
-    <div class="hud b mono" aria-hidden="true"><span>Scène 01 — Paris</span><span class="hide-s">4K · 24 i/s · 2.39:1</span></div>
+    <div class="hud b mono" aria-hidden="true"><span>Prise 01 — Lancement</span><span class="hide-s">9:16 · 16:9 · 4K</span></div>
   </section>
 
   <section class="band manifesto">
     <div class="wrap">
-      <p id="mani">Une marque ne se raconte pas, elle se met en scène. Nous écrivons le scénario, nous composons chaque plan et nous faisons en sorte que votre public reste jusqu'au générique.</p>
-      <div class="mani-foot"><span>Notre manifeste</span><span>Stratégie · Image · Mouvement</span></div>
+      <p id="mani">Votre produit mérite mieux qu'un scroll. Nous construisons le site qui convertit et la pub qui arrête le pouce, du premier plan jusqu'à l'achat.</p>
+      <div class="mani-foot"><span>Notre promesse</span><span>Web · TikTok · Instagram</span></div>
     </div>
   </section>
 
   <section class="reel" id="showreel">
     <div class="reel-frame" id="reelFrame" data-cursor="Pause">
-      <canvas id="reel" aria-label="Showreel animé en motion design"></canvas>
+      <canvas id="reel" aria-label="Showreel animé : site web, pub TikTok, Instagram, produit"></canvas>
       <div class="reel-ui">
-        <div class="row mono"><span>Showreel 2026</span><span id="rtc">00:00:00:00</span></div>
+        <div class="row top mono"><span>Showreel</span><span id="rtc">00:00:00:00</span></div>
         <div>
           <div class="row"><button id="rplay" type="button">Pause</button><button id="rfull" type="button">Plein écran</button></div>
           <div class="prog"><i id="rprog"></i></div>
         </div>
       </div>
     </div>
-    <div class="chapters" id="chap"><span class="on">Stratégie</span><span>Identité</span><span>Social</span><span>Campagnes</span></div>
+    <div class="chapters" id="chap"><span class="on">Sites web</span><span>Pubs TikTok</span><span>Instagram</span><span>Mise en valeur produit</span></div>
   </section>
 
   <section class="exp" id="expertises">
     <div class="exp-head">
-      <h2>Quatre métiers,<br>un seul plan.</h2>
-      <p class="lead">Chaque expertise a sa caméra. Ensemble, elles tournent le même film : le vôtre.</p>
+      <h2>Ce qu'on<br>crée pour vous.</h2>
+      <p class="lead">Un site pour convaincre, des pubs pour attirer. Les deux parlent la même langue : la vôtre.</p>
     </div>
     <div class="exp-track" id="track">
-      <article class="panel"><canvas data-scene="0" aria-hidden="true"></canvas><div class="pmeta"><h3>Stratégie de marque</h3><p>Positionnement, plateforme de marque, messages clés. On trouve l'idée qui tient tout le reste.</p><ul class="tags"><li>Audit</li><li>Plateforme</li><li>Naming</li></ul></div></article>
-      <article class="panel"><canvas data-scene="1" aria-hidden="true"></canvas><div class="pmeta"><h3>Identité &amp; motion</h3><p>Logo, typographie, système visuel et sa version animée : une identité pensée pour bouger.</p><ul class="tags"><li>Logo</li><li>Charte</li><li>Motion design</li></ul></div></article>
-      <article class="panel"><canvas data-scene="2" aria-hidden="true"></canvas><div class="pmeta"><h3>Social &amp; contenus</h3><p>Ligne éditoriale, formats verticaux, tournages légers et animation de communauté au quotidien.</p><ul class="tags"><li>Reels &amp; TikTok</li><li>Community</li><li>Rédaction</li></ul></div></article>
-      <article class="panel"><canvas data-scene="3" aria-hidden="true"></canvas><div class="pmeta"><h3>Films &amp; campagnes</h3><p>Films de marque, lancements, campagnes payantes et relations presse pour faire du bruit au bon endroit.</p><ul class="tags"><li>Film de marque</li><li>Social ads</li><li>RP</li></ul></div></article>
+      <article class="panel"><canvas data-scene="0" aria-hidden="true"></canvas><div class="pmeta"><h3>Création de sites web</h3><p>Sites vitrines et boutiques en ligne, rapides, beaux sur mobile et pensés pour transformer les visites en clients.</p><ul class="tags"><li>Site vitrine</li><li>E-commerce</li><li>Landing page</li></ul></div></article>
+      <article class="panel"><canvas data-scene="1" aria-hidden="true"></canvas><div class="pmeta"><h3>Pubs produits TikTok</h3><p>Des vidéos verticales qui accrochent dès la première seconde, au rythme et aux codes de TikTok.</p><ul class="tags"><li>Vidéo 9:16</li><li>Format UGC</li><li>TikTok Ads</li></ul></div></article>
+      <article class="panel"><canvas data-scene="2" aria-hidden="true"></canvas><div class="pmeta"><h3>Pubs Instagram</h3><p>Reels, stories et carrousels pour montrer vos produits sous leur meilleur angle et faire revenir vos abonnés.</p><ul class="tags"><li>Reels</li><li>Stories</li><li>Carrousels</li></ul></div></article>
+      <article class="panel"><canvas data-scene="3" aria-hidden="true"></canvas><div class="pmeta"><h3>Visuels &amp; motion produit</h3><p>Packshots, animations et vidéos produit qui servent partout : sur le site, en pub et sur vos réseaux.</p><ul class="tags"><li>Packshot</li><li>Motion design</li><li>Vidéo 4K</li></ul></div></article>
     </div>
   </section>
 
-  <section class="band work" id="projets">
+  <section class="band work" id="formats">
     <div class="wrap">
-      <div class="head"><h2>Projets choisis</h2><p class="note">Projets, chiffres et références d'exemple pour la maquette.</p></div>
+      <div class="head"><h2>Nos formats</h2><p class="note">Survolez un format pour voir l'aperçu.</p></div>
       <ul class="rows">
-        <li class="prow" data-scene="1" data-cursor="Voir"><span class="rn">Maison Solène</span><span class="rc">Identité &amp; packaging</span><span class="ry">2026</span></li>
-        <li class="prow" data-scene="3" data-cursor="Voir"><span class="rn">Halo Festival</span><span class="rc">Campagne &amp; film</span><span class="ry">2026</span></li>
-        <li class="prow" data-scene="2" data-cursor="Voir"><span class="rn">Le Comptoir</span><span class="rc">Social media</span><span class="ry">2025</span></li>
-        <li class="prow" data-scene="0" data-cursor="Voir"><span class="rn">Kinetik</span><span class="rc">Plateforme de marque</span><span class="ry">2025</span></li>
-        <li class="prow" data-scene="1" data-cursor="Voir"><span class="rn">Verdure</span><span class="rc">Lancement d'app</span><span class="ry">2025</span></li>
+        <li class="prow" data-scene="0" data-cursor="Voir"><span class="rn">Site vitrine</span><span class="rc">Présenter votre marque</span><span class="ry">Web</span></li>
+        <li class="prow" data-scene="0" data-cursor="Voir"><span class="rn">Boutique en ligne</span><span class="rc">Vendre 24 h/24</span><span class="ry">E-commerce</span></li>
+        <li class="prow" data-scene="1" data-cursor="Voir"><span class="rn">Pub TikTok</span><span class="rc">Faire découvrir le produit</span><span class="ry">9:16</span></li>
+        <li class="prow" data-scene="2" data-cursor="Voir"><span class="rn">Reels &amp; stories</span><span class="rc">Animer votre communauté</span><span class="ry">9:16 · 1:1</span></li>
+        <li class="prow" data-scene="3" data-cursor="Voir"><span class="rn">Vidéo produit</span><span class="rc">Le mettre en valeur partout</span><span class="ry">4K</span></li>
       </ul>
     </div>
     <div class="pv-wrap" id="pvw"><div class="preview" id="pv"><canvas id="pvc"></canvas></div></div>
   </section>
 
-  <section class="band" id="chiffres" style="padding-top:0">
+  <section class="band" id="methode" style="padding-top:0">
     <div class="wrap">
       <div class="ngrid">
-        <div class="stat"><b data-count="120">120</b><span>marques accompagnées</span></div>
-        <div class="stat"><b data-count="48">48</b><span>films de marque produits</span></div>
-        <div class="stat"><b data-count="12">12</b><span>années de métier</span></div>
-        <div class="stat"><b data-count="14">14</b><span>talents au studio</span></div>
+        <div class="stat"><b><span data-count="48">48</span> h</b><span>pour vous présenter un premier concept</span></div>
+        <div class="stat"><b>9:16</b><span>des pubs pensées pour le vertical</span></div>
+        <div class="stat"><b data-count="3">3</b><span>formats livrés par pub : TikTok, Reel, Story</span></div>
+        <div class="stat"><b><span data-count="100">100</span> %</b><span>de nos sites adaptés au mobile</span></div>
       </div>
-      <div class="chart">
-        <div class="chart-h"><h3>La portée monte à chaque plan</h3><span class="note">Exemple : vues cumulées d'une campagne, en milliers, sur 12 semaines</span></div>
-        <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Courbe de portée en hausse sur douze semaines"></svg></div>
+      <p class="note" style="margin-top:16px">Engagements d'exemple, à ajuster selon votre offre.</p>
+      <div class="method">
+        <div class="head"><h2>De l'idée<br>à la vente.</h2><p class="lead">Une méthode courte et claire, pour lancer vite sans rien laisser au hasard.</p></div>
+        <ol class="steps" id="steps">
+          <li class="rail" aria-hidden="true"><i></i></li>
+          <li class="step"><span class="sd">Étape 1</span><h3>Brief</h3><p>On découvre votre produit, vos clients et vos objectifs de vente.</p></li>
+          <li class="step"><span class="sd">Étape 2</span><h3>Concept</h3><p>Maquette du site et scripts des pubs : vous validez avant de produire.</p></li>
+          <li class="step"><span class="sd">Étape 3</span><h3>Production</h3><p>Développement, tournage, montage et motion design aux formats de chaque réseau.</p></li>
+          <li class="step"><span class="sd">Étape 4</span><h3>Lancement</h3><p>Mise en ligne, diffusion des pubs et suivi des résultats pour améliorer la suite.</p></li>
+        </ol>
       </div>
     </div>
   </section>
 
   <div class="mq" aria-hidden="true"><div class="mq-in" id="mqin"><div class="mq-track">
-    <span>Films de marque</span><span>Motion design</span><span>Identité visuelle</span><span>Social media</span><span>Relations presse</span>
-    <span>Films de marque</span><span>Motion design</span><span>Identité visuelle</span><span>Social media</span><span>Relations presse</span>
+    <span>Sites web</span><span>Pubs TikTok</span><span>Reels Instagram</span><span>Stories</span><span>Boutiques en ligne</span><span>Motion design</span>
+    <span>Sites web</span><span>Pubs TikTok</span><span>Reels Instagram</span><span>Stories</span><span>Boutiques en ligne</span><span>Motion design</span>
   </div></div></div>
 
   <section class="band cta" id="contact">
     <div class="wrap">
-      <h2>Faisons un film<br>de votre marque.</h2>
+      <h2>Lançons<br>votre produit.</h2>
       <div class="cgrid">
         <div class="info">
-          <p>Racontez-nous votre projet. Nous répondons sous 48 heures avec une première intention.</p>
+          <p>Parlez-nous de votre produit et de vos envies. Nous revenons vers vous avec une première idée de site ou de pub.</p>
           <span>bonjour@ateliernova.fr</span>
           <span>+33 1 23 45 67 89</span>
-          <span>12 rue des Arts, 75011 Paris</span>
+          <span>Paris &amp; à distance</span>
         </div>
         <form id="form" novalidate>
           <div class="frow">
@@ -326,10 +348,10 @@ footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
             <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" placeholder="vous@entreprise.fr" autocomplete="email" required></div>
           </div>
           <div class="frow">
-            <div class="field"><label for="societe">Entreprise</label><input id="societe" name="societe" placeholder="Nom de l'entreprise" autocomplete="organization"></div>
-            <div class="field"><label for="besoin">Besoin</label><select id="besoin" name="besoin"><option>Film de marque</option><option>Identité &amp; motion</option><option>Stratégie de marque</option><option>Social &amp; contenus</option><option>Campagne / RP</option></select></div>
+            <div class="field"><label for="societe">Marque ou entreprise</label><input id="societe" name="societe" placeholder="Nom de la marque" autocomplete="organization"></div>
+            <div class="field"><label for="besoin">Besoin</label><select id="besoin" name="besoin"><option>Création de site web</option><option>Pub TikTok</option><option>Pub Instagram</option><option>Site + pubs</option><option>Autre</option></select></div>
           </div>
-          <div class="field"><label for="message">Votre projet</label><textarea id="message" name="message" placeholder="Le pitch en quelques lignes…" required></textarea></div>
+          <div class="field"><label for="message">Votre projet</label><textarea id="message" name="message" placeholder="Votre produit, votre cible, votre délai…" required></textarea></div>
           <button class="pill mag" type="submit">Envoyer le message</button>
           <p class="fnote" id="fnote" role="status" aria-live="polite"></p>
         </form>
@@ -341,7 +363,7 @@ footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
 <footer>
   <div class="fgrid">
     <a href="#top" class="logo"><i></i>Atelier Nova</a>
-    <div class="flinks"><a href="#">Instagram</a><a href="#">LinkedIn</a><a href="#">Vimeo</a><a href="#">Behance</a></div>
+    <div class="flinks"><a href="#">TikTok</a><a href="#">Instagram</a><a href="#">LinkedIn</a></div>
   </div>
   <div class="legal"><span>© <span id="yr">2026</span> Atelier Nova. Tous droits réservés.</span><span><a href="#">Mentions légales</a> · <a href="#">Confidentialité</a></span></div>
 </footer>
@@ -358,7 +380,7 @@ const hasGS = !!(G && ST);
 if (hasGS) { G.registerPlugin(ST); document.documentElement.classList.add('gs'); }
 $('#yr').textContent = new Date().getFullYear();
 
-const ACC = '#ff4a1c', ACC2 = '#ffb199', INK = '#f3efe8', BK = '#0b0b0f';
+const ACC = '#00e1d1', AQUA = '#77d5d7', LAV = '#9a6caa', PUR = '#5e0970', TEAL = '#026a8f', LIME = '#7eac01', INK = '#f2eef7', BK = '#0d0614';
 const cl = x => Math.max(0, Math.min(1, x)), ez = x => 1 - Math.pow(1 - cl(x), 3);
 const tc = t => { const f = Math.floor(t * 24); return [Math.floor(f / 86400), Math.floor(f / 1440) % 60, Math.floor(f / 24) % 60, f % 24].map(v => String(v).padStart(2, '0')).join(':'); };
 
@@ -403,9 +425,9 @@ if (fine) {
 const nav = $('#nav'); let lastY = scrollY;
 addEventListener('scroll', () => { const yy = scrollY; nav.classList.toggle('hide', yy > lastY && yy > 200); lastY = yy; }, { passive: true });
 
-/* ---------- WebGL hero: ink and light ---------- */
+/* ---------- WebGL hero: ink in brand colours ---------- */
 const glc = $('#gl');
-const gl = glc.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: false });
+const gl = glc.getContext('webgl', { antialias: false, alpha: false });
 let shader = null, mx = .5, my = .5, smx = .5, smy = .5;
 addEventListener('mousemove', e => { mx = e.clientX / innerWidth; my = 1 - e.clientY / innerHeight; });
 if (gl) {
@@ -416,10 +438,11 @@ if (gl) {
   float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
   void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=(gl_FragCoord.xy-.5*r)/r.y;p+=(m-.5)*.25;
   float q=fbm(p*1.5+vec2(t*.04,t*.03));float w=fbm(p*2.1+q*2.2+vec2(-t*.05,t*.04));float f=fbm(p*1.1+w*1.9);
-  vec3 c=mix(vec3(.015,.015,.02),vec3(.42,.04,.02),smoothstep(.32,.74,f));
-  c=mix(c,vec3(1.,.29,.11),smoothstep(.6,.88,f)*.95);
-  c+=vec3(1.,.75,.6)*pow(smoothstep(.68,1.,w),3.)*.7;
-  vec2 lp=vec2(.75*sin(t*.11),.25+.1*cos(t*.17));c+=vec3(1.,.42,.2)*.22*smoothstep(.95,0.,length(p-lp));
+  vec3 c=mix(vec3(.05,.02,.08),vec3(.37,.04,.44),smoothstep(.28,.6,f));
+  c=mix(c,vec3(.01,.42,.56),smoothstep(.5,.72,f));
+  c=mix(c,vec3(0.,.88,.82),smoothstep(.66,.9,f)*.9);
+  c+=vec3(.49,.67,0.)*pow(smoothstep(.72,1.,w),3.)*.8;
+  vec2 lp=vec2(.75*sin(t*.11),.25+.1*cos(t*.17));c+=vec3(.6,.42,.67)*.3*smoothstep(.95,0.,length(p-lp));
   c*=smoothstep(1.25,.25,length(uv-.5)*1.35);
   c+=(h(gl_FragCoord.xy+fract(t)*91.)-.5)*.05;
   gl_FragColor=vec4(c,1.);}`;
@@ -439,6 +462,16 @@ if (!shader) glc.classList.add('nogl');
 
 /* ---------- Motion-design scenes (drawn live on canvas) ---------- */
 function rr(c, x, y, w, h, r) { r = Math.max(0, Math.min(r, w / 2, h / 2)); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function heart(c, x, y, r) { c.beginPath(); c.arc(x - r * .5, y, r * .6, 0, 7); c.arc(x + r * .5, y, r * .6, 0, 7); c.moveTo(x - r * 1.05, y + r * .2); c.lineTo(x, y + r * 1.25); c.lineTo(x + r * 1.05, y + r * .2); c.fill(); }
+function bottle(c, x, y, w, h, spin) {
+  const sw = w * (.75 + .25 * Math.abs(Math.cos(spin)));
+  const g = c.createLinearGradient(x - sw / 2, 0, x + sw / 2, 0); g.addColorStop(0, PUR); g.addColorStop(.45, LAV); g.addColorStop(1, PUR);
+  c.fillStyle = BK; rr(c, x - sw * .26, y - h, sw * .52, h * .16, sw * .08); c.fill();
+  c.fillStyle = LAV; rr(c, x - sw * .2, y - h * .86, sw * .4, h * .16, sw * .06); c.fill();
+  c.fillStyle = g; rr(c, x - sw / 2, y - h * .72, sw, h * .72, sw * .28); c.fill();
+  c.fillStyle = LIME; c.fillRect(x - sw / 2, y - h * .45, sw, h * .14);
+  c.fillStyle = 'rgba(255,255,255,.35)'; rr(c, x - sw * .3 + Math.sin(spin) * sw * .15, y - h * .66, sw * .08, h * .55, sw * .04); c.fill();
+}
 function title(c, W, H, s, u) {
   const fs = Math.round(H * .14); s = s.toUpperCase();
   c.font = `${fs}px Anton, Impact, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
@@ -446,71 +479,103 @@ function title(c, W, H, s, u) {
   c.fillStyle = BK; c.fillRect(x, y, bw * ez(u * 3.2), bh);
   c.save(); c.beginPath(); c.rect(x, y, bw, bh); c.clip();
   c.fillStyle = INK; c.fillText(s, W / 2, H / 2 + (1 - ez(u * 3.2 - .2)) * bh); c.restore();
-  c.fillStyle = ACC; c.fillRect(x, y + bh, bw * ez(u * 3.2 - .35), Math.max(3, H * .01));
+  const g = c.createLinearGradient(x, 0, x + bw, 0); g.addColorStop(0, ACC); g.addColorStop(.5, LAV); g.addColorStop(1, LIME);
+  c.fillStyle = g; c.fillRect(x, y + bh, bw * ez(u * 3.2 - .35), Math.max(3, H * .012));
 }
 const SCENES = [
-  { name: 'Stratégie', bg: BK, word: 'La bonne idée', draw(c, W, H, t) {
-    const R = Math.hypot(W, H) / 2; c.lineWidth = Math.max(1, W / 450);
-    for (let i = 0; i < 7; i++) { const k = (t * .22 + i / 7) % 1; c.strokeStyle = `rgba(255,74,28,${(1 - k) * .85})`; c.beginPath(); c.arc(W / 2, H / 2, k * R, 0, 7); c.stroke(); }
-    c.save(); c.translate(W / 2, H / 2); c.rotate(t * 1.1);
-    const g = c.createLinearGradient(0, 0, R, 0); g.addColorStop(0, 'rgba(255,177,153,.35)'); g.addColorStop(1, 'rgba(255,177,153,0)');
-    c.fillStyle = g; c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, R, 0, .45); c.closePath(); c.fill(); c.restore();
-    for (let i = 0; i < 9; i++) { const a = i * 2.4, d = (.18 + (i % 4) * .09) * Math.min(W, H); const on = Math.sin(t * 1.1 - a) > .85; c.fillStyle = on ? ACC2 : 'rgba(243,239,232,.35)'; c.beginPath(); c.arc(W / 2 + Math.cos(a) * d, H / 2 + Math.sin(a) * d, Math.max(2, W / 260) * (on ? 2 : 1), 0, 7); c.fill(); }
-    c.fillStyle = ACC; c.beginPath(); c.arc(W / 2, H / 2, Math.max(4, W / 90) * (1 + .3 * Math.sin(t * 5)), 0, 7); c.fill();
+  { bg: PUR, word: 'Votre site', draw(c, W, H, t) {
+    const g0 = c.createLinearGradient(0, 0, W, H); g0.addColorStop(0, PUR); g0.addColorStop(1, TEAL); c.fillStyle = g0; c.fillRect(0, 0, W, H);
+    const bw = Math.min(W * .78, H * 1.25), bh = bw * .6, bx = (W - bw) / 2, by = (H - bh) / 2, p = (t * .28) % 1;
+    c.fillStyle = 'rgba(0,0,0,.35)'; rr(c, bx + bw * .02, by + bh * .04, bw, bh, bw * .02); c.fill();
+    c.fillStyle = INK; rr(c, bx, by, bw, bh, bw * .02); c.fill();
+    c.fillStyle = '#e2dbe9'; rr(c, bx, by, bw, bh * .09, bw * .02); c.fill(); c.fillRect(bx, by + bh * .05, bw, bh * .04);
+    [LIME, ACC, LAV].forEach((col, i) => { c.fillStyle = col; c.beginPath(); c.arc(bx + bw * (.03 + i * .03), by + bh * .045, bh * .018, 0, 7); c.fill(); });
+    const ix = bx + bw * .05, iw = bw * .9, top = by + bh * .14;
+    const k = i => ez(p * 6 - i * .7);
+    c.fillStyle = BK; c.fillRect(ix, top, iw * .14 * k(0), bh * .035);
+    for (let i = 0; i < 3; i++) { c.fillStyle = '#b9aec6'; c.fillRect(ix + iw * (.62 + i * .13), top, iw * .09 * k(0), bh * .03); }
+    c.fillStyle = BK; c.fillRect(ix, top + bh * .1, iw * .42 * k(1), bh * .07); c.fillRect(ix, top + bh * .2, iw * .32 * k(1.3), bh * .07);
+    c.fillStyle = '#9c90aa'; c.fillRect(ix, top + bh * .31, iw * .38 * k(1.6), bh * .025); c.fillRect(ix, top + bh * .35, iw * .3 * k(1.7), bh * .025);
+    c.fillStyle = ACC; rr(c, ix, top + bh * .41, iw * .16 * k(2), bh * .07, bh * .035); c.fill();
+    const hg = c.createLinearGradient(ix + iw * .5, top, ix + iw, top + bh * .45); hg.addColorStop(0, ACC); hg.addColorStop(.5, LAV); hg.addColorStop(1, LIME);
+    c.save(); c.globalAlpha = k(2.4); c.fillStyle = hg; rr(c, ix + iw * .52, top + bh * .08, iw * .48, bh * .42, bw * .015); c.fill();
+    c.globalAlpha = k(2.4); bottle(c, ix + iw * .76, top + bh * .46, iw * .09, bh * .34, t * 2); c.restore();
+    for (let i = 0; i < 3; i++) { const kk = k(3 + i * .4); c.fillStyle = ['#e9e3f0', '#e4f6f6', '#eef3df'][i]; rr(c, ix + i * iw * .34, top + bh * .58 + (1 - kk) * bh * .1, iw * .31, bh * .2, bw * .012); c.save(); c.globalAlpha = kk; c.fill(); c.restore(); }
+    const cxp = ix + iw * .08 + Math.sin(p * Math.PI) * iw * .05, cyp = top + bh * .445 + (1 - ez(p * 3)) * bh * .3;
+    if (p > .5 && p < .62) { c.strokeStyle = LIME; c.lineWidth = 3; c.beginPath(); c.arc(cxp, cyp, (p - .5) * bh * 1.2, 0, 7); c.stroke(); }
+    c.fillStyle = BK; c.beginPath(); c.moveTo(cxp, cyp); c.lineTo(cxp, cyp + bh * .07); c.lineTo(cxp + bh * .018, cyp + bh * .052); c.lineTo(cxp + bh * .045, cyp + bh * .05); c.closePath(); c.fill();
   } },
-  { name: 'Identité', bg: ACC, word: 'Une signature', draw(c, W, H, t) {
-    const cols = 9, rows = 5, s = Math.min(W / cols, H / rows) * .98, ox = (W - s * cols) / 2, oy = (H - s * rows) / 2;
-    for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
-      const k = .5 + .5 * Math.sin(t * 2.1 - (i + j) * .5), sz = s * (.3 + .5 * k);
-      c.fillStyle = (i * 7 + j * 3) % 5 === 0 ? INK : BK;
-      c.save(); c.translate(ox + i * s + s / 2, oy + j * s + s / 2); c.rotate(k * Math.PI / 2);
-      rr(c, -sz / 2, -sz / 2, sz, sz, sz / 2 * k); c.fill(); c.restore();
+  { bg: BK, word: 'Pub TikTok', draw(c, W, H, t) {
+    const ph = H * .86, pw = ph * .5, px = (W - pw) / 2, py = (H - ph) / 2, p = (t * .3) % 1;
+    for (let i = 0; i < 14; i++) { const q = (t * .25 + i / 14) % 1, side = i % 2 ? 1 : -1; c.fillStyle = [ACC, LAV, LIME][i % 3]; c.globalAlpha = 1 - q; heart(c, W / 2 + side * (pw * .7 + (i * 37 % 60) / 60 * W * .18), H * .9 - q * H * .8, Math.max(4, H * .02)); }
+    c.globalAlpha = 1;
+    c.save(); rr(c, px, py, pw, ph, pw * .12); c.clip();
+    const g = c.createLinearGradient(0, py, 0, py + ph); g.addColorStop(0, TEAL); g.addColorStop(1, PUR); c.fillStyle = g; c.fillRect(px, py, pw, ph);
+    const bounce = Math.abs(Math.sin(t * 2.4)) * ph * .05;
+    c.fillStyle = 'rgba(0,225,209,.25)'; c.beginPath(); c.ellipse(W / 2, py + ph * .62, pw * .3, ph * .025, 0, 0, 7); c.fill();
+    bottle(c, W / 2, py + ph * .6 - bounce, pw * .32, ph * .42, t * 1.8);
+    for (let i = 0; i < 6; i++) { const a = t * 1.5 + i; c.fillStyle = i % 2 ? LIME : AQUA; c.beginPath(); c.arc(W / 2 + Math.cos(a) * pw * .32, py + ph * .4 + Math.sin(a * 1.3) * ph * .15, Math.max(2, pw * .015), 0, 7); c.fill(); }
+    c.fillStyle = INK; c.font = `700 ${Math.max(10, Math.round(pw * .055))}px Manrope, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('Pour toi', W / 2, py + ph * .06);
+    [0, 1, 2].forEach(i => { const yy = py + ph * (.5 + i * .1), pulse = i === 0 ? 1 + .25 * Math.max(0, Math.sin(t * 5)) : 1; c.fillStyle = 'rgba(242,238,247,.9)'; c.beginPath(); c.arc(px + pw * .88, yy, pw * .045, 0, 7); c.fill(); c.fillStyle = i === 0 ? LIME : PUR; if (i === 0) heart(c, px + pw * .88, yy - pw * .01, pw * .025 * pulse); else { c.beginPath(); c.arc(px + pw * .88, yy, pw * .018, 0, 7); c.fill(); } });
+    c.fillStyle = INK; c.fillRect(px + pw * .06, py + ph * .8, pw * .45, ph * .018); c.fillStyle = 'rgba(242,238,247,.7)'; c.fillRect(px + pw * .06, py + ph * .84, pw * .62, ph * .013); c.fillRect(px + pw * .06, py + ph * .87, pw * .38, ph * .013);
+    c.fillStyle = LIME; rr(c, px + pw * .06, py + ph * .91, pw * .4, ph * .045, ph * .022); c.fill();
+    c.fillStyle = BK; c.font = `700 ${Math.max(9, Math.round(pw * .045))}px Manrope, sans-serif`; c.fillText('Acheter', px + pw * .26, py + ph * .932);
+    c.fillStyle = 'rgba(242,238,247,.3)'; c.fillRect(px, py + ph - 4, pw, 4); c.fillStyle = ACC; c.fillRect(px, py + ph - 4, pw * p, 4);
+    c.restore();
+    c.strokeStyle = INK; c.lineWidth = Math.max(2, pw * .02); rr(c, px, py, pw, ph, pw * .12); c.stroke();
+  } },
+  { bg: INK, word: 'Reels & stories', draw(c, W, H, t) {
+    const n = 5, r = Math.min(W * .045, H * .07), sy = H * .17, sx = W / 2 - (n - 1) * r * 1.5;
+    for (let i = 0; i < n; i++) {
+      const x = sx + i * r * 3, a = t * 2 + i;
+      c.save(); c.translate(x, sy); c.rotate(a);
+      const g = c.createLinearGradient(-r, -r, r, r); g.addColorStop(0, ACC); g.addColorStop(.5, LAV); g.addColorStop(1, LIME);
+      c.strokeStyle = g; c.lineWidth = r * .16; c.beginPath(); c.arc(0, 0, r, 0, 7); c.stroke(); c.restore();
+      c.fillStyle = [PUR, TEAL, LAV, ACC, LIME][i]; c.beginPath(); c.arc(x, sy, r * .78, 0, 7); c.fill();
+    }
+    const gs = Math.min(W * .5, H * .66), cell = gs / 3, gx = (W - gs) / 2, gy = H * .3, p = (t * .32) % 1;
+    const cols = [PUR, ACC, LAV, TEAL, LIME, AQUA, LAV, PUR, ACC];
+    for (let i = 0; i < 9; i++) {
+      const k = ez(p * 4 - i * .25), x = gx + (i % 3) * cell, y = gy + Math.floor(i / 3) * cell, s = cell * .92 * k;
+      c.fillStyle = cols[i]; rr(c, x + (cell - s) / 2, y + (cell - s) / 2, s, s, cell * .06); c.fill();
+      if (k > .9 && i % 3 === 1) { c.fillStyle = INK; heart(c, x + cell / 2, y + cell / 2 - cell * .05, cell * .12 * (1 + .2 * Math.sin(t * 6 + i))); }
+      if (k > .9 && i === 4) bottle(c, x + cell / 2, y + cell * .85, cell * .28, cell * .6, t * 2);
     }
   } },
-  { name: 'Social', bg: INK, word: 'En boucle', draw(c, W, H, t) {
-    const pw = Math.min(W * .2, H * .45), ph = pw * 2, py = (H - ph) / 2, xs = [.28, .5, .72];
-    xs.forEach((fx, n) => {
-      const px = W * fx - pw / 2, sp = [.35, .5, .42][n], ch = ph * .3, gap = ph * .05;
-      c.save(); rr(c, px, py, pw, ph, pw * .14); c.clip(); c.fillStyle = '#e7e1d6'; c.fillRect(px, py, pw, ph);
-      const off = (t * sp * ph) % (ch + gap);
-      for (let k = -1; k < 5; k++) { const y = py + k * (ch + gap) - off + gap; c.fillStyle = [ACC, BK, ACC2][(k + n + 9 + Math.floor(t * sp * ph / (ch + gap))) % 3]; rr(c, px + pw * .08, y, pw * .84, ch, pw * .06); c.fill(); }
-      for (let k = 0; k < 6; k++) { const p = (t * .55 + k / 6 + n * .13) % 1; c.fillStyle = `rgba(255,74,28,${1 - p})`; const hx = px + pw * .78 + Math.sin(p * 9 + k) * pw * .07, hy = py + ph * .9 - p * ph * .55, r = pw * .045 * (1 + p); c.beginPath(); c.arc(hx - r * .5, hy, r * .6, 0, 7); c.arc(hx + r * .5, hy, r * .6, 0, 7); c.moveTo(hx - r, hy + r * .2); c.lineTo(hx, hy + r * 1.2); c.lineTo(hx + r, hy + r * .2); c.fill(); }
-      c.restore(); c.strokeStyle = BK; c.lineWidth = Math.max(2, pw * .03); rr(c, px, py, pw, ph, pw * .14); c.stroke();
-    });
-  } },
-  { name: 'Campagnes', bg: BK, word: 'À l’antenne', draw(c, W, H, t) {
-    const n = 36, bw = W * .84 / n, x0 = W * .08, base = H * .82;
-    const g = c.createLinearGradient(0, base, 0, H * .18); g.addColorStop(0, ACC); g.addColorStop(1, ACC2);
-    c.fillStyle = g;
-    for (let i = 0; i < n; i++) { const hgt = H * .62 * (.1 + .9 * Math.abs(Math.sin(t * 2.6 + i * .55) * Math.sin(t * 1.2 + i * .19))); rr(c, x0 + i * bw + bw * .15, base - hgt, bw * .7, hgt, bw * .3); c.fill(); }
-    c.fillStyle = 'rgba(243,239,232,.25)'; c.fillRect(x0, base + 6, W * .84, 1);
-    if (Math.sin(t * 6) > 0) { c.fillStyle = ACC; c.beginPath(); c.arc(W * .08, H * .12, Math.max(4, W / 120), 0, 7); c.fill(); }
-    c.fillStyle = INK; c.font = `${Math.max(12, Math.round(H * .045))}px "JetBrains Mono", monospace`; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText('ON AIR', W * .08 + Math.max(10, W / 60), H * .12);
+  { bg: TEAL, word: 'Votre produit', draw(c, W, H, t) {
+    const g = c.createRadialGradient(W / 2, H * .45, 0, W / 2, H * .45, Math.max(W, H) * .7); g.addColorStop(0, ACC); g.addColorStop(.35, TEAL); g.addColorStop(1, PUR); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    const sweep = ((t * .35) % 1.4 - .2) * W; const lg = c.createLinearGradient(sweep - W * .15, 0, sweep + W * .15, 0); lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(.5, 'rgba(255,255,255,.18)'); lg.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = lg; c.fillRect(0, 0, W, H);
+    for (let i = 0; i < 16; i++) { const q = (t * .2 + i / 16) % 1; c.strokeStyle = `rgba(242,238,247,${(1 - q) * .6})`; c.lineWidth = 1.5; c.beginPath(); c.arc(W * (.1 + (i * 53 % 80) / 100), H * (1 - q), Math.max(3, H * .012) * (1 + q), 0, 7); c.stroke(); }
+    c.fillStyle = 'rgba(13,6,20,.35)'; c.beginPath(); c.ellipse(W / 2, H * .8, H * .28, H * .05, 0, 0, 7); c.fill();
+    c.strokeStyle = AQUA; c.lineWidth = 2; c.beginPath(); c.ellipse(W / 2, H * .8, H * .3, H * .055, 0, 0, 7); c.stroke();
+    bottle(c, W / 2, H * .8, H * .22, H * .62, t * 1.4);
+    c.save(); c.translate(W / 2 + H * .3, H * .3); c.rotate(t * .8);
+    c.fillStyle = LIME; c.beginPath(); for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2, rad = i % 2 ? H * .09 : H * .11; c.lineTo(Math.cos(a) * rad, Math.sin(a) * rad); } c.closePath(); c.fill();
+    c.rotate(-t * .8 - .2); c.fillStyle = BK; c.font = `${Math.round(H * .045)}px Anton, Impact, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('NOUVEAU', 0, 0); c.restore();
   } }
 ];
 const paint = (c, W, H, i, t, u, txt) => { const S = SCENES[i]; c.fillStyle = S.bg; c.fillRect(0, 0, W, H); S.draw(c, W, H, t); if (txt) title(c, W, H, S.word, u); };
 const fit = cv => { const d = Math.min(devicePixelRatio || 1, 2), w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } return [w, h]; };
 
 /* ---------- Showreel player ---------- */
-const reel = $('#reel'), rctx = reel.getContext('2d'), DUR = 3.4, TOTAL = DUR * 4;
+const reel = $('#reel'), rctx = reel.getContext('2d'), DUR = 3.6, TOTAL = DUR * 4;
 let playing = !reduced, rT = 0, lastNow = 0;
-const chap = $$('#chap span'), rplay = $('#rplay');
-const setPlay = p => { playing = p; rplay.textContent = p ? 'Pause' : 'Lecture'; $('#reelFrame').dataset.cursor = p ? 'Pause' : 'Lecture'; const ct = $('#curtxt'); if (ct && ct.textContent) ct.textContent = $('#reelFrame').dataset.cursor; };
+const chap = $$('#chap span'), rplay = $('#rplay'), frameEl = $('#reelFrame');
+const setPlay = p => { playing = p; rplay.textContent = p ? 'Pause' : 'Lecture'; frameEl.dataset.cursor = p ? 'Pause' : 'Lecture'; const ct = $('#curtxt'); if (ct.textContent) ct.textContent = frameEl.dataset.cursor; };
 setPlay(playing);
-$('#reelFrame').addEventListener('click', e => { if (e.target.closest('#rfull')) return; setPlay(!playing); });
+frameEl.addEventListener('click', e => { if (e.target.closest('#rfull')) return; setPlay(!playing); });
 $('#rfull').addEventListener('click', async () => {
-  const fr = $('#reelFrame');
-  try { if (document.fullscreenElement) await document.exitFullscreen(); else await fr.requestFullscreen(); } catch (err) { $('#rfull').textContent = 'Indisponible ici'; }
+  try { if (document.fullscreenElement) await document.exitFullscreen(); else await frameEl.requestFullscreen(); } catch (err) { $('#rfull').textContent = 'Indisponible ici'; }
 });
 const drawReel = () => {
   const [W, H] = fit(reel); const T = rT % TOTAL, i = Math.floor(T / DUR), u = (T % DUR) / DUR;
   paint(rctx, W, H, i, rT, u, true);
-  if (u > .86) { const k = ez((u - .86) / .14); rctx.save(); rctx.beginPath(); rctx.rect(0, 0, W * k, H); rctx.clip(); paint(rctx, W, H, (i + 1) % 4, rT, 0, false); rctx.restore(); rctx.fillStyle = ACC2; rctx.fillRect(W * k - 3, 0, 3, H); }
+  if (u > .86) { const k = ez((u - .86) / .14); rctx.save(); rctx.beginPath(); rctx.rect(0, 0, W * k, H); rctx.clip(); paint(rctx, W, H, (i + 1) % 4, rT, 0, false); rctx.restore(); rctx.fillStyle = LIME; rctx.fillRect(W * k - 4, 0, 4, H); }
   $('#rtc').textContent = tc(T); $('#rprog').style.width = (T / TOTAL * 100) + '%';
   chap.forEach((s, k) => s.classList.toggle('on', k === i));
 };
 
-/* ---------- Expertise loops + project preview ---------- */
+/* ---------- Expertise loops + format preview ---------- */
 const loops = $$('canvas[data-scene]').map(cv => ({ cv, ctx: cv.getContext('2d'), i: +cv.dataset.scene, vis: false }));
 const reelState = { vis: false };
 const visIO = new IntersectionObserver(es => es.forEach(e => {
@@ -527,7 +592,7 @@ if (fine) {
     r.addEventListener('mouseenter', () => { pvScene = +r.dataset.scene; pvOn = true; pv.classList.add('on'); });
     r.addEventListener('mouseleave', () => { pvOn = false; pv.classList.remove('on'); });
   });
-  addEventListener('mousemove', e => { px = e.clientX + 24; py = e.clientY - 120; });
+  addEventListener('mousemove', e => { px = Math.min(e.clientX + 24, innerWidth - 360); py = e.clientY - 120; });
 }
 
 /* ---------- Main loop ---------- */
@@ -547,15 +612,15 @@ const frame = now => {
     ppx += (px - ppx) * .14; ppy += (py - ppy) * .14; pvw.style.transform = `translate(${ppx}px,${ppy}px)`;
     const [W, H] = fit(pvc); paint(pctx, W, H, pvScene, t, 0, false);
   }
-  if (!reduced || !frame.once) { frame.once = true; requestAnimationFrame(frame); }
+  if (!reduced) requestAnimationFrame(frame);
 };
 requestAnimationFrame(frame);
-if (reduced) setInterval(() => { if (reelState.vis) drawReel(); }, 500);
+if (reduced) setInterval(() => { frame(performance.now()); }, 600);
 
 /* ---------- Manifesto: words light up ---------- */
 const mani = $('#mani');
-const accentWords = ['scène.', 'scénario,', 'générique.'];
-mani.innerHTML = mani.textContent.split(' ').map(w => `<span class="w${accentWords.includes(w) ? ' hl' : ''}">${w.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</span>`).join(' ');
+const hl = { 'convertit': 'hl', 'pouce,': 'hl2', "l'achat.": 'hl' };
+mani.innerHTML = mani.textContent.split(' ').map(w => `<span class="w${hl[w] ? ' ' + hl[w] : ''}">${w.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</span>`).join(' ');
 
 /* ---------- Counters ---------- */
 const countIO = new IntersectionObserver(es => es.forEach(e => {
@@ -567,35 +632,9 @@ const countIO = new IntersectionObserver(es => es.forEach(e => {
 }), { threshold: .5 });
 $$('[data-count]').forEach(el => countIO.observe(el));
 
-/* ---------- Motion chart ---------- */
-const data = [12, 18, 26, 31, 45, 52, 70, 88, 104, 131, 158, 192];
-const svg = $('#svg'); let chartShown = false;
-const drawChart = () => {
-  const W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
-  const small = W < 520, L = small ? 8 : 40, R = small ? 56 : 80, T = 20, B = 30, max = 200;
-  const X = i => L + i * (W - L - R) / (data.length - 1), Y = v => T + (1 - v / max) * (H - T - B);
-  const pts = data.map((v, i) => [X(i), Y(v)]);
-  const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('');
-  let grid = '';
-  [0, 50, 100, 150, 200].forEach(v => { grid += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(243,239,232,.08)"/>`; if (!small) grid += `<text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`; });
-  data.forEach((v, i) => { if (!small || i % 3 === 0 || i === data.length - 1) grid += `<text x="${X(i)}" y="${H - 8}" text-anchor="middle">S${i + 1}</text>`; });
-  const last = pts[pts.length - 1];
-  svg.innerHTML = `<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4a1c" stop-opacity=".35"/><stop offset="1" stop-color="#ff4a1c" stop-opacity="0"/></linearGradient></defs>${grid}
-    <path class="ar" d="${d}L${last[0]} ${Y(0)}L${pts[0][0]} ${Y(0)}Z" fill="url(#ga)" style="opacity:${chartShown ? 1 : 0}"/>
-    <path class="ln" d="${d}"/>
-    <circle cx="${last[0]}" cy="${last[1]}" r="6" fill="#ffb199" class="ar" style="opacity:${chartShown ? 1 : 0}"/>
-    <text class="lab ar" x="${last[0] + 12}" y="${last[1] + 5}" style="opacity:${chartShown ? 1 : 0}">192k</text>`;
-  const ln = svg.querySelector('.ln'), len = ln.getTotalLength();
-  ln.style.strokeDasharray = len; ln.style.transition = 'none'; ln.style.strokeDashoffset = chartShown ? 0 : len;
-};
-const chartRO = new ResizeObserver(drawChart); chartRO.observe(svg);
-const chartIO = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting || chartShown) return; chartShown = true; chartIO.disconnect();
-  const ln = svg.querySelector('.ln'); if (!ln) return;
-  void ln.getBoundingClientRect(); ln.style.transition = ''; ln.style.strokeDashoffset = 0;
-  svg.querySelectorAll('.ar').forEach(a => { a.style.opacity = 1; });
-}), { threshold: .4 });
-chartIO.observe(svg);
+/* ---------- Method timeline ---------- */
+const stepsEl = $('#steps'), stepEls = $$('.step');
+const setP = p => { stepsEl.style.setProperty('--p', p); stepEls.forEach((s, i) => s.classList.toggle('on', p >= i / (stepEls.length - 1) - .02)); };
 
 /* ---------- GSAP scroll choreography ---------- */
 if (hasGS && !reduced) {
@@ -603,17 +642,19 @@ if (hasGS && !reduced) {
   G.to('#gl', { scale: 1.15, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
   G.to('#mani .w', { opacity: 1, stagger: .06, ease: 'none', scrollTrigger: { trigger: '.manifesto', start: 'top 75%', end: 'bottom 55%', scrub: true } });
   G.fromTo('#reelFrame', { clipPath: 'inset(8% 12% 8% 12% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 18px)', ease: 'none', scrollTrigger: { trigger: '#showreel', start: 'top 95%', end: 'top 25%', scrub: true } });
+  ST.create({ trigger: '#steps', start: 'top 80%', end: 'bottom 45%', scrub: true, onUpdate: self => setP(self.progress) });
   const mm = G.matchMedia();
   mm.add('(min-width: 901px)', () => {
     const track = $('#track');
     G.to(track, { x: () => -(track.scrollWidth - innerWidth), ease: 'none', scrollTrigger: { trigger: '#expertises', pin: true, scrub: 1, start: 'top top', end: () => '+=' + (track.scrollWidth - innerWidth), invalidateOnRefresh: true } });
   });
-  $$('h2, .stat, .chart, .prow, .panel .pmeta').forEach(el => G.from(el, { y: 60, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
+  $$('h2, .stat, .prow, .panel .pmeta, .step').forEach(el => G.from(el, { y: 60, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
   const mq = $('#mqin');
   ST.create({ onUpdate: self => { const v = G.utils.clamp(-14, 14, self.getVelocity() / 250); G.to(mq, { skewX: -v, duration: .5, ease: 'power3.out', overwrite: true }); } });
   addEventListener('load', () => ST.refresh());
 } else {
   $$('#mani .w').forEach(w => { w.style.opacity = 1; });
+  setP(1);
 }
 
 /* ---------- Contact form ---------- */
@@ -627,7 +668,7 @@ form.addEventListener('submit', e => {
   const bad = checks.find(([, ok]) => !ok);
   if (bad) { fnote.textContent = 'Il manque votre nom, un e-mail valide ou votre message.'; bad[0].focus(); return; }
   const subject = `Projet — ${f.besoin.value}${f.societe.value.trim() ? ' — ' + f.societe.value.trim() : ''}`;
-  const body = `Nom : ${f.nom.value.trim()}\nE-mail : ${f.email.value.trim()}\nEntreprise : ${f.societe.value.trim() || '—'}\nBesoin : ${f.besoin.value}\n\n${f.message.value.trim()}`;
+  const body = `Nom : ${f.nom.value.trim()}\nE-mail : ${f.email.value.trim()}\nMarque : ${f.societe.value.trim() || '—'}\nBesoin : ${f.besoin.value}\n\n${f.message.value.trim()}`;
   fnote.textContent = `Merci ${f.nom.value.trim()}. Votre messagerie va s'ouvrir avec le message prêt. Si rien ne s'ouvre, écrivez-nous à bonjour@ateliernova.fr.`;
   try { location.href = `mailto:bonjour@ateliernova.fr?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`; } catch (err) {}
 });
