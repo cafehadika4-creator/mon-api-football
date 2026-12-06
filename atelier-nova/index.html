@@ -133,21 +133,6 @@ h2{font-size:clamp(44px,7vw,112px)}
 .panel:nth-child(4) .tags li{border-color:rgba(119,213,215,.5)}
 
 /* Galerie */
-.gal{padding-left:0;padding-right:0}
-.gal .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px;padding:0 var(--pad)}
-.gal .wrap{padding:0 var(--pad);max-width:none}
-.gtrack{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:8px var(--pad) 24px;scrollbar-width:none}
-.gtrack::-webkit-scrollbar{display:none}
-.gcard{flex:0 0 min(78vw,420px);scroll-snap-align:start;position:relative;border-radius:18px;overflow:hidden;background:var(--bg2);aspect-ratio:4/5;transition:transform .6s var(--ease)}
-.gcard img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02);transition:transform 1.2s var(--ease)}
-.gcard:hover img{transform:scale(1.1)}
-.gcard figcaption{position:absolute;left:0;right:0;bottom:0;padding:48px 22px 20px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;background:linear-gradient(transparent,rgba(13,6,20,.85))}
-.gcard b{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:30px;line-height:1}
-.gcard span{font-size:14px;color:var(--aqua);text-align:right}
-.gfoot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.gnav{display:flex;gap:10px}
-.gnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);font-size:18px;transition:background .3s,color .3s,border-color .3s}
-.gnav button:hover{background:var(--acc);color:var(--bg);border-color:var(--acc)}
 
 /* Formats */
 .work .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
@@ -261,7 +246,7 @@ footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
 <header class="nav" id="nav">
   <a href="#top" class="logo" aria-label="Haute Vibe, retour en haut"><span class="lk" aria-hidden="true"><b class="lv">VIBE</b><i class="lh">Haute</i><svg class="mk lw" viewBox="0 0 48 32"><path class="wv" d="M3 18c5-12 9-12 13 0s8 12 13 0 9-12 13 0 4 6 4 6"/></svg></span></a>
   <nav class="links" aria-label="Navigation principale">
-    <a href="#showreel">Showreel</a><a href="#expertises">Services</a><a href="#visuels">Visuels</a><a href="#formats">Formats</a><a href="#methode">Méthode</a>
+    <a href="#showreel">Showreel</a><a href="#expertises">Services</a><a href="#formats">Formats</a><a href="#methode">Méthode</a>
   </nav>
   <a href="#contact" class="pill mag">Parlons projet</a>
 </header>
@@ -311,27 +296,13 @@ footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
       <article class="panel"><canvas data-scene="0" aria-hidden="true"></canvas><div class="pmeta"><h3>Création de sites web</h3><p>Sites vitrines et boutiques en ligne, rapides, beaux sur mobile et pensés pour transformer les visites en clients.</p><ul class="tags"><li>Site vitrine</li><li>E-commerce</li><li>Landing page</li></ul></div></article>
       <article class="panel"><canvas data-scene="1" aria-hidden="true"></canvas><div class="pmeta"><h3>Pubs produits TikTok</h3><p>Des vidéos verticales qui accrochent dès la première seconde, au rythme et aux codes de TikTok.</p><ul class="tags"><li>Vidéo 9:16</li><li>Format UGC</li><li>TikTok Ads</li></ul></div></article>
       <article class="panel"><canvas data-scene="2" aria-hidden="true"></canvas><div class="pmeta"><h3>Pubs Instagram</h3><p>Reels, stories et carrousels pour montrer vos produits sous leur meilleur angle et faire revenir vos abonnés.</p><ul class="tags"><li>Reels</li><li>Stories</li><li>Carrousels</li></ul></div></article>
-      <article class="panel"><canvas data-scene="3" aria-hidden="true"></canvas><div class="pmeta"><h3>Visuels &amp; motion produit</h3><p>Packshots, animations et vidéos produit qui servent partout : sur le site, en pub et sur vos réseaux.</p><ul class="tags"><li>Packshot</li><li>Motion design</li><li>Vidéo 4K</li></ul></div></article>
+      <article class="panel"><canvas data-scene="3" aria-hidden="true"></canvas><div class="pmeta"><h3>Motion &amp; contenus de marque</h3><p>Animations, visuels et vidéos qui donnent à votre marque une signature reconnaissable, partout où vos clients la croisent.</p><ul class="tags"><li>Motion design</li><li>Packshot</li><li>Vidéo 4K</li></ul></div></article>
     </div>
-  </section>
-
-  <section class="band gal" id="visuels">
-    <div class="wrap">
-      <div class="head"><h2>Des produits<br>qui donnent envie.</h2><p class="lead">Lumière, matière, couleur : chaque visuel est pensé pour arrêter le regard, puis faire cliquer.</p></div>
-    </div>
-    <div class="gtrack" id="gtrack">
-      <figure class="gcard" data-cursor="Zoom"><img src="img/parfum.jpg" alt="Flacon de parfum en verre dépoli sur fond turquoise et violet" loading="lazy" width="1080" height="1080"><figcaption><b>Parfum</b><span>Packshot &amp; vidéo produit</span></figcaption></figure>
-      <figure class="gcard" data-cursor="Zoom"><img src="img/sneaker.jpg" alt="Sneaker blanche sans logo en lévitation" loading="lazy" width="1080" height="1080"><figcaption><b>Sneaker</b><span>Pub TikTok</span></figcaption></figure>
-      <figure class="gcard" data-cursor="Zoom"><img src="img/serum.jpg" alt="Flacon de sérum avec pipette" loading="lazy" width="1080" height="1080"><figcaption><b>Sérum</b><span>Reels Instagram</span></figcaption></figure>
-      <figure class="gcard" data-cursor="Zoom"><img src="img/ecouteurs.jpg" alt="Écouteurs sans fil blancs et leur boîtier" loading="lazy" width="1080" height="1080"><figcaption><b>Écouteurs</b><span>Boutique en ligne</span></figcaption></figure>
-      <figure class="gcard" data-cursor="Zoom"><img src="img/montre.jpg" alt="Montre minimaliste au cadran dégradé" loading="lazy" width="1080" height="1080"><figcaption><b>Montre</b><span>Campagne Instagram</span></figcaption></figure>
-    </div>
-    <div class="wrap gfoot"><p class="note">Visuels d'exemple sans marque, créés pour la maquette.</p><div class="gnav"><button type="button" id="gprev" aria-label="Visuel précédent">←</button><button type="button" id="gnext" aria-label="Visuel suivant">→</button></div></div>
   </section>
 
   <section class="band work" id="formats">
     <div class="wrap">
-      <div class="head"><h2>Nos formats</h2><p class="note">Survolez un format pour voir l'aperçu.</p></div>
+      <div class="head"><h2>Nos formats</h2><p class="note">Chaque format a sa mission. On choisit avec vous celui qui fera décoller vos ventes.</p></div>
       <ul class="rows">
         <li class="prow" data-scene="0" data-cursor="Voir"><span class="rn">Site vitrine</span><span class="rc">Présenter votre marque</span><span class="ry">Web</span></li>
         <li class="prow" data-scene="0" data-cursor="Voir"><span class="rn">Boutique en ligne</span><span class="rc">Vendre 24 h/24</span><span class="ry">E-commerce</span></li>
@@ -351,15 +322,15 @@ footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
         <div class="stat"><b data-count="3">3</b><span>formats livrés par pub : TikTok, Reel, Story</span></div>
         <div class="stat"><b><span data-count="100">100</span> %</b><span>de nos sites adaptés au mobile</span></div>
       </div>
-      <p class="note" style="margin-top:16px">Engagements d'exemple, à ajuster selon votre offre.</p>
+      <p class="note" style="margin-top:16px">Nos engagements, tenus sur chaque projet.</p>
       <div class="method">
-        <div class="head"><h2>De l'idée<br>à la vente.</h2><p class="lead">Une méthode courte et claire, pour lancer vite sans rien laisser au hasard.</p></div>
+        <div class="head"><h2>De l'idée<br>à la vente.</h2><p class="lead">Une méthode éprouvée en quatre étapes : vous gardez la main, on s'occupe du reste.</p></div>
         <ol class="steps" id="steps">
           <li class="rail" aria-hidden="true"><i></i></li>
-          <li class="step"><span class="sd">Étape 1</span><h3>Brief</h3><p>On découvre votre produit, vos clients et vos objectifs de vente.</p></li>
-          <li class="step"><span class="sd">Étape 2</span><h3>Concept</h3><p>Maquette du site et scripts des pubs : vous validez avant de produire.</p></li>
+          <li class="step"><span class="sd">Étape 1</span><h3>Brief</h3><p>On plonge dans votre marque, votre cible et vos objectifs pour bâtir la bonne stratégie.</p></li>
+          <li class="step"><span class="sd">Étape 2</span><h3>Concept</h3><p>Design du site et scripts des pubs : vous validez chaque idée avant la production.</p></li>
           <li class="step"><span class="sd">Étape 3</span><h3>Production</h3><p>Développement, tournage, montage et motion design aux formats de chaque réseau.</p></li>
-          <li class="step"><span class="sd">Étape 4</span><h3>Lancement</h3><p>Mise en ligne, diffusion des pubs et suivi des résultats pour améliorer la suite.</p></li>
+          <li class="step"><span class="sd">Étape 4</span><h3>Lancement</h3><p>Mise en ligne, diffusion des campagnes et analyse des résultats pour aller toujours plus loin.</p></li>
         </ol>
       </div>
     </div>
@@ -375,7 +346,7 @@ footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
       <h2>Votre produit<br>mérite son moment.</h2>
       <div class="cgrid">
         <div class="info">
-          <p>Parlez-nous de votre produit et de vos envies. Nous revenons vers vous avec une première idée de site ou de pub.</p>
+          <p>Racontez-nous votre marque et vos objectifs. Sous 48 h, on revient vers vous avec une première idée concrète de site ou de campagne.</p>
           <span>bonjour@hautevibe.fr</span>
           <span>+33 1 23 45 67 89</span>
           <span>Paris &amp; à distance</span>
@@ -711,7 +682,7 @@ if (hasGS && !reduced) {
     const track = $('#track');
     G.to(track, { x: () => -(track.scrollWidth - innerWidth), ease: 'none', scrollTrigger: { trigger: '#expertises', pin: true, scrub: 1, start: 'top top', end: () => '+=' + (track.scrollWidth - innerWidth), invalidateOnRefresh: true } });
   });
-  $$('h2, .stat, .prow, .panel .pmeta, .step, .gcard').forEach(el => G.from(el, { y: 60, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
+  $$('h2, .stat, .prow, .panel .pmeta, .step').forEach(el => G.from(el, { y: 60, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
   const mq = $('#mqin');
   ST.create({ onUpdate: self => { const v = G.utils.clamp(-14, 14, self.getVelocity() / 250); G.to(mq, { skewX: -v, duration: .5, ease: 'power3.out', overwrite: true }); } });
   addEventListener('load', () => ST.refresh());
@@ -720,17 +691,6 @@ if (hasGS && !reduced) {
   setP(1);
 }
 
-/* ---------- Galerie ---------- */
-const gtrack = $('#gtrack');
-const gstep = d => { const card = gtrack.querySelector('.gcard'); gtrack.scrollBy({ left: d * (card.offsetWidth + 20), behavior: reduced ? 'auto' : 'smooth' }); };
-$('#gprev').addEventListener('click', () => gstep(-1));
-$('#gnext').addEventListener('click', () => gstep(1));
-gtrack.tabIndex = 0;
-gtrack.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); gstep(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); gstep(-1); } });
-if (fine) $$('.gcard').forEach(cd => {
-  cd.addEventListener('mousemove', e => { const r = cd.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; cd.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`; });
-  cd.addEventListener('mouseleave', () => { cd.style.transform = ''; });
-});
 
 /* ---------- Contact form ---------- */
 const form = $('#form'), fnote = $('#fnote');
