@@ -3,420 +3,636 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atelier Nova — Agence de communication</title>
-<meta name="description" content="Atelier Nova, agence de communication : stratégie de marque, identité visuelle, réseaux sociaux, contenus et campagnes.">
+<title>Atelier Nova — Studio</title>
+<meta name="description" content="Atelier Nova, agence de communication : stratégie, identité, films de marque, motion design et campagnes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#f4f1ea; --ink:#141414; --muted:#5d5a54; --line:#d9d4c8;
-    --accent:#ff4d2e; --dark:#121212; --card:#fbf9f4;
-    --serif:"Instrument Serif", Georgia, serif;
-    --sans:"Inter", system-ui, -apple-system, sans-serif;
-    --wrap:1200px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
-  .eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
-  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02;letter-spacing:-.01em}
-  em{font-style:italic;color:var(--accent)}
+/*
+VOICE   : studio de cinéma — sobre, nocturne, précis, chaque mouvement a une intention.
+IDEA    : la page se comporte comme un film : chargement en compte, letterbox, timecode, plans, générique.
+PICTURE : un plan d'ouverture en WebGL (encre et lumière), un showreel en motion design, des boucles par expertise.
+COLOUR  : noir pellicule, blanc écran, une seule flamme orange (#ff4a1c) et sa lueur pêche.
+TYPE    : Anton pour les titres d'affiche, Manrope pour le texte, mono seulement pour le timecode.
+*/
+:root{color-scheme:dark;--bg:#08080a;--bg2:#111114;--ink:#f3efe8;--mut:#8f8b85;--acc:#ff4a1c;--acc2:#ffb199;--line:rgba(243,239,232,.12);--pad:max(5vw,18px);--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:.95;text-transform:uppercase}
+h2{font-size:clamp(44px,7vw,112px)}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
+.band{padding:clamp(80px,12vw,160px) var(--pad)}
+.wrap{max-width:1400px;margin:0 auto}
+.lead{color:var(--mut);font-size:17px;max-width:46ch}
+:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
 
-  /* Header */
-  header{position:sticky;top:0;z-index:50;background:rgba(244,241,234,.88);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
-  header.scrolled{border-color:var(--line)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
-  .logo{font-family:var(--serif);font-size:28px;display:flex;align-items:center;gap:10px}
-  .logo span{width:12px;height:12px;border-radius:50%;background:var(--accent);display:inline-block}
-  .menu{display:flex;gap:32px;align-items:center;font-size:15px}
-  .menu a:not(.btn){color:var(--muted);transition:color .2s}
-  .menu a:not(.btn):hover{color:var(--ink)}
-  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:999px;font-size:15px;font-weight:500;transition:background .2s,transform .2s;border:0;cursor:pointer;font-family:var(--sans)}
-  .btn:hover{background:var(--accent);transform:translateY(-1px)}
-  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
-  .btn.ghost:hover{background:var(--ink);color:var(--bg)}
-  .burger{display:none;background:none;border:0;width:40px;height:40px;cursor:pointer}
-  .burger i{display:block;width:22px;height:2px;background:var(--ink);margin:5px auto;transition:.2s}
-  .burger[aria-expanded="true"] i:first-child{transform:translateY(3.5px) rotate(45deg)}
-  .burger[aria-expanded="true"] i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+/* Grain + cursor */
+.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
+.cursor{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:100;display:none;place-items:center;transition:width .4s var(--ease),height .4s var(--ease),margin .4s var(--ease),background .3s}
+.has-cursor .cursor{display:grid}
+.has-cursor,.has-cursor a,.has-cursor button,.has-cursor [data-cursor]{cursor:none}
+.cursor.hov{width:44px;height:44px;margin:-22px 0 0 -22px}
+.cursor.big{width:104px;height:104px;margin:-52px 0 0 -52px;background:var(--acc);mix-blend-mode:normal}
+.cursor span{font-size:13px;font-weight:700;color:#08080a}
 
-  /* Hero */
-  .hero{padding:96px 0 72px}
-  .hero h1{font-size:clamp(56px,9.5vw,148px);max-width:12ch}
-  .hero-bottom{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;margin-top:56px;align-items:end}
-  .hero p{font-size:20px;color:var(--muted);max-width:44ch}
-  .hero-ctas{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+/* Loader */
+#loader{position:fixed;inset:0;z-index:95;pointer-events:none}
+#loader .bar{position:absolute;left:0;right:0;height:50.5%;background:#000;transition:height 1.3s var(--ease)}
+#loader .top{top:0}#loader .bot{bottom:0}
+#loader .lc{position:absolute;inset:0;display:grid;place-items:center;font-family:Anton,sans-serif;font-size:clamp(80px,18vw,240px);color:var(--ink);transition:opacity .4s}
+#loader .lc small{position:absolute;bottom:12vh;font:500 13px "JetBrains Mono",monospace;color:var(--mut);letter-spacing:.05em}
+#loader.done .bar{height:0}#loader.done .lc{opacity:0}
 
-  /* Marquee */
-  .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:22px 0;white-space:nowrap}
-  .marquee-track{display:inline-flex;gap:64px;animation:scroll 40s linear infinite;font-family:var(--serif);font-size:32px;color:var(--muted)}
-  .marquee-track span::after{content:"✦";color:var(--accent);margin-left:64px;font-size:20px;vertical-align:middle}
-  @keyframes scroll{to{transform:translateX(-50%)}}
+/* Nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px var(--pad);mix-blend-mode:difference;transition:transform .5s var(--ease)}
+.nav.hide{transform:translateY(-110%)}
+.logo{font-family:Anton,sans-serif;font-size:24px;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.links{display:flex;gap:28px;font-size:15px}
+.links a{position:relative}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.links a:hover::after{transform:scaleX(1);transform-origin:left}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid currentColor;font-size:15px;font-weight:500;transition:background .3s,color .3s,transform .3s var(--ease)}
+.pill:hover{background:var(--ink);color:var(--bg)}
+.pill.fill{background:var(--acc);border-color:var(--acc);color:#0b0b0f}
+.pill.fill:hover{background:var(--ink);border-color:var(--ink)}
 
-  section{padding:120px 0}
-  .section-head{display:grid;grid-template-columns:1fr 2fr;gap:48px;margin-bottom:64px}
-  .section-head h2{font-size:clamp(40px,5.5vw,72px)}
+/* Hero */
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;display:flex;align-items:flex-end;padding:0 var(--pad) calc(7vh + 48px)}
+#gl{position:absolute;inset:0;width:100%;height:100%}
+#gl.nogl{background:radial-gradient(circle at 70% 35%,#ff6a3d 0,#7a1405 35%,#0b0b0f 70%)}
+.hero::before,.hero::after{content:"";position:absolute;left:0;right:0;height:7vh;background:#000;z-index:2}
+.hero::before{top:0}.hero::after{bottom:0}
+.hud{position:absolute;z-index:3;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;color:rgba(243,239,232,.75)}
+.hud.t{top:calc(7vh + 72px)}.hud.b{bottom:calc(7vh + 14px)}
+.rec{display:flex;align-items:center;gap:8px}
+.rec i{width:9px;height:9px;border-radius:50%;background:var(--acc);animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero-in{position:relative;z-index:3;width:100%}
+.hero h1{font-size:clamp(60px,12.5vw,210px);letter-spacing:-.005em}
+.hero h1 .l{display:block;overflow:hidden}
+.hero h1 .l span{display:block;transform:translateY(110%);transition:transform 1.4s var(--ease)}
+.hero.in h1 .l span{transform:none}
+.hero.in h1 .l:nth-child(2) span{transition-delay:.12s}
+.hero.in h1 .l:nth-child(3) span{transition-delay:.24s}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:28px;opacity:0;transform:translateY(20px);transition:opacity 1s .6s,transform 1.2s .6s var(--ease)}
+.hero.in .hero-row{opacity:1;transform:none}
+.hero-row p{max-width:42ch;color:rgba(243,239,232,.82);font-size:18px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
 
-  /* Services */
-  .services{border-top:1px solid var(--line)}
-  .service{display:grid;grid-template-columns:80px 1.2fr 1.5fr 40px;gap:32px;padding:36px 0;border-bottom:1px solid var(--line);align-items:start;transition:padding .3s}
-  .service:hover{padding-left:12px}
-  .service .num{font-size:14px;color:var(--muted);padding-top:10px}
-  .service h3{font-size:40px}
-  .service p{color:var(--muted)}
-  .service ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-  .service li{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--ink)}
-  .service .arrow{font-size:28px;color:var(--accent);opacity:0;transition:opacity .3s}
-  .service:hover .arrow{opacity:1}
+/* Manifesto */
+.manifesto p{font-family:Anton,sans-serif;text-transform:uppercase;font-size:clamp(34px,5.4vw,84px);line-height:1.02;max-width:20ch}
+.gs .manifesto .w{opacity:.14}
+.manifesto .w.hl{color:var(--acc)}
+.mani-foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:48px;color:var(--mut)}
 
-  /* Work */
-  .work{background:var(--dark);color:#f4f1ea}
-  .work .eyebrow{color:#9a968e}
-  .projects{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
-  .project{grid-column:span 6;cursor:pointer}
-  .project.wide{grid-column:span 7}.project.narrow{grid-column:span 5}
-  .visual{aspect-ratio:4/3;border-radius:6px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:transform .5s}
-  .project:hover .visual{transform:scale(.985)}
-  .visual .mark{font-family:var(--serif);font-size:clamp(40px,5vw,72px);color:rgba(255,255,255,.95);text-align:center;line-height:1}
-  .v1{background:radial-gradient(circle at 30% 30%,#ff8a5b,#ff4d2e 45%,#7a1405)}
-  .v2{background:linear-gradient(135deg,#1f3b2f,#4f8a6a)}
-  .v3{background:linear-gradient(160deg,#e9d8b4,#b98c4e)}
-  .v3 .mark{color:#2b1d0b}
-  .v4{background:conic-gradient(from 200deg at 60% 40%,#2335d8,#7f8cff,#14166b,#2335d8)}
-  .project-meta{display:flex;justify-content:space-between;margin-top:16px;gap:16px}
-  .project-meta h3{font-size:30px}
-  .project-meta p{color:#9a968e;font-size:15px}
-  .project-meta .tag{font-size:13px;color:#9a968e;white-space:nowrap;padding-top:8px}
+/* Reel */
+.reel{padding:0 var(--pad) clamp(80px,10vw,140px)}
+.reel-frame{position:relative;aspect-ratio:2.39/1;width:100%;background:#000;overflow:hidden;border-radius:18px}
+.reel-frame:fullscreen{border-radius:0;aspect-ratio:auto}
+#reel{position:absolute;inset:0;width:100%;height:100%}
+.reel-ui{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(12px,2vw,24px);pointer-events:none}
+.reel-ui .row{display:flex;justify-content:space-between;align-items:center;gap:12px;color:rgba(243,239,232,.85)}
+.reel-ui button{pointer-events:auto;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(8,8,10,.55);backdrop-filter:blur(8px);font-size:14px;font-weight:500}
+.prog{height:2px;background:rgba(243,239,232,.2);margin-top:10px;position:relative}
+.prog i{position:absolute;left:0;top:0;bottom:0;background:var(--acc);width:0}
+.chapters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px;color:var(--mut);font-size:14px}
+.chapters span{border-top:1px solid var(--line);padding-top:10px;transition:color .3s,border-color .3s}
+.chapters span.on{color:var(--ink);border-color:var(--acc)}
 
-  /* Stats */
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
-  .stat{padding:40px 24px 0 0}
-  .stat + .stat{border-left:1px solid var(--line);padding-left:24px}
-  .stat b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(56px,6vw,88px);line-height:1}
-  .stat span{color:var(--muted);font-size:15px}
+/* Expertises */
+.exp{position:relative;overflow:hidden;padding:clamp(80px,8vw,120px) 0}
+.exp-head{padding:0 var(--pad);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.exp-track{display:flex;gap:24px;padding:0 var(--pad);width:max-content}
+.panel{width:min(76vw,640px);background:var(--bg2);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.panel canvas{display:block;width:100%;aspect-ratio:16/10;background:#000}
+.pmeta{padding:28px;display:grid;gap:12px}
+.pmeta h3{font-size:clamp(32px,3.2vw,48px)}
+.pmeta p{color:var(--mut)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.tags li{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 12px}
 
-  /* Process */
-  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
-  .step{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:32px;min-height:280px;display:flex;flex-direction:column}
-  .step .n{font-family:var(--serif);font-size:56px;color:var(--accent);line-height:1}
-  .step h3{font-size:30px;margin:auto 0 10px}
-  .step p{color:var(--muted);font-size:15px}
+/* Work */
+.work .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.note{color:var(--mut);font-size:14px}
+.rows{list-style:none;border-top:1px solid var(--line)}
+.prow{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto 80px;gap:24px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line);overflow:hidden}
+.prow::before{content:"";position:absolute;inset:0;background:var(--acc);transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--ease);z-index:0}
+.prow:hover::before{transform:scaleY(1)}
+.prow>*{position:relative;z-index:1;transition:transform .6s var(--ease),color .3s}
+.prow .rn{font-family:Anton,sans-serif;text-transform:uppercase;font-size:clamp(36px,6vw,92px);line-height:1}
+.prow .rc{color:var(--mut)}
+.prow .ry{text-align:right;font-family:"JetBrains Mono",monospace;font-size:14px;color:var(--mut)}
+.prow:hover .rn{transform:translateX(24px);color:#0b0b0f}
+.prow:hover .rc,.prow:hover .ry{color:#0b0b0f}
+.preview{position:fixed;left:0;top:0;width:340px;aspect-ratio:4/3;border-radius:14px;overflow:hidden;pointer-events:none;z-index:70;transform:scale(0);transition:transform .5s var(--ease);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.preview.on{transform:scale(1)}
+.preview canvas{width:100%;height:100%;display:block}
+.pv-wrap{position:fixed;left:0;top:0;z-index:70;pointer-events:none}
 
-  /* Testimonial */
-  .quote{text-align:center;max-width:960px;margin:0 auto}
-  .quote blockquote{font-family:var(--serif);font-size:clamp(32px,4.2vw,56px);line-height:1.12}
-  .quote cite{display:block;margin-top:32px;font-style:normal;color:var(--muted);font-size:15px}
-  .quote cite b{color:var(--ink);font-weight:500}
+/* Numbers */
+.ngrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.stat{padding:32px 20px 0 0}
+.stat+.stat{border-left:1px solid var(--line);padding-left:20px}
+.stat b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(56px,7vw,110px);line-height:1}
+.stat span{color:var(--mut);font-size:15px}
+.chart{margin-top:clamp(56px,7vw,96px);background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,36px)}
+.chart-h{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.chart-h h3{font-size:clamp(26px,2.6vw,40px)}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig .ln{fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:stroke-dashoffset 2.6s var(--ease)}
+.fig .ar{transition:opacity 1.4s 1s}
+.fig text{fill:var(--mut);font:12px Manrope,sans-serif}
+.fig .lab{fill:var(--ink);font:700 14px Manrope,sans-serif}
 
-  /* Contact */
-  .contact{background:var(--accent);color:var(--dark)}
-  .contact .eyebrow{color:rgba(18,18,18,.7)}
-  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px}
-  .contact h2{font-size:clamp(52px,7vw,104px)}
-  .contact-info{margin-top:40px;display:grid;gap:6px;font-size:18px;justify-items:start}
-  .contact-info a{border-bottom:1px solid currentColor}
-  form{display:grid;gap:20px}
-  .field{display:grid;gap:6px}
-  label{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
-  input,select,textarea{font:inherit;background:transparent;border:0;border-bottom:1.5px solid var(--dark);padding:10px 0;color:var(--dark);outline:none;border-radius:0}
-  input::placeholder,textarea::placeholder{color:rgba(18,18,18,.5)}
-  input:focus,select:focus,textarea:focus{border-bottom-width:3px}
-  input.invalid,textarea.invalid{border-bottom-color:#fff;border-bottom-style:dashed}
-  textarea{resize:vertical;min-height:110px}
-  .row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-  .contact .btn{justify-self:start;margin-top:8px}
-  .contact .btn:hover{background:#f4f1ea;color:var(--dark)}
-  .form-note{font-size:15px;min-height:1.5em}
+/* Marquee */
+.mq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0}
+.mq-in{will-change:transform}
+.mq-track{display:inline-flex;white-space:nowrap;gap:56px;animation:mq 30s linear infinite;font-family:Anton,sans-serif;text-transform:uppercase;font-size:clamp(36px,5vw,72px);color:transparent;-webkit-text-stroke:1px rgba(243,239,232,.55)}
+.mq-track span::after{content:"●";color:var(--acc);-webkit-text-stroke:0;font-size:.35em;margin-left:56px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
 
-  footer{background:var(--dark);color:#9a968e;padding:64px 0 40px;font-size:15px}
-  .foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
-  .foot .logo{color:#f4f1ea}
-  .foot h4{color:#f4f1ea;font-weight:500;margin-bottom:12px;font-size:15px}
-  .foot a{display:block;margin:4px 0}
-  .foot a:hover{color:#f4f1ea}
-  .legal{margin-top:56px;padding-top:24px;border-top:1px solid #2a2a2a;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+/* CTA */
+.cta{position:relative;overflow:hidden;background:var(--acc);color:#0b0b0f}
+.cta h2{font-size:clamp(56px,10vw,170px)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);margin-top:clamp(40px,6vw,80px)}
+.info{display:grid;gap:8px;align-content:start;font-size:18px}
+.info p{opacity:.75;font-size:16px;margin-bottom:12px;max-width:36ch}
+form{display:grid;gap:22px}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.field{display:grid;gap:6px}
+label{font-size:14px;font-weight:700}
+input,select,textarea{font:inherit;font-size:16px;background:transparent;border:0;border-bottom:1.5px solid #0b0b0f;padding:10px 0;color:#0b0b0f;outline:none;border-radius:0;min-height:44px}
+input::placeholder,textarea::placeholder{color:rgba(11,11,15,.5)}
+input:focus,select:focus,textarea:focus{border-bottom-width:3px}
+.invalid{border-bottom-style:dashed!important;border-bottom-color:#fff!important}
+textarea{resize:vertical;min-height:110px}
+.cta .pill{justify-self:start;background:#0b0b0f;color:var(--ink);border-color:#0b0b0f}
+.cta .pill:hover{background:var(--ink);color:#0b0b0f}
+.fnote{min-height:1.5em;font-size:15px}
 
-  /* Reveal (only hidden when JS is running) */
-  .js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
-  .js .reveal.in{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}.marquee-track{animation:none}html{scroll-behavior:auto}}
+footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
+.fgrid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
+.fgrid .logo{color:var(--ink);font-size:clamp(56px,11vw,180px);line-height:.9}
+.flinks{display:flex;gap:24px;flex-wrap:wrap}
+.flinks a:hover{color:var(--ink)}
+.legal{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
 
-  /* Responsive */
-  @media (max-width:960px){
-    .menu{position:fixed;inset:72px 0 auto 0;background:var(--bg);flex-direction:column;padding:24px;gap:20px;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .3s;z-index:-1}
-    .menu.open{transform:none}
-    .burger{display:block}
-    .hero-bottom,.section-head,.contact-grid{grid-template-columns:1fr}
-    .hero-ctas{justify-content:flex-start}
-    .service{grid-template-columns:48px 1fr}
-    .service > div{grid-column:2}
-    .service .arrow{display:none}
-    .project,.project.wide,.project.narrow{grid-column:span 12}
-    .stats,.steps{grid-template-columns:1fr 1fr}
-    .stat:nth-child(3){border-left:0;padding-left:0}
-    .foot{grid-template-columns:1fr 1fr}
-  }
-  @media (max-width:560px){
-    section{padding:80px 0}
-    .hero{padding:56px 0 48px}
-    .stats,.steps,.row{grid-template-columns:1fr}
-    .stat + .stat{border-left:0;padding-left:0}
-    .service h3{font-size:32px}
-  }
+@media (max-width:900px){
+  .links{display:none}
+  .exp-track{flex-direction:column;width:auto}
+  .panel{width:100%}
+  .ngrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .stat:nth-child(3){border-left:0;padding-left:0}
+  .cgrid{grid-template-columns:minmax(0,1fr)}
+  .chapters{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .hud .hide-s{display:none}
+  .reel-frame{aspect-ratio:4/3}
+  .prow{grid-template-columns:minmax(0,1fr) auto;padding:22px 0}
+  .prow .rc{grid-row:2;font-size:14px}
+  .ngrid,.frow{grid-template-columns:minmax(0,1fr)}
+  .stat+.stat{border-left:0;padding-left:0}
+  .nav .pill{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .grain,.mq-track,.rec i{animation:none}
+  .hero h1 .l span,.hero-row{transition:none}
+}
 </style>
-<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
-<header id="top">
-  <div class="wrap nav">
-    <a href="#top" class="logo"><span></span>Atelier Nova</a>
-    <nav class="menu" id="menu">
-      <a href="#services">Expertises</a>
-      <a href="#realisations">Réalisations</a>
-      <a href="#methode">Méthode</a>
-      <a href="#contact" class="btn">Parlons projet →</a>
-    </nav>
-    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
-  </div>
+<div id="loader" aria-hidden="true">
+  <div class="bar top"></div><div class="bar bot"></div>
+  <div class="lc"><span id="lc">0</span><small>Atelier Nova — chargement de la bobine</small></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" id="cur" aria-hidden="true"><span id="curtxt"></span></div>
+
+<header class="nav" id="nav">
+  <a href="#top" class="logo"><i></i>Atelier Nova</a>
+  <nav class="links" aria-label="Navigation principale">
+    <a href="#showreel">Showreel</a><a href="#expertises">Expertises</a><a href="#projets">Projets</a><a href="#chiffres">Résultats</a>
+  </nav>
+  <a href="#contact" class="pill mag">Parlons projet</a>
 </header>
 
-<main>
-  <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow reveal">Agence de communication — Paris &amp; à distance</p>
-      <h1 class="reveal">On fait parler les marques <em>qui ont</em> quelque chose à dire.</h1>
-      <div class="hero-bottom">
-        <p class="reveal">Stratégie, identité, contenus et campagnes : nous construisons des marques claires, cohérentes et mémorables — du premier atelier jusqu'au dernier post.</p>
-        <div class="hero-ctas reveal">
-          <a href="#realisations" class="btn ghost">Voir nos projets</a>
-          <a href="#contact" class="btn">Démarrer un projet →</a>
+<main id="top">
+  <section class="hero" id="hero">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="hud t mono" aria-hidden="true"><span class="rec"><i></i>REC</span><span id="tc">00:00:00:00</span></div>
+    <div class="hero-in">
+      <h1><span class="l"><span>Des marques</span></span><span class="l"><span>qu'on ne quitte</span></span><span class="l"><span>plus des yeux.</span></span></h1>
+      <div class="hero-row">
+        <p>Atelier Nova est une agence de communication qui pense comme un studio de cinéma : stratégie, identité, films de marque et motion design.</p>
+        <div class="ctas">
+          <a href="#showreel" class="pill fill mag" data-cursor="Lecture">Voir le showreel</a>
+          <a href="#contact" class="pill mag">Démarrer un projet</a>
         </div>
       </div>
     </div>
+    <div class="hud b mono" aria-hidden="true"><span>Scène 01 — Paris</span><span class="hide-s">4K · 24 i/s · 2.39:1</span></div>
   </section>
 
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>Stratégie de marque</span><span>Identité visuelle</span><span>Social media</span><span>Relations presse</span><span>Production vidéo</span><span>Campagnes digitales</span>
-      <span>Stratégie de marque</span><span>Identité visuelle</span><span>Social media</span><span>Relations presse</span><span>Production vidéo</span><span>Campagnes digitales</span>
-    </div>
-  </div>
-
-  <section id="services">
+  <section class="band manifesto">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow reveal">01 — Expertises</p>
-        <h2 class="reveal">Tout ce qu'il faut pour être <em>vu</em>, compris et choisi.</h2>
-      </div>
-      <div class="services">
-        <div class="service reveal">
-          <span class="num">01</span>
-          <h3>Stratégie de marque</h3>
-          <div><p>Positionnement, plateforme de marque, messages clés : on clarifie qui vous êtes avant de dire quoi que ce soit.</p>
-          <ul><li>Audit</li><li>Plateforme de marque</li><li>Naming</li></ul></div>
-          <span class="arrow">↗</span>
-        </div>
-        <div class="service reveal">
-          <span class="num">02</span>
-          <h3>Identité visuelle</h3>
-          <div><p>Logo, typographie, couleurs, charte graphique : un système visuel qui tient sur une carte de visite comme sur un abribus.</p>
-          <ul><li>Logo</li><li>Charte graphique</li><li>Print</li></ul></div>
-          <span class="arrow">↗</span>
-        </div>
-        <div class="service reveal">
-          <span class="num">03</span>
-          <h3>Réseaux sociaux &amp; contenus</h3>
-          <div><p>Ligne éditoriale, calendrier, création et animation de communauté sur Instagram, LinkedIn et TikTok.</p>
-          <ul><li>Community management</li><li>Vidéo courte</li><li>Rédaction</li></ul></div>
-          <span class="arrow">↗</span>
-        </div>
-        <div class="service reveal">
-          <span class="num">04</span>
-          <h3>Campagnes &amp; relations presse</h3>
-          <div><p>Lancements, campagnes payantes, événements et relations médias pour faire du bruit au bon endroit.</p>
-          <ul><li>Social ads</li><li>RP</li><li>Événementiel</li></ul></div>
-          <span class="arrow">↗</span>
+      <p id="mani">Une marque ne se raconte pas, elle se met en scène. Nous écrivons le scénario, nous composons chaque plan et nous faisons en sorte que votre public reste jusqu'au générique.</p>
+      <div class="mani-foot"><span>Notre manifeste</span><span>Stratégie · Image · Mouvement</span></div>
+    </div>
+  </section>
+
+  <section class="reel" id="showreel">
+    <div class="reel-frame" id="reelFrame" data-cursor="Pause">
+      <canvas id="reel" aria-label="Showreel animé en motion design"></canvas>
+      <div class="reel-ui">
+        <div class="row mono"><span>Showreel 2026</span><span id="rtc">00:00:00:00</span></div>
+        <div>
+          <div class="row"><button id="rplay" type="button">Pause</button><button id="rfull" type="button">Plein écran</button></div>
+          <div class="prog"><i id="rprog"></i></div>
         </div>
       </div>
     </div>
+    <div class="chapters" id="chap"><span class="on">Stratégie</span><span>Identité</span><span>Social</span><span>Campagnes</span></div>
   </section>
 
-  <section id="realisations" class="work">
+  <section class="exp" id="expertises">
+    <div class="exp-head">
+      <h2>Quatre métiers,<br>un seul plan.</h2>
+      <p class="lead">Chaque expertise a sa caméra. Ensemble, elles tournent le même film : le vôtre.</p>
+    </div>
+    <div class="exp-track" id="track">
+      <article class="panel"><canvas data-scene="0" aria-hidden="true"></canvas><div class="pmeta"><h3>Stratégie de marque</h3><p>Positionnement, plateforme de marque, messages clés. On trouve l'idée qui tient tout le reste.</p><ul class="tags"><li>Audit</li><li>Plateforme</li><li>Naming</li></ul></div></article>
+      <article class="panel"><canvas data-scene="1" aria-hidden="true"></canvas><div class="pmeta"><h3>Identité &amp; motion</h3><p>Logo, typographie, système visuel et sa version animée : une identité pensée pour bouger.</p><ul class="tags"><li>Logo</li><li>Charte</li><li>Motion design</li></ul></div></article>
+      <article class="panel"><canvas data-scene="2" aria-hidden="true"></canvas><div class="pmeta"><h3>Social &amp; contenus</h3><p>Ligne éditoriale, formats verticaux, tournages légers et animation de communauté au quotidien.</p><ul class="tags"><li>Reels &amp; TikTok</li><li>Community</li><li>Rédaction</li></ul></div></article>
+      <article class="panel"><canvas data-scene="3" aria-hidden="true"></canvas><div class="pmeta"><h3>Films &amp; campagnes</h3><p>Films de marque, lancements, campagnes payantes et relations presse pour faire du bruit au bon endroit.</p><ul class="tags"><li>Film de marque</li><li>Social ads</li><li>RP</li></ul></div></article>
+    </div>
+  </section>
+
+  <section class="band work" id="projets">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow reveal">02 — Réalisations</p>
-        <h2 class="reveal">Quelques histoires qu'on a aidé à <em>raconter</em>.</h2>
-      </div>
-      <div class="projects">
-        <article class="project wide reveal">
-          <div class="visual v1"><div class="mark">Maison<br>Solène</div></div>
-          <div class="project-meta"><div><h3>Maison Solène</h3><p>Refonte d'identité d'une marque de cosmétiques naturels</p></div><span class="tag">Identité · 2026</span></div>
-        </article>
-        <article class="project narrow reveal">
-          <div class="visual v2"><div class="mark">Verdure</div></div>
-          <div class="project-meta"><div><h3>Verdure</h3><p>Lancement d'une app d'agriculture urbaine</p></div><span class="tag">Campagne · 2026</span></div>
-        </article>
-        <article class="project narrow reveal">
-          <div class="visual v3"><div class="mark">Le Comptoir</div></div>
-          <div class="project-meta"><div><h3>Le Comptoir</h3><p>Stratégie social media pour un groupe de restaurants</p></div><span class="tag">Social · 2025</span></div>
-        </article>
-        <article class="project wide reveal">
-          <div class="visual v4"><div class="mark">Kinetik</div></div>
-          <div class="project-meta"><div><h3>Kinetik</h3><p>Plateforme de marque et vidéo de lancement d'une startup SaaS</p></div><span class="tag">Stratégie · 2025</span></div>
-        </article>
-      </div>
+      <div class="head"><h2>Projets choisis</h2><p class="note">Projets, chiffres et références d'exemple pour la maquette.</p></div>
+      <ul class="rows">
+        <li class="prow" data-scene="1" data-cursor="Voir"><span class="rn">Maison Solène</span><span class="rc">Identité &amp; packaging</span><span class="ry">2026</span></li>
+        <li class="prow" data-scene="3" data-cursor="Voir"><span class="rn">Halo Festival</span><span class="rc">Campagne &amp; film</span><span class="ry">2026</span></li>
+        <li class="prow" data-scene="2" data-cursor="Voir"><span class="rn">Le Comptoir</span><span class="rc">Social media</span><span class="ry">2025</span></li>
+        <li class="prow" data-scene="0" data-cursor="Voir"><span class="rn">Kinetik</span><span class="rc">Plateforme de marque</span><span class="ry">2025</span></li>
+        <li class="prow" data-scene="1" data-cursor="Voir"><span class="rn">Verdure</span><span class="rc">Lancement d'app</span><span class="ry">2025</span></li>
+      </ul>
     </div>
+    <div class="pv-wrap" id="pvw"><div class="preview" id="pv"><canvas id="pvc"></canvas></div></div>
   </section>
 
-  <section>
+  <section class="band" id="chiffres" style="padding-top:0">
     <div class="wrap">
-      <div class="stats">
-        <div class="stat reveal"><b data-count="120">120</b><span>marques accompagnées</span></div>
-        <div class="stat reveal"><b data-count="12">12</b><span>années d'expérience</span></div>
-        <div class="stat reveal"><b data-count="98" data-suffix="%">98%</b><span>de clients qui reviennent</span></div>
-        <div class="stat reveal"><b data-count="14">14</b><span>talents dans l'équipe</span></div>
+      <div class="ngrid">
+        <div class="stat"><b data-count="120">120</b><span>marques accompagnées</span></div>
+        <div class="stat"><b data-count="48">48</b><span>films de marque produits</span></div>
+        <div class="stat"><b data-count="12">12</b><span>années de métier</span></div>
+        <div class="stat"><b data-count="14">14</b><span>talents au studio</span></div>
+      </div>
+      <div class="chart">
+        <div class="chart-h"><h3>La portée monte à chaque plan</h3><span class="note">Exemple : vues cumulées d'une campagne, en milliers, sur 12 semaines</span></div>
+        <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Courbe de portée en hausse sur douze semaines"></svg></div>
       </div>
     </div>
   </section>
 
-  <section id="methode" style="padding-top:0">
+  <div class="mq" aria-hidden="true"><div class="mq-in" id="mqin"><div class="mq-track">
+    <span>Films de marque</span><span>Motion design</span><span>Identité visuelle</span><span>Social media</span><span>Relations presse</span>
+    <span>Films de marque</span><span>Motion design</span><span>Identité visuelle</span><span>Social media</span><span>Relations presse</span>
+  </div></div></div>
+
+  <section class="band cta" id="contact">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow reveal">03 — Méthode</p>
-        <h2 class="reveal">Une méthode simple, <em>sans jargon</em>.</h2>
-      </div>
-      <div class="steps">
-        <div class="step reveal"><span class="n">1</span><h3>Écouter</h3><p>Ateliers, entretiens et audit pour comprendre votre marché, vos clients et vos ambitions.</p></div>
-        <div class="step reveal"><span class="n">2</span><h3>Définir</h3><p>Une stratégie claire et partagée : cibles, messages, canaux, objectifs mesurables.</p></div>
-        <div class="step reveal"><span class="n">3</span><h3>Créer</h3><p>Identité, contenus, campagnes : on produit, on teste, on ajuste avec vous.</p></div>
-        <div class="step reveal"><span class="n">4</span><h3>Mesurer</h3><p>Suivi des résultats et bilans réguliers pour faire mieux à chaque itération.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section style="padding-top:0">
-    <div class="wrap quote reveal">
-      <blockquote>« Ils ont compris notre marque mieux que nous. En six mois, notre communauté a triplé et nos ventes en ligne ont suivi. »</blockquote>
-      <cite><b>Claire Martin</b> — Fondatrice, Maison Solène</cite>
-    </div>
-  </section>
-
-  <section id="contact" class="contact">
-    <div class="wrap contact-grid">
-      <div>
-        <p class="eyebrow">04 — Contact</p>
-        <h2>Un projet ? On en parle.</h2>
-        <div class="contact-info">
-          <a href="mailto:bonjour@ateliernova.fr">bonjour@ateliernova.fr</a>
+      <h2>Faisons un film<br>de votre marque.</h2>
+      <div class="cgrid">
+        <div class="info">
+          <p>Racontez-nous votre projet. Nous répondons sous 48 heures avec une première intention.</p>
+          <span>bonjour@ateliernova.fr</span>
           <span>+33 1 23 45 67 89</span>
           <span>12 rue des Arts, 75011 Paris</span>
         </div>
-      </div>
-      <form id="form" novalidate>
-        <div class="row">
-          <div class="field"><label for="nom">Nom</label><input id="nom" name="nom" placeholder="Votre nom" autocomplete="name" required></div>
-          <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" placeholder="vous@entreprise.fr" autocomplete="email" required></div>
-        </div>
-        <div class="row">
-          <div class="field"><label for="societe">Entreprise</label><input id="societe" name="societe" placeholder="Nom de l'entreprise" autocomplete="organization"></div>
-          <div class="field"><label for="besoin">Besoin</label>
-            <select id="besoin" name="besoin">
-              <option>Stratégie de marque</option><option>Identité visuelle</option><option>Réseaux sociaux</option><option>Campagne / RP</option><option>Autre</option>
-            </select>
+        <form id="form" novalidate>
+          <div class="frow">
+            <div class="field"><label for="nom">Nom</label><input id="nom" name="nom" placeholder="Votre nom" autocomplete="name" required></div>
+            <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" placeholder="vous@entreprise.fr" autocomplete="email" required></div>
           </div>
-        </div>
-        <div class="field"><label for="message">Message</label><textarea id="message" name="message" placeholder="Parlez-nous de votre projet…" required></textarea></div>
-        <button class="btn" type="submit">Envoyer le message →</button>
-        <p class="form-note" id="note" role="status" aria-live="polite"></p>
-      </form>
+          <div class="frow">
+            <div class="field"><label for="societe">Entreprise</label><input id="societe" name="societe" placeholder="Nom de l'entreprise" autocomplete="organization"></div>
+            <div class="field"><label for="besoin">Besoin</label><select id="besoin" name="besoin"><option>Film de marque</option><option>Identité &amp; motion</option><option>Stratégie de marque</option><option>Social &amp; contenus</option><option>Campagne / RP</option></select></div>
+          </div>
+          <div class="field"><label for="message">Votre projet</label><textarea id="message" name="message" placeholder="Le pitch en quelques lignes…" required></textarea></div>
+          <button class="pill mag" type="submit">Envoyer le message</button>
+          <p class="fnote" id="fnote" role="status" aria-live="polite"></p>
+        </form>
+      </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <div class="foot">
-      <div><a href="#top" class="logo"><span></span>Atelier Nova</a><p style="margin-top:12px;max-width:32ch">Agence de communication indépendante. Stratégie, design et contenus.</p></div>
-      <div><h4>Agence</h4><a href="#services">Expertises</a><a href="#realisations">Réalisations</a><a href="#methode">Méthode</a></div>
-      <div><h4>Suivez-nous</h4><a href="#">Instagram</a><a href="#">LinkedIn</a><a href="#">Behance</a></div>
-      <div><h4>Contact</h4><a href="mailto:bonjour@ateliernova.fr">bonjour@ateliernova.fr</a><a href="#contact">Nous écrire</a></div>
-    </div>
-    <div class="legal"><span>© <span id="year">2026</span> Atelier Nova. Tous droits réservés.</span><span><a href="#" style="display:inline">Mentions légales</a> · <a href="#" style="display:inline">Confidentialité</a></span></div>
+  <div class="fgrid">
+    <a href="#top" class="logo"><i></i>Atelier Nova</a>
+    <div class="flinks"><a href="#">Instagram</a><a href="#">LinkedIn</a><a href="#">Vimeo</a><a href="#">Behance</a></div>
   </div>
+  <div class="legal"><span>© <span id="yr">2026</span> Atelier Nova. Tous droits réservés.</span><span><a href="#">Mentions légales</a> · <a href="#">Confidentialité</a></span></div>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
-  // Header border on scroll
-  const header = document.querySelector('header');
-  const onScroll = () => header.classList.toggle('scrolled', scrollY > 10);
-  addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(pointer: fine)').matches;
+const G = window.gsap, ST = window.ScrollTrigger;
+const hasGS = !!(G && ST);
+if (hasGS) { G.registerPlugin(ST); document.documentElement.classList.add('gs'); }
+$('#yr').textContent = new Date().getFullYear();
 
-  // Mobile menu
-  const burger = document.getElementById('burger'), menu = document.getElementById('menu');
-  const setMenu = open => {
-    menu.classList.toggle('open', open);
-    burger.setAttribute('aria-expanded', open);
-    burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+const ACC = '#ff4a1c', ACC2 = '#ffb199', INK = '#f3efe8', BK = '#0b0b0f';
+const cl = x => Math.max(0, Math.min(1, x)), ez = x => 1 - Math.pow(1 - cl(x), 3);
+const tc = t => { const f = Math.floor(t * 24); return [Math.floor(f / 86400), Math.floor(f / 1440) % 60, Math.floor(f / 24) % 60, f % 24].map(v => String(v).padStart(2, '0')).join(':'); };
+
+/* ---------- Loader + hero entrance ---------- */
+const hero = $('#hero');
+const heroIn = () => hero.classList.add('in');
+const loader = $('#loader');
+if (reduced) { loader.remove(); heroIn(); }
+else {
+  let n = 0; const lc = $('#lc');
+  const step = () => {
+    n = Math.min(100, n + 1 + Math.floor(Math.random() * 6)); lc.textContent = n;
+    if (n < 100) setTimeout(step, 38);
+    else setTimeout(() => { loader.classList.add('done'); setTimeout(heroIn, 350); setTimeout(() => loader.remove(), 1500); }, 220);
   };
-  burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
-  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
-  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  step();
+}
 
-  // Reveal on scroll + counters
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const count = el => {
-    const target = +el.dataset.count, suffix = el.dataset.suffix || '', start = performance.now();
-    if (reduced) { el.textContent = target + suffix; return; }
-    const tick = t => {
-      const p = Math.min((t - start) / 1400, 1);
-      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suffix;
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  };
-  const io = new IntersectionObserver(entries => entries.forEach(e => {
-    if (!e.isIntersecting) return;
-    e.target.classList.add('in');
-    const n = e.target.querySelector('[data-count]');
-    if (n) count(n);
-    io.unobserve(e.target);
-  }), { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-  // Contact form: validate, then open the visitor's mail client pre-filled
-  const form = document.getElementById('form'), note = document.getElementById('note');
-  const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const f = form.elements;
-    const checks = [
-      [f.nom, f.nom.value.trim() !== ''],
-      [f.email, emailOk(f.email.value.trim())],
-      [f.message, f.message.value.trim() !== '']
-    ];
-    checks.forEach(([el, ok]) => { el.classList.toggle('invalid', !ok); el.setAttribute('aria-invalid', !ok); });
-    const firstBad = checks.find(([, ok]) => !ok);
-    if (firstBad) {
-      note.textContent = 'Merci de renseigner votre nom, un e-mail valide et votre message.';
-      firstBad[0].focus();
-      return;
-    }
-    const subject = `Nouveau projet — ${f.besoin.value}${f.societe.value.trim() ? ' — ' + f.societe.value.trim() : ''}`;
-    const body = `Nom : ${f.nom.value.trim()}\nE-mail : ${f.email.value.trim()}\nEntreprise : ${f.societe.value.trim() || '—'}\nBesoin : ${f.besoin.value}\n\n${f.message.value.trim()}`;
-    location.href = `mailto:bonjour@ateliernova.fr?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    note.textContent = `Merci ${f.nom.value.trim()} ! Votre messagerie s'ouvre pour envoyer le message. Nous répondons sous 48 h.`;
-    form.reset();
+/* ---------- Cursor + magnetic buttons ---------- */
+if (fine) {
+  document.body.classList.add('has-cursor');
+  const cur = $('#cur'), ct = $('#curtxt');
+  let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
+  addEventListener('mousemove', e => { x = e.clientX; y = e.clientY; });
+  const follow = () => { cx += (x - cx) * .2; cy += (y - cy) * .2; cur.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(follow); };
+  follow();
+  $$('[data-cursor]').forEach(el => {
+    el.addEventListener('mouseenter', () => { cur.classList.add('big'); ct.textContent = el.dataset.cursor; });
+    el.addEventListener('mouseleave', () => { cur.classList.remove('big'); ct.textContent = ''; });
   });
-  form.querySelectorAll('input, textarea').forEach(el => el.addEventListener('input', () => {
-    el.classList.remove('invalid'); el.removeAttribute('aria-invalid');
-  }));
+  $$('a,button').forEach(el => {
+    el.addEventListener('mouseenter', () => cur.classList.add('hov'));
+    el.addEventListener('mouseleave', () => cur.classList.remove('hov'));
+  });
+  $$('.mag').forEach(b => {
+    b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .3}px,${(e.clientY - r.top - r.height / 2) * .35}px)`; });
+    b.addEventListener('mouseleave', () => { b.style.transform = ''; });
+  });
+}
 
-  document.getElementById('year').textContent = new Date().getFullYear();
+/* ---------- Nav hide on scroll down ---------- */
+const nav = $('#nav'); let lastY = scrollY;
+addEventListener('scroll', () => { const yy = scrollY; nav.classList.toggle('hide', yy > lastY && yy > 200); lastY = yy; }, { passive: true });
+
+/* ---------- WebGL hero: ink and light ---------- */
+const glc = $('#gl');
+const gl = glc.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: false });
+let shader = null, mx = .5, my = .5, smx = .5, smy = .5;
+addEventListener('mousemove', e => { mx = e.clientX / innerWidth; my = 1 - e.clientY / innerHeight; });
+if (gl) {
+  const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const fs = `precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;
+  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
+  float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+  void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=(gl_FragCoord.xy-.5*r)/r.y;p+=(m-.5)*.25;
+  float q=fbm(p*1.5+vec2(t*.04,t*.03));float w=fbm(p*2.1+q*2.2+vec2(-t*.05,t*.04));float f=fbm(p*1.1+w*1.9);
+  vec3 c=mix(vec3(.015,.015,.02),vec3(.42,.04,.02),smoothstep(.32,.74,f));
+  c=mix(c,vec3(1.,.29,.11),smoothstep(.6,.88,f)*.95);
+  c+=vec3(1.,.75,.6)*pow(smoothstep(.68,1.,w),3.)*.7;
+  vec2 lp=vec2(.75*sin(t*.11),.25+.1*cos(t*.17));c+=vec3(1.,.42,.2)*.22*smoothstep(.95,0.,length(p-lp));
+  c*=smoothstep(1.25,.25,length(uv-.5)*1.35);
+  c+=(h(gl_FragCoord.xy+fract(t)*91.)-.5)*.05;
+  gl_FragColor=vec4(c,1.);}`;
+  const mk = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
+  const v = mk(gl.VERTEX_SHADER, vs), f = mk(gl.FRAGMENT_SHADER, fs);
+  if (v && f) {
+    const pr = gl.createProgram(); gl.attachShader(pr, v); gl.attachShader(pr, f); gl.linkProgram(pr); gl.useProgram(pr);
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    shader = { r: gl.getUniformLocation(pr, 'r'), t: gl.getUniformLocation(pr, 't'), m: gl.getUniformLocation(pr, 'm'), vis: true };
+    const glResize = () => { const s = .55 * Math.min(devicePixelRatio || 1, 2); glc.width = Math.max(1, glc.clientWidth * s); glc.height = Math.max(1, glc.clientHeight * s); gl.viewport(0, 0, glc.width, glc.height); };
+    const glRO = new ResizeObserver(glResize); glRO.observe(glc);
+  }
+}
+if (!shader) glc.classList.add('nogl');
+
+/* ---------- Motion-design scenes (drawn live on canvas) ---------- */
+function rr(c, x, y, w, h, r) { r = Math.max(0, Math.min(r, w / 2, h / 2)); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function title(c, W, H, s, u) {
+  const fs = Math.round(H * .14); s = s.toUpperCase();
+  c.font = `${fs}px Anton, Impact, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+  const bw = c.measureText(s).width + fs * .9, bh = fs * 1.45, x = (W - bw) / 2, y = H / 2 - bh / 2;
+  c.fillStyle = BK; c.fillRect(x, y, bw * ez(u * 3.2), bh);
+  c.save(); c.beginPath(); c.rect(x, y, bw, bh); c.clip();
+  c.fillStyle = INK; c.fillText(s, W / 2, H / 2 + (1 - ez(u * 3.2 - .2)) * bh); c.restore();
+  c.fillStyle = ACC; c.fillRect(x, y + bh, bw * ez(u * 3.2 - .35), Math.max(3, H * .01));
+}
+const SCENES = [
+  { name: 'Stratégie', bg: BK, word: 'La bonne idée', draw(c, W, H, t) {
+    const R = Math.hypot(W, H) / 2; c.lineWidth = Math.max(1, W / 450);
+    for (let i = 0; i < 7; i++) { const k = (t * .22 + i / 7) % 1; c.strokeStyle = `rgba(255,74,28,${(1 - k) * .85})`; c.beginPath(); c.arc(W / 2, H / 2, k * R, 0, 7); c.stroke(); }
+    c.save(); c.translate(W / 2, H / 2); c.rotate(t * 1.1);
+    const g = c.createLinearGradient(0, 0, R, 0); g.addColorStop(0, 'rgba(255,177,153,.35)'); g.addColorStop(1, 'rgba(255,177,153,0)');
+    c.fillStyle = g; c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, R, 0, .45); c.closePath(); c.fill(); c.restore();
+    for (let i = 0; i < 9; i++) { const a = i * 2.4, d = (.18 + (i % 4) * .09) * Math.min(W, H); const on = Math.sin(t * 1.1 - a) > .85; c.fillStyle = on ? ACC2 : 'rgba(243,239,232,.35)'; c.beginPath(); c.arc(W / 2 + Math.cos(a) * d, H / 2 + Math.sin(a) * d, Math.max(2, W / 260) * (on ? 2 : 1), 0, 7); c.fill(); }
+    c.fillStyle = ACC; c.beginPath(); c.arc(W / 2, H / 2, Math.max(4, W / 90) * (1 + .3 * Math.sin(t * 5)), 0, 7); c.fill();
+  } },
+  { name: 'Identité', bg: ACC, word: 'Une signature', draw(c, W, H, t) {
+    const cols = 9, rows = 5, s = Math.min(W / cols, H / rows) * .98, ox = (W - s * cols) / 2, oy = (H - s * rows) / 2;
+    for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
+      const k = .5 + .5 * Math.sin(t * 2.1 - (i + j) * .5), sz = s * (.3 + .5 * k);
+      c.fillStyle = (i * 7 + j * 3) % 5 === 0 ? INK : BK;
+      c.save(); c.translate(ox + i * s + s / 2, oy + j * s + s / 2); c.rotate(k * Math.PI / 2);
+      rr(c, -sz / 2, -sz / 2, sz, sz, sz / 2 * k); c.fill(); c.restore();
+    }
+  } },
+  { name: 'Social', bg: INK, word: 'En boucle', draw(c, W, H, t) {
+    const pw = Math.min(W * .2, H * .45), ph = pw * 2, py = (H - ph) / 2, xs = [.28, .5, .72];
+    xs.forEach((fx, n) => {
+      const px = W * fx - pw / 2, sp = [.35, .5, .42][n], ch = ph * .3, gap = ph * .05;
+      c.save(); rr(c, px, py, pw, ph, pw * .14); c.clip(); c.fillStyle = '#e7e1d6'; c.fillRect(px, py, pw, ph);
+      const off = (t * sp * ph) % (ch + gap);
+      for (let k = -1; k < 5; k++) { const y = py + k * (ch + gap) - off + gap; c.fillStyle = [ACC, BK, ACC2][(k + n + 9 + Math.floor(t * sp * ph / (ch + gap))) % 3]; rr(c, px + pw * .08, y, pw * .84, ch, pw * .06); c.fill(); }
+      for (let k = 0; k < 6; k++) { const p = (t * .55 + k / 6 + n * .13) % 1; c.fillStyle = `rgba(255,74,28,${1 - p})`; const hx = px + pw * .78 + Math.sin(p * 9 + k) * pw * .07, hy = py + ph * .9 - p * ph * .55, r = pw * .045 * (1 + p); c.beginPath(); c.arc(hx - r * .5, hy, r * .6, 0, 7); c.arc(hx + r * .5, hy, r * .6, 0, 7); c.moveTo(hx - r, hy + r * .2); c.lineTo(hx, hy + r * 1.2); c.lineTo(hx + r, hy + r * .2); c.fill(); }
+      c.restore(); c.strokeStyle = BK; c.lineWidth = Math.max(2, pw * .03); rr(c, px, py, pw, ph, pw * .14); c.stroke();
+    });
+  } },
+  { name: 'Campagnes', bg: BK, word: 'À l’antenne', draw(c, W, H, t) {
+    const n = 36, bw = W * .84 / n, x0 = W * .08, base = H * .82;
+    const g = c.createLinearGradient(0, base, 0, H * .18); g.addColorStop(0, ACC); g.addColorStop(1, ACC2);
+    c.fillStyle = g;
+    for (let i = 0; i < n; i++) { const hgt = H * .62 * (.1 + .9 * Math.abs(Math.sin(t * 2.6 + i * .55) * Math.sin(t * 1.2 + i * .19))); rr(c, x0 + i * bw + bw * .15, base - hgt, bw * .7, hgt, bw * .3); c.fill(); }
+    c.fillStyle = 'rgba(243,239,232,.25)'; c.fillRect(x0, base + 6, W * .84, 1);
+    if (Math.sin(t * 6) > 0) { c.fillStyle = ACC; c.beginPath(); c.arc(W * .08, H * .12, Math.max(4, W / 120), 0, 7); c.fill(); }
+    c.fillStyle = INK; c.font = `${Math.max(12, Math.round(H * .045))}px "JetBrains Mono", monospace`; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText('ON AIR', W * .08 + Math.max(10, W / 60), H * .12);
+  } }
+];
+const paint = (c, W, H, i, t, u, txt) => { const S = SCENES[i]; c.fillStyle = S.bg; c.fillRect(0, 0, W, H); S.draw(c, W, H, t); if (txt) title(c, W, H, S.word, u); };
+const fit = cv => { const d = Math.min(devicePixelRatio || 1, 2), w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } return [w, h]; };
+
+/* ---------- Showreel player ---------- */
+const reel = $('#reel'), rctx = reel.getContext('2d'), DUR = 3.4, TOTAL = DUR * 4;
+let playing = !reduced, rT = 0, lastNow = 0;
+const chap = $$('#chap span'), rplay = $('#rplay');
+const setPlay = p => { playing = p; rplay.textContent = p ? 'Pause' : 'Lecture'; $('#reelFrame').dataset.cursor = p ? 'Pause' : 'Lecture'; const ct = $('#curtxt'); if (ct && ct.textContent) ct.textContent = $('#reelFrame').dataset.cursor; };
+setPlay(playing);
+$('#reelFrame').addEventListener('click', e => { if (e.target.closest('#rfull')) return; setPlay(!playing); });
+$('#rfull').addEventListener('click', async () => {
+  const fr = $('#reelFrame');
+  try { if (document.fullscreenElement) await document.exitFullscreen(); else await fr.requestFullscreen(); } catch (err) { $('#rfull').textContent = 'Indisponible ici'; }
+});
+const drawReel = () => {
+  const [W, H] = fit(reel); const T = rT % TOTAL, i = Math.floor(T / DUR), u = (T % DUR) / DUR;
+  paint(rctx, W, H, i, rT, u, true);
+  if (u > .86) { const k = ez((u - .86) / .14); rctx.save(); rctx.beginPath(); rctx.rect(0, 0, W * k, H); rctx.clip(); paint(rctx, W, H, (i + 1) % 4, rT, 0, false); rctx.restore(); rctx.fillStyle = ACC2; rctx.fillRect(W * k - 3, 0, 3, H); }
+  $('#rtc').textContent = tc(T); $('#rprog').style.width = (T / TOTAL * 100) + '%';
+  chap.forEach((s, k) => s.classList.toggle('on', k === i));
+};
+
+/* ---------- Expertise loops + project preview ---------- */
+const loops = $$('canvas[data-scene]').map(cv => ({ cv, ctx: cv.getContext('2d'), i: +cv.dataset.scene, vis: false }));
+const reelState = { vis: false };
+const visIO = new IntersectionObserver(es => es.forEach(e => {
+  if (e.target === reel) reelState.vis = e.isIntersecting;
+  else if (e.target === glc) { if (shader) shader.vis = e.isIntersecting; }
+  else { const o = loops.find(l => l.cv === e.target); if (o) o.vis = e.isIntersecting; }
+}), { rootMargin: '100px' });
+loops.forEach(o => visIO.observe(o.cv)); visIO.observe(reel); visIO.observe(glc);
+
+const pv = $('#pv'), pvw = $('#pvw'), pvc = $('#pvc'), pctx = pvc.getContext('2d');
+let pvOn = false, pvScene = 0, px = 0, py = 0, ppx = 0, ppy = 0;
+if (fine) {
+  $$('.prow').forEach(r => {
+    r.addEventListener('mouseenter', () => { pvScene = +r.dataset.scene; pvOn = true; pv.classList.add('on'); });
+    r.addEventListener('mouseleave', () => { pvOn = false; pv.classList.remove('on'); });
+  });
+  addEventListener('mousemove', e => { px = e.clientX + 24; py = e.clientY - 120; });
+}
+
+/* ---------- Main loop ---------- */
+const t0 = performance.now();
+const frame = now => {
+  const t = reduced ? 8 : (now - t0) / 1000, dt = Math.min(.05, (now - (lastNow || now)) / 1000); lastNow = now;
+  $('#tc').textContent = tc(t);
+  if (shader && shader.vis) {
+    smx += (mx - smx) * .04; smy += (my - smy) * .04;
+    gl.uniform2f(shader.r, glc.width, glc.height); gl.uniform1f(shader.t, t + 12); gl.uniform2f(shader.m, smx, smy);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  if (playing) rT += dt;
+  if (reelState.vis) drawReel();
+  loops.forEach(o => { if (o.vis) { const [W, H] = fit(o.cv); paint(o.ctx, W, H, o.i, t, 0, false); } });
+  if (pvOn || pv.classList.contains('on')) {
+    ppx += (px - ppx) * .14; ppy += (py - ppy) * .14; pvw.style.transform = `translate(${ppx}px,${ppy}px)`;
+    const [W, H] = fit(pvc); paint(pctx, W, H, pvScene, t, 0, false);
+  }
+  if (!reduced || !frame.once) { frame.once = true; requestAnimationFrame(frame); }
+};
+requestAnimationFrame(frame);
+if (reduced) setInterval(() => { if (reelState.vis) drawReel(); }, 500);
+
+/* ---------- Manifesto: words light up ---------- */
+const mani = $('#mani');
+const accentWords = ['scène.', 'scénario,', 'générique.'];
+mani.innerHTML = mani.textContent.split(' ').map(w => `<span class="w${accentWords.includes(w) ? ' hl' : ''}">${w.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</span>`).join(' ');
+
+/* ---------- Counters ---------- */
+const countIO = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; countIO.unobserve(e.target);
+  const el = e.target, target = +el.dataset.count, s = performance.now();
+  if (reduced) { el.textContent = target; return; }
+  const run = n => { const p = Math.min((n - s) / 1600, 1); el.textContent = Math.round(target * ez(p)); if (p < 1) requestAnimationFrame(run); };
+  requestAnimationFrame(run);
+}), { threshold: .5 });
+$$('[data-count]').forEach(el => countIO.observe(el));
+
+/* ---------- Motion chart ---------- */
+const data = [12, 18, 26, 31, 45, 52, 70, 88, 104, 131, 158, 192];
+const svg = $('#svg'); let chartShown = false;
+const drawChart = () => {
+  const W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
+  const small = W < 520, L = small ? 8 : 40, R = small ? 56 : 80, T = 20, B = 30, max = 200;
+  const X = i => L + i * (W - L - R) / (data.length - 1), Y = v => T + (1 - v / max) * (H - T - B);
+  const pts = data.map((v, i) => [X(i), Y(v)]);
+  const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('');
+  let grid = '';
+  [0, 50, 100, 150, 200].forEach(v => { grid += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(243,239,232,.08)"/>`; if (!small) grid += `<text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`; });
+  data.forEach((v, i) => { if (!small || i % 3 === 0 || i === data.length - 1) grid += `<text x="${X(i)}" y="${H - 8}" text-anchor="middle">S${i + 1}</text>`; });
+  const last = pts[pts.length - 1];
+  svg.innerHTML = `<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4a1c" stop-opacity=".35"/><stop offset="1" stop-color="#ff4a1c" stop-opacity="0"/></linearGradient></defs>${grid}
+    <path class="ar" d="${d}L${last[0]} ${Y(0)}L${pts[0][0]} ${Y(0)}Z" fill="url(#ga)" style="opacity:${chartShown ? 1 : 0}"/>
+    <path class="ln" d="${d}"/>
+    <circle cx="${last[0]}" cy="${last[1]}" r="6" fill="#ffb199" class="ar" style="opacity:${chartShown ? 1 : 0}"/>
+    <text class="lab ar" x="${last[0] + 12}" y="${last[1] + 5}" style="opacity:${chartShown ? 1 : 0}">192k</text>`;
+  const ln = svg.querySelector('.ln'), len = ln.getTotalLength();
+  ln.style.strokeDasharray = len; ln.style.transition = 'none'; ln.style.strokeDashoffset = chartShown ? 0 : len;
+};
+const chartRO = new ResizeObserver(drawChart); chartRO.observe(svg);
+const chartIO = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting || chartShown) return; chartShown = true; chartIO.disconnect();
+  const ln = svg.querySelector('.ln'); if (!ln) return;
+  void ln.getBoundingClientRect(); ln.style.transition = ''; ln.style.strokeDashoffset = 0;
+  svg.querySelectorAll('.ar').forEach(a => { a.style.opacity = 1; });
+}), { threshold: .4 });
+chartIO.observe(svg);
+
+/* ---------- GSAP scroll choreography ---------- */
+if (hasGS && !reduced) {
+  G.to('.hero-in', { yPercent: -18, opacity: .2, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
+  G.to('#gl', { scale: 1.15, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
+  G.to('#mani .w', { opacity: 1, stagger: .06, ease: 'none', scrollTrigger: { trigger: '.manifesto', start: 'top 75%', end: 'bottom 55%', scrub: true } });
+  G.fromTo('#reelFrame', { clipPath: 'inset(8% 12% 8% 12% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 18px)', ease: 'none', scrollTrigger: { trigger: '#showreel', start: 'top 95%', end: 'top 25%', scrub: true } });
+  const mm = G.matchMedia();
+  mm.add('(min-width: 901px)', () => {
+    const track = $('#track');
+    G.to(track, { x: () => -(track.scrollWidth - innerWidth), ease: 'none', scrollTrigger: { trigger: '#expertises', pin: true, scrub: 1, start: 'top top', end: () => '+=' + (track.scrollWidth - innerWidth), invalidateOnRefresh: true } });
+  });
+  $$('h2, .stat, .chart, .prow, .panel .pmeta').forEach(el => G.from(el, { y: 60, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
+  const mq = $('#mqin');
+  ST.create({ onUpdate: self => { const v = G.utils.clamp(-14, 14, self.getVelocity() / 250); G.to(mq, { skewX: -v, duration: .5, ease: 'power3.out', overwrite: true }); } });
+  addEventListener('load', () => ST.refresh());
+} else {
+  $$('#mani .w').forEach(w => { w.style.opacity = 1; });
+}
+
+/* ---------- Contact form ---------- */
+const form = $('#form'), fnote = $('#fnote');
+const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = form.elements;
+  const checks = [[f.nom, f.nom.value.trim() !== ''], [f.email, emailOk(f.email.value.trim())], [f.message, f.message.value.trim() !== '']];
+  checks.forEach(([el, ok]) => { el.classList.toggle('invalid', !ok); el.setAttribute('aria-invalid', String(!ok)); });
+  const bad = checks.find(([, ok]) => !ok);
+  if (bad) { fnote.textContent = 'Il manque votre nom, un e-mail valide ou votre message.'; bad[0].focus(); return; }
+  const subject = `Projet — ${f.besoin.value}${f.societe.value.trim() ? ' — ' + f.societe.value.trim() : ''}`;
+  const body = `Nom : ${f.nom.value.trim()}\nE-mail : ${f.email.value.trim()}\nEntreprise : ${f.societe.value.trim() || '—'}\nBesoin : ${f.besoin.value}\n\n${f.message.value.trim()}`;
+  fnote.textContent = `Merci ${f.nom.value.trim()}. Votre messagerie va s'ouvrir avec le message prêt. Si rien ne s'ouvre, écrivez-nous à bonjour@ateliernova.fr.`;
+  try { location.href = `mailto:bonjour@ateliernova.fr?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`; } catch (err) {}
+});
+form.querySelectorAll('input,textarea').forEach(el => el.addEventListener('input', () => { el.classList.remove('invalid'); el.removeAttribute('aria-invalid'); }));
+}
 </script>
 </body>
 </html>
