@@ -57,6 +57,24 @@ h2{font-size:clamp(44px,7vw,112px)}
 .mk{width:1.5em;height:1em;flex:none;overflow:visible}
 .wv{fill:none;stroke:url(#vibe);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:14 6;animation:vibe 1.6s linear infinite}
 @keyframes vibe{to{stroke-dashoffset:-40}}
+/* ---------- Orage : typo cinétique ---------- */
+.storm{position:relative;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#1d0b2b 0%,var(--bg) 60%)}
+.storm canvas{position:absolute;inset:0;width:100%;height:100%}
+.storm .flash{position:absolute;inset:0;background:#f2eef7;opacity:0;pointer-events:none;mix-blend-mode:screen}
+.sw{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 var(--pad);gap:.1em}
+.s-whisper{font:500 clamp(15px,1.6vw,22px)/1.4 'JetBrains Mono',monospace;letter-spacing:.3em;text-transform:uppercase;color:var(--mut);margin-bottom:clamp(18px,3vw,40px)}
+.s-whisper span{display:inline-block}
+.s-big{font:400 clamp(72px,max(15vw,min(23vw,92px)),250px)/.86 Anton,sans-serif;text-transform:uppercase;will-change:transform,filter,opacity}
+.s-big.g{background:linear-gradient(90deg,var(--acc),var(--lav) 55%,var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 30px rgba(0,225,209,.35))}
+.s-end{font:500 clamp(16px,1.5vw,21px)/1.5 Manrope,sans-serif;color:var(--ink);max-width:34ch;margin-top:clamp(22px,3vw,44px)}
+.s-end b{color:var(--lime);font-weight:700}
+.shake{animation:shake .45s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{10%,90%{transform:translate3d(-2px,1px,0)}20%,80%{transform:translate3d(4px,-2px,0)}30%,50%,70%{transform:translate3d(-7px,3px,0)}40%,60%{transform:translate3d(7px,-3px,0)}}
+.wd{display:inline-block;white-space:nowrap}
+.ch{display:inline-block;will-change:transform,filter,opacity}
+.zap{animation:zap .9s ease-out}
+@keyframes zap{0%{text-shadow:0 0 0 transparent}15%{text-shadow:0 0 24px #00e1d1,0 0 60px rgba(126,172,1,.7)}100%{text-shadow:0 0 0 transparent}}
+
 .lk{position:relative;display:inline-block;padding:.32em 1.05em 0 0;line-height:1}
 .lv{display:block;font:400 1.45em/1 Anton,sans-serif;letter-spacing:.06em;background:linear-gradient(90deg,var(--acc),var(--lav) 55%,var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
 .lh{position:absolute;left:44%;top:56%;transform:translate(-50%,-50%) rotate(-8deg);font:400 1.3em/1.2 'Great Vibes',cursive;font-style:normal;text-transform:none;white-space:nowrap;color:var(--ink);text-shadow:0 .06em .2em rgba(13,6,20,.85)}
@@ -270,6 +288,17 @@ footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
   <section class="band manifesto">
     <div class="wrap">
       <p id="mani">Votre produit mérite mieux qu'un scroll. Nous construisons le site qui convertit et la pub qui arrête le pouce, du premier plan jusqu'à l'achat.</p>
+    </div>
+  </section>
+
+  <section class="storm" id="orage" aria-label="Pendant que les autres chuchotent, on fait l'orage.">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="flash" id="flash" aria-hidden="true"></div>
+    <div class="sw" id="sw" aria-hidden="true">
+      <p class="s-whisper" id="whisper">Pendant que les autres chuchotent…</p>
+      <p class="s-big" id="sb1">On fait</p>
+      <p class="s-big g" id="sb2">l'orage.</p>
+      <p class="s-end" id="send">Des sites et des pubs qui <b>claquent</b> comme un coup de tonnerre, et qu'on entend jusqu'à la caisse.</p>
     </div>
   </section>
 
@@ -670,6 +699,44 @@ $$('[data-count]').forEach(el => countIO.observe(el));
 const stepsEl = $('#steps'), stepEls = $$('.step');
 const setP = p => { stepsEl.style.setProperty('--p', p); stepEls.forEach((s, i) => s.classList.toggle('on', p >= i / (stepEls.length - 1) - .02)); };
 
+
+/* ---------- Orage : pluie + éclairs ---------- */
+const sky = $('#sky'), sctx = sky.getContext('2d'), flashEl = $('#flash'), stormEl = $('#orage');
+let bolts = [], drops = [], skyOn = false, skyLast = 0;
+function bolt(x0, y0, x1, y1, d, out) {
+  if (d <= 0) { out.push([x0, y0, x1, y1]); return; }
+  const mx = (x0 + x1) / 2 + (Math.random() - .5) * Math.hypot(x1 - x0, y1 - y0) * .35, my = (y0 + y1) / 2 + (Math.random() - .5) * 20;
+  bolt(x0, y0, mx, my, d - 1, out); bolt(mx, my, x1, y1, d - 1, out);
+  if (d > 2 && Math.random() < .35) bolt(mx, my, mx + (Math.random() - .5) * 260, my + Math.random() * 220, d - 2, out);
+}
+function strike(xr, power) {
+  const [W, H] = fit(sky), x = W * (xr ?? (.2 + Math.random() * .6)), segs = [];
+  bolt(x + (Math.random() - .5) * W * .1, -10, x + (Math.random() - .5) * W * .3, H * (.55 + Math.random() * .4), 7, segs);
+  bolts.push({ segs, t: 0 });
+  G.fromTo(flashEl, { opacity: power || .55 }, { opacity: 0, duration: .6, ease: 'expo.out', overwrite: true });
+  stormEl.classList.remove('shake'); void stormEl.offsetWidth; stormEl.classList.add('shake');
+}
+function skyLoop(now) {
+  if (!skyOn) return;
+  const dt = Math.min(.05, (now - skyLast) / 1000 || 0); skyLast = now;
+  const [W, H] = fit(sky), d = Math.min(devicePixelRatio || 1, 2);
+  sctx.clearRect(0, 0, W, H);
+  while (drops.length < 140) drops.push({ x: Math.random() * W * 1.2, y: Math.random() * H, v: (600 + Math.random() * 700) * d, l: (10 + Math.random() * 22) * d });
+  sctx.strokeStyle = 'rgba(119,213,215,.28)'; sctx.lineWidth = 1 * d; sctx.beginPath();
+  drops.forEach(p => { p.y += p.v * dt; p.x -= p.v * dt * .18; if (p.y > H) { p.y = -p.l; p.x = Math.random() * W * 1.2; } sctx.moveTo(p.x, p.y); sctx.lineTo(p.x + p.l * .18, p.y - p.l); });
+  sctx.stroke();
+  bolts = bolts.filter(b => (b.t += dt) < .7);
+  bolts.forEach(b => {
+    const a = b.t < .08 ? 1 : Math.max(0, 1 - (b.t - .08) / .6) * (Math.random() < .15 ? .3 : 1);
+    sctx.save(); sctx.lineCap = 'round';
+    sctx.shadowColor = ACC; sctx.shadowBlur = 24 * d; sctx.strokeStyle = `rgba(0,225,209,${a * .7})`; sctx.lineWidth = 5 * d; sctx.beginPath();
+    b.segs.forEach(([x0, y0, x1, y1]) => { sctx.moveTo(x0, y0); sctx.lineTo(x1, y1); }); sctx.stroke();
+    sctx.shadowBlur = 0; sctx.strokeStyle = `rgba(242,238,247,${a})`; sctx.lineWidth = 1.6 * d; sctx.stroke(); sctx.restore();
+  });
+  requestAnimationFrame(skyLoop);
+}
+new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !skyOn && !reduced) { skyOn = true; requestAnimationFrame(skyLoop); } else if (!e.isIntersecting) skyOn = false; })).observe(stormEl);
+
 /* ---------- GSAP scroll choreography ---------- */
 if (hasGS && !reduced) {
   G.to('.hero-in', { yPercent: -18, opacity: .2, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
@@ -682,7 +749,28 @@ if (hasGS && !reduced) {
     const track = $('#track');
     G.to(track, { x: () => -(track.scrollWidth - innerWidth), ease: 'none', scrollTrigger: { trigger: '#expertises', pin: true, scrub: 1, start: 'top top', end: () => '+=' + (track.scrollWidth - innerWidth), invalidateOnRefresh: true } });
   });
-  $$('h2, .stat, .prow, .panel .pmeta, .step').forEach(el => G.from(el, { y: 60, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
+
+  /* Orage : séquence épinglée */
+  const wh = $('#whisper'); wh.innerHTML = wh.textContent.split(' ').map(w => `<span class="wd">${[...w].map(c => `<span>${c}</span>`).join('')}</span>`).join(' ');
+  const stl = G.timeline({ scrollTrigger: { trigger: '#orage', pin: true, scrub: .6, start: 'top top', end: '+=170%' } });
+  stl.from('#whisper .wd span', { opacity: 0, y: () => G.utils.random(-12, 12), stagger: .03, duration: .4, ease: 'none' })
+     .to('#whisper', { opacity: .35, duration: .3 }, '+=.2')
+     .call(() => strike(.3, .5))
+     .fromTo('#sb1', { scale: 2.8, opacity: 0, filter: 'blur(22px)', y: -60 }, { scale: 1, opacity: 1, filter: 'blur(0px)', y: 0, duration: .35, ease: 'expo.out' })
+     .call(() => strike(.72, .85), null, '+=.35')
+     .fromTo('#sb2', { scale: 3.4, opacity: 0, filter: 'blur(26px)', rotate: -4 }, { scale: 1, opacity: 1, filter: 'blur(0px)', rotate: 0, duration: .35, ease: 'expo.out' })
+     .from('#send', { opacity: 0, y: 30, duration: .4 }, '+=.25')
+     .to({}, { duration: .5 });
+
+  /* Titres : les lettres arrivent comme une rafale */
+  $$('main h2').forEach(h => {
+    const split = n => { if (n.nodeType === 3) { const f = document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) { f.append(' '); return; } const wd = document.createElement('span'); wd.className = 'wd'; [...w].forEach(c => { const ch = document.createElement('span'); ch.className = 'ch'; ch.textContent = c; wd.append(ch); }); f.append(wd); }); n.replaceWith(f); } else [...n.childNodes].forEach(split); };
+    h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim()); [...h.childNodes].forEach(split);
+    [...h.querySelectorAll('.wd')].forEach(w => w.setAttribute('aria-hidden', 'true'));
+    G.from(h.querySelectorAll('.ch'), { x: () => G.utils.random(-220, 220), y: () => G.utils.random(-160, 120), rotate: () => G.utils.random(-70, 70), scale: () => G.utils.random(.3, 2.2), opacity: 0, filter: 'blur(12px)', duration: 1.1, ease: 'expo.out', stagger: { amount: .45, from: 'random' },
+      scrollTrigger: { trigger: h, start: 'top 88%' }, onComplete: () => { h.classList.add('zap'); } });
+  });
+  $$('.stat, .prow, .panel .pmeta, .step').forEach(el => G.from(el, { y: 60, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
   const mq = $('#mqin');
   ST.create({ onUpdate: self => { const v = G.utils.clamp(-14, 14, self.getVelocity() / 250); G.to(mq, { skewX: -v, duration: .5, ease: 'power3.out', overwrite: true }); } });
   addEventListener('load', () => ST.refresh());
