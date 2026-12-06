@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%230d0614'/%3E%3Cpath d='M6 26c4-10 7-10 10 0s7 10 10 0 7-10 10 0' fill='none' stroke='%2300e1d1' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Great+Vibes&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 /*
 VOICE   : jeune studio, énergique et précis ; on vend des produits, chaque mouvement sert l'attention.
@@ -53,10 +53,15 @@ h2{font-size:clamp(44px,7vw,112px)}
 /* Nav */
 .nav{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--pad);background:rgba(13,6,20,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:transform .5s var(--ease)}
 .nav.hide{transform:translateY(-110%)}
-.logo{font-family:Anton,sans-serif;font-size:24px;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.logo{font-family:Anton,sans-serif;font-size:30px;text-transform:uppercase;display:flex;align-items:center;gap:10px}
 .mk{width:1.5em;height:1em;flex:none;overflow:visible}
 .wv{fill:none;stroke:url(#vibe);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:14 6;animation:vibe 1.6s linear infinite}
 @keyframes vibe{to{stroke-dashoffset:-40}}
+.lk{position:relative;display:inline-block;padding:.32em 1.05em 0 0;line-height:1}
+.lv{display:block;font:400 1.45em/1 Anton,sans-serif;letter-spacing:.06em;background:linear-gradient(90deg,var(--acc),var(--lav) 55%,var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lh{position:absolute;left:44%;top:56%;transform:translate(-50%,-50%) rotate(-8deg);font:400 1.3em/1.2 'Great Vibes',cursive;font-style:normal;text-transform:none;white-space:nowrap;color:var(--ink);text-shadow:0 .06em .2em rgba(13,6,20,.85)}
+.lw{position:absolute;right:-.15em;top:-.05em;width:1.05em;height:.7em;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-.12em) rotate(-6deg)}}
 .links{display:flex;gap:28px;font-size:15px}
 .links a{position:relative}
 .links a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
@@ -238,7 +243,7 @@ footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
   .nav .pill{display:none}
 }
 @media (prefers-reduced-motion:reduce){
-  .grain,.mq-track,.rec i,.wv{animation:none}
+  .grain,.mq-track,.rec i,.wv,.lw{animation:none}
   .hero h1 .l span,.hero-row{transition:none}
 }
 </style>
@@ -254,7 +259,7 @@ footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
 <div class="cursor" id="cur" aria-hidden="true"><span id="curtxt"></span></div>
 
 <header class="nav" id="nav">
-  <a href="#top" class="logo" aria-label="Haute Vibe, retour en haut"><svg class="mk" viewBox="0 0 48 32" aria-hidden="true"><path class="wv" d="M3 18c5-12 9-12 13 0s8 12 13 0 9-12 13 0 4 6 4 6"/></svg><span>Haute Vibe</span></a>
+  <a href="#top" class="logo" aria-label="Haute Vibe, retour en haut"><span class="lk" aria-hidden="true"><b class="lv">VIBE</b><i class="lh">Haute</i><svg class="mk lw" viewBox="0 0 48 32"><path class="wv" d="M3 18c5-12 9-12 13 0s8 12 13 0 9-12 13 0 4 6 4 6"/></svg></span></a>
   <nav class="links" aria-label="Navigation principale">
     <a href="#showreel">Showreel</a><a href="#expertises">Services</a><a href="#visuels">Visuels</a><a href="#formats">Formats</a><a href="#methode">Méthode</a>
   </nav>
@@ -395,7 +400,7 @@ footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
 
 <footer>
   <div class="fgrid">
-    <a href="#top" class="logo" aria-label="Haute Vibe, retour en haut"><svg class="mk" viewBox="0 0 48 32" aria-hidden="true"><path class="wv" d="M3 18c5-12 9-12 13 0s8 12 13 0 9-12 13 0 4 6 4 6"/></svg><span>Haute Vibe</span></a>
+    <a href="#top" class="logo" aria-label="Haute Vibe, retour en haut"><span class="lk" aria-hidden="true"><b class="lv">VIBE</b><i class="lh">Haute</i><svg class="mk lw" viewBox="0 0 48 32"><path class="wv" d="M3 18c5-12 9-12 13 0s8 12 13 0 9-12 13 0 4 6 4 6"/></svg></span></a>
     <div class="flinks"><a href="#">TikTok</a><a href="#">Instagram</a><a href="#">LinkedIn</a></div>
   </div>
   <div class="legal"><span>© <span id="yr">2026</span> Haute Vibe. Tous droits réservés.</span><span><a href="#">Mentions légales</a> · <a href="#">Confidentialité</a></span></div>
