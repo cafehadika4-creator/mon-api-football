@@ -307,7 +307,8 @@ footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
 /* Vibi, l'assistant */
 .hud.b{padding-right:86px}
 .vb{position:fixed;right:20px;bottom:18px;z-index:85;font-family:Manrope,system-ui,sans-serif;color:var(--ink)}
-.vb-btn{position:relative;display:block;width:70px;height:82px;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 8px 10px rgba(31,71,87,.22));-webkit-tap-highlight-color:transparent}
+.vb button{font-family:inherit;cursor:pointer}
+.vb-btn{position:relative;display:block;width:70px;height:82px;padding:0;border:0;background:none;filter:drop-shadow(0 8px 10px rgba(31,71,87,.22));-webkit-tap-highlight-color:transparent}
 .vb-btn svg{width:100%;height:100%;overflow:visible}
 .vb-btn:focus-visible{outline:3px solid var(--acc);outline-offset:4px;border-radius:22px}
 .vb-fig{animation:vbBob 2.6s ease-in-out infinite}
@@ -320,6 +321,7 @@ footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
 .vb-eh,.vb-mo{display:none}
 .vb.happy .vb-eye{display:none}.vb.happy .vb-eh{display:inline}
 .vb.think .vb-mouth{display:none}.vb.think .vb-mo{display:inline}
+.vb.open .vb-badge{display:none}
 @keyframes vbBob{50%{transform:translateY(-3px)}}
 @keyframes vbSh{50%{transform:scaleX(.86);opacity:.1}}
 @keyframes vbBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
@@ -327,39 +329,130 @@ footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
 @keyframes vbTw{50%{transform:scale(.55) rotate(40deg);opacity:.5}}
 @keyframes vbBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes vbJump{0%{transform:translateY(0)}35%{transform:translateY(-16px) rotate(-4deg)}65%{transform:translateY(0) scale(1.05,.95)}100%{transform:none}}
-.vb-tip{position:absolute;right:72px;bottom:46px;width:max-content;max-width:230px;padding:11px 15px;border-radius:18px 18px 4px 18px;background:#fffdf9;border:1px solid var(--line);box-shadow:0 14px 34px -10px rgba(31,71,87,.35);font-size:15px;font-weight:600;line-height:1.35;cursor:pointer;opacity:0;transform:translateY(8px) scale(.94);transform-origin:right bottom;pointer-events:none;transition:opacity .35s var(--ease),transform .45s var(--ease)}
+
+/* bulle d'accueil */
+.vb-tip{position:absolute;right:76px;bottom:44px;width:max-content;max-width:250px;padding:12px 16px 12px 14px;border-radius:20px 20px 6px 20px;background:rgba(255,253,249,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(31,71,87,.12);box-shadow:0 18px 40px -16px rgba(31,71,87,.45);font-size:14.5px;font-weight:600;line-height:1.38;cursor:pointer;opacity:0;transform:translateY(10px) scale(.94);transform-origin:right bottom;pointer-events:none;transition:opacity .4s var(--ease),transform .5s var(--ease)}
+.vb-tip::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:linear-gradient(var(--acc),var(--lime),var(--lav))}
+.vb-tip small{display:block;font:500 11px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:3px}
 .vb-tip.show{opacity:1;transform:none;pointer-events:auto}
-.vb-panel{position:absolute;right:0;bottom:92px;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 170px));display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:24px;box-shadow:0 30px 70px -20px rgba(31,71,87,.45);overflow:hidden;transform-origin:right bottom;opacity:0;visibility:hidden;transform:translateY(14px) scale(.95);transition:opacity .3s var(--ease),transform .45s var(--ease),visibility 0s .45s}
-.vb.open .vb-panel{opacity:1;visibility:visible;transform:none;transition:opacity .3s var(--ease),transform .45s var(--ease)}
 .vb.open .vb-tip{opacity:0;pointer-events:none}
-.vb-head{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 18px;background:linear-gradient(120deg,#f7d98a,#f4e6c8 70%);border-bottom:1px solid var(--line)}
-.vb-head b{display:block;font:400 22px/1.05 var(--plume);letter-spacing:-.02em}
-.vb-head small{font-size:13px;color:var(--mut)}
-.vb-on{width:9px;height:9px;border-radius:50%;background:#2fa36b;box-shadow:0 0 0 3px rgba(47,163,107,.2);flex:none}
-.vb-x{margin-left:auto;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,253,249,.75);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
-.vb-x:hover{background:#fff}
-.vb-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
-.vb-m{max-width:88%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.45;animation:vbIn .4s var(--ease)}
-.vb-m.bot{align-self:flex-start;background:#fffdf9;border:1px solid var(--line);border-bottom-left-radius:5px}
-.vb-m.me{align-self:flex-end;background:var(--acc);color:#fff;border-bottom-right-radius:5px}
-.vb-m b{color:var(--acc)}.vb-m.me b{color:#fff}
+
+/* fenêtre */
+.vb-panel{position:absolute;right:0;bottom:94px;width:min(400px,calc(100vw - 24px));height:min(640px,calc(100vh - 130px));display:flex;flex-direction:column;background:#fbf6ee;border:1px solid rgba(31,71,87,.12);border-radius:28px;box-shadow:0 40px 90px -30px rgba(31,71,87,.55),0 10px 30px -12px rgba(31,71,87,.2);overflow:hidden;transform-origin:right bottom;opacity:0;visibility:hidden;transform:translateY(18px) scale(.94);filter:blur(4px);transition:opacity .35s var(--ease),transform .55s var(--ease),filter .45s var(--ease),visibility 0s .55s}
+.vb.open .vb-panel{opacity:1;visibility:visible;transform:none;filter:none;transition:opacity .35s var(--ease),transform .55s var(--ease),filter .45s var(--ease)}
+.vb-panel::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.vb-head{position:relative;display:flex;align-items:center;gap:12px;padding:16px 14px 16px 16px;overflow:hidden;background:#f6e6c6;border-bottom:1px solid rgba(31,71,87,.1)}
+.vb-glow{position:absolute;inset:-60%;pointer-events:none;filter:blur(26px);opacity:.75;background:radial-gradient(circle at 20% 40%,rgba(233,176,24,.85),transparent 32%),radial-gradient(circle at 70% 30%,rgba(10,104,112,.45),transparent 30%),radial-gradient(circle at 55% 75%,rgba(165,84,42,.45),transparent 30%),radial-gradient(circle at 90% 70%,rgba(131,46,51,.3),transparent 26%);animation:vbGlow 14s ease-in-out infinite alternate}
+@keyframes vbGlow{to{transform:translate(8%,-6%) rotate(25deg)}}
+.vb-head>*:not(.vb-glow){position:relative}
+.vb-back{width:0;height:36px;margin-right:-12px;opacity:0;overflow:hidden;border:0;border-radius:50%;background:rgba(255,253,249,.7);color:var(--ink);font-size:18px;transition:width .4s var(--ease),opacity .3s,margin .4s var(--ease)}
+.vb.chat .vb-back{width:36px;margin-right:0;opacity:1}
+.vb-back:hover{background:#fff}
+.vb-av{position:relative;flex:none;width:46px;height:46px;border-radius:50%;padding:2.5px;background:conic-gradient(from 0deg,var(--acc),var(--lime),var(--lav),var(--pur),var(--acc));animation:vbSpin 8s linear infinite}
+.vb-av svg{display:block;width:100%;height:100%;border-radius:50%;background:#fffaf2;animation:vbSpin 8s linear infinite reverse}
+@keyframes vbSpin{to{transform:rotate(360deg)}}
+.vb-id b{display:block;font:italic 400 27px/1 var(--plume);font-variation-settings:'SOFT' 100,'WONK' 1;letter-spacing:-.02em}
+.vb-id small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;display:flex;align-items:center;gap:6px;margin-top:4px;font-size:12.5px;color:rgba(31,71,87,.78)}
+.vb-on{width:8px;height:8px;border-radius:50%;background:#2fa36b;box-shadow:0 0 0 0 rgba(47,163,107,.5);animation:vbPing 2s infinite}
+@keyframes vbPing{70%{box-shadow:0 0 0 7px rgba(47,163,107,0)}100%{box-shadow:0 0 0 0 rgba(47,163,107,0)}}
+.vb-x{margin-left:auto;flex:none;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,253,249,.7);color:var(--ink);font-size:22px;line-height:1;transition:transform .4s var(--ease),background .3s}
+.vb-x:hover{background:#fff;transform:rotate(90deg)}
+.vb-body{position:relative;flex:1;min-height:0}
+.vb-view{position:absolute;inset:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(31,71,87,.2) transparent;transition:opacity .45s var(--ease),transform .55s var(--ease)}
+.vb-home{padding:22px 20px 18px}
+.vb.chat .vb-home{opacity:0;transform:translateX(-30px);pointer-events:none}
+.vb-chat{opacity:0;transform:translateX(30px);pointer-events:none}
+.vb.chat .vb-chat{opacity:1;transform:none;pointer-events:auto}
+
+/* accueil */
+.vb-hi{font:500 11.5px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.vb-h{font:360 31px/1.02 var(--plume);font-variation-settings:'SOFT' 100;letter-spacing:-.025em;margin:8px 0 8px}
+.vb-h em{font-style:italic;color:var(--acc);font-variation-settings:'SOFT' 100,'WONK' 1}
+.vb-sub{font-size:14.5px;line-height:1.5;color:var(--mut);margin-bottom:16px}
+.vb-ctx{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-bottom:14px;padding:12px 14px;border:0;border-radius:18px;background:linear-gradient(#fffdf9,#fffdf9) padding-box,linear-gradient(120deg,var(--acc),var(--lime),var(--lav)) border-box;border:1.5px solid transparent;color:var(--ink);transition:transform .4s var(--ease),box-shadow .4s}
+.vb-ctx:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(31,71,87,.5)}
+.vb-ctx i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:rgba(233,176,24,.2)}
+.vb-ctx small{display:block;font:500 10.5px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--lav)}
+.vb-ctx b{font-size:14.5px}
+.vb-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vb-tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:14px;text-align:left;border:1px solid rgba(31,71,87,.12);border-radius:20px;background:#fffdf9;color:var(--ink);overflow:hidden;transition:transform .45s var(--ease),border-color .3s,box-shadow .45s}
+.vb-tile::after{content:"";position:absolute;right:-30px;bottom:-30px;width:80px;height:80px;border-radius:50%;background:var(--c);opacity:.08;transition:transform .6s var(--ease),opacity .4s}
+.vb-tile:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 18px 30px -20px rgba(31,71,87,.55)}
+.vb-tile:hover::after{transform:scale(2.4);opacity:.12}
+.vb-ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;margin-bottom:8px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.vb-ic svg{width:20px;height:20px}
+.vb-tile b{font:400 18px/1.05 var(--plume);letter-spacing:-.01em}
+.vb-tile small{font-size:12.5px;color:var(--mut)}
+.vb-rows{list-style:none;margin-top:14px}
+.vb-rows button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 2px;border:0;border-top:1px solid rgba(31,71,87,.12);background:none;color:var(--ink);font:400 18px var(--plume);letter-spacing:-.01em;text-align:left;transition:color .3s,padding .4s var(--ease)}
+.vb-rows li:last-child button{border-bottom:1px solid rgba(31,71,87,.12)}
+.vb-rows button span{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:500 15px Manrope,sans-serif;border:1px solid rgba(31,71,87,.2);transition:transform .45s var(--ease),background .3s,color .3s,border-color .3s}
+.vb-rows button:hover{color:var(--acc);padding-left:8px}
+.vb-rows button:hover span{background:var(--acc);border-color:var(--acc);color:#fff;transform:rotate(-45deg)}
+
+/* discussion */
+.vb-chat{padding:18px 16px 10px;display:flex;flex-direction:column;gap:12px}
+.vb-m{display:flex;gap:8px;align-items:flex-end;animation:vbIn .5s var(--ease) both}
+.vb-m.me{justify-content:flex-end}
+.vb-mav{flex:none;width:28px;height:28px;border-radius:50%;background:#fffaf2;border:1px solid rgba(31,71,87,.14);overflow:hidden}
+.vb-mav svg{width:100%;height:100%}
+.vb-bub{max-width:84%;padding:11px 14px;border-radius:20px;font-size:14.5px;line-height:1.5}
+.vb-m.bot .vb-bub{background:#fffdf9;border:1px solid rgba(31,71,87,.1);border-bottom-left-radius:6px;box-shadow:0 10px 24px -20px rgba(31,71,87,.6)}
+.vb-m.me .vb-bub{background:linear-gradient(135deg,#0a6870,#1f4757);color:#fff;border-bottom-right-radius:6px}
+.vb-bub b{color:var(--acc);font-weight:700}
+.vb-m.me .vb-bub b{color:#fff}
+.vb-wide{max-width:calc(100% - 36px);width:100%}
+@keyframes vbIn{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.vb-type{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut)}
+.vb-type svg{width:38px;height:16px}
+.vb-type path{stroke-dasharray:60;animation:vbDash 1.1s linear infinite}
+@keyframes vbDash{from{stroke-dashoffset:120}to{stroke-dashoffset:0}}
 .vb-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.vb-acts a,.vb-acts button{font:600 13px Manrope,sans-serif;padding:7px 12px;border-radius:999px;border:1.5px solid var(--acc);color:var(--acc);background:transparent;cursor:pointer;text-decoration:none;transition:background .25s,color .25s}
-.vb-acts a:hover,.vb-acts button:hover{background:var(--acc);color:#fff}
-.vb-dots{display:inline-flex;gap:4px}.vb-dots i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:vbDot 1s infinite}.vb-dots i:nth-child(2){animation-delay:.15s}.vb-dots i:nth-child(3){animation-delay:.3s}
-@keyframes vbDot{0%,60%,100%{opacity:.25;transform:none}30%{opacity:1;transform:translateY(-3px)}}
-@keyframes vbIn{from{opacity:0;transform:translateY(8px)}}
-.vb-chips{display:flex;gap:6px;overflow-x:auto;padding:10px 14px 4px;border-top:1px solid var(--line);scrollbar-width:none}
-.vb-chips::-webkit-scrollbar{display:none}
-.vb-chips button{flex:none;font:600 13px Manrope,sans-serif;padding:7px 12px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .25s,color .25s}
-.vb-chips button:hover{background:var(--ink);color:#fff}
-.vb-form{display:flex;gap:8px;padding:10px 14px 14px}
-.vb-form input{flex:1;min-width:0;min-height:46px;padding:0 16px;border:1.5px solid var(--ink);border-radius:999px;background:#fffdf9;font-size:15px}
-.vb-form input:focus{border-width:2px;border-bottom-width:2px}
-.vb-form button{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:20px;cursor:pointer}
-.vb-form button:hover{background:var(--pur)}
-@media (max-width:600px){.vb{right:12px;bottom:12px}.vb-btn{width:60px;height:70px}.vb-tip{right:62px;bottom:40px;font-size:14px}.vb-panel{bottom:80px;height:min(540px,calc(100vh - 150px))}}
-@media (prefers-reduced-motion:reduce){.vb-fig,.vb-sh,.vb-eye,.vb-arm,.vb-spark,.vb-bar,.vb-m{animation:none!important}}
+.vb-acts a,.vb-acts button{display:inline-flex;align-items:center;gap:6px;font:700 12.5px Manrope,sans-serif;padding:8px 13px;border-radius:999px;border:0;color:#fff;background:var(--acc);text-decoration:none;transition:background .25s,transform .3s var(--ease)}
+.vb-acts .alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(31,71,87,.3)}
+.vb-acts a:hover,.vb-acts button:hover{transform:translateY(-1px);background:var(--pur);color:#fff;box-shadow:none}
+.vb-follow{display:flex;flex-wrap:wrap;gap:6px;padding-left:36px}
+.vb-follow button{font:600 12.5px Manrope,sans-serif;padding:7px 12px;border-radius:999px;border:1px dashed rgba(31,71,87,.35);background:rgba(255,253,249,.6);color:var(--ink);animation:vbIn .5s var(--ease) both;transition:background .25s,border-color .25s,color .25s}
+.vb-follow button:hover{background:var(--ink);border-color:var(--ink);border-style:solid;color:#fff}
+/* contenus riches */
+.vb-packs{display:flex;gap:8px;overflow-x:auto;margin:10px -4px 2px;padding:2px 4px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.vb-packs::-webkit-scrollbar{display:none}
+.vb-pk{flex:0 0 74%;scroll-snap-align:start;border-radius:16px;padding:12px 12px 12px;background:#fbf6ee;border:1px solid rgba(31,71,87,.1);position:relative;overflow:hidden}
+.vb-pk::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--c)}
+.vb-pk small{display:block;font:500 10.5px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--c);margin-top:4px}
+.vb-pk b{display:block;font:400 18px/1.1 var(--plume);color:var(--ink);margin:4px 0 6px}
+.vb-pk p{font-size:12.5px;color:var(--mut);line-height:1.4;margin-bottom:10px}
+.vb-pk button{font:700 12px Manrope,sans-serif;padding:7px 12px;border-radius:999px;border:0;background:var(--ink);color:#fff}
+.vb-pk button:hover{background:var(--c)}
+.vb-steps{list-style:none;margin:12px 0 2px;position:relative;padding-left:22px}
+.vb-steps::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;border-radius:2px;background:linear-gradient(var(--acc),var(--lime),var(--lav),var(--pur))}
+.vb-steps li{position:relative;padding:0 0 10px;font-size:13px;color:var(--mut)}
+.vb-steps li::before{content:"";position:absolute;left:-21px;top:4px;width:12px;height:12px;border-radius:50%;background:#fffdf9;border:2.5px solid var(--c)}
+.vb-steps b{display:block;color:var(--ink);font:400 16px var(--plume)}
+.vb-card{display:grid;gap:6px;margin-top:10px}
+.vb-card a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#fbf6ee;border:1px solid rgba(31,71,87,.1);color:var(--ink);text-decoration:none;font-weight:600;font-size:13.5px;transition:border-color .3s,transform .3s var(--ease)}
+.vb-card a:hover{border-color:var(--acc);transform:translateX(3px)}
+.vb-card i{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-style:normal;background:rgba(10,104,112,.12);color:var(--acc)}
+.vb-brief{display:grid;gap:8px;margin-top:10px}
+.vb-brief input,.vb-brief select,.vb-brief textarea{width:100%;min-height:0;padding:10px 12px;border:1.5px solid rgba(31,71,87,.2);border-radius:12px;background:#fbf6ee;font:500 13.5px Manrope,sans-serif;color:var(--ink)}
+.vb-brief textarea{min-height:64px;resize:none}
+.vb-brief input:focus,.vb-brief select:focus,.vb-brief textarea:focus{border-color:var(--acc);border-bottom-width:1.5px;outline:none}
+.vb-brief .bad{border-color:var(--pur);border-style:dashed}
+.vb-brief button{justify-self:start;font:700 13px Manrope,sans-serif;padding:10px 16px;border-radius:999px;border:0;background:var(--acc);color:#fff}
+.vb-brief button:hover{background:var(--pur)}
+
+/* saisie */
+.vb-form{position:relative;padding:10px 14px 12px;border-top:1px solid rgba(31,71,87,.1);background:rgba(251,246,238,.9)}
+.vb-field{display:flex;align-items:center;gap:6px;padding:5px 5px 5px 16px;border-radius:999px;background:#fffdf9;box-shadow:inset 0 0 0 1.5px rgba(31,71,87,.18);transition:box-shadow .3s}
+.vb-field:focus-within{box-shadow:inset 0 0 0 2px var(--acc),0 0 0 4px rgba(10,104,112,.12)}
+.vb-field input:focus,.vb-field input:focus-visible{outline:none}
+.vb-field input{flex:1;min-width:0;min-height:40px;border:0!important;padding:0;background:transparent;font-size:14.5px}
+.vb-field button{flex:none;width:40px;height:40px;border-radius:50%;border:0;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--acc),var(--teal));transition:transform .4s var(--ease),background .3s}
+.vb-field button:hover{transform:rotate(-45deg);background:var(--pur)}
+.vb-field button svg{width:18px;height:18px}
+.vb-note{display:block;margin-top:7px;text-align:center;font-size:11px;color:var(--mut)}
+@media (max-width:600px){.vb{right:12px;bottom:12px}.vb-btn{width:60px;height:70px}.vb-tip{right:64px;bottom:38px;font-size:14px}.vb-panel{position:fixed;left:8px;right:8px;bottom:86px;width:auto;height:calc(100dvh - 110px);border-radius:24px}.vb-h{font-size:28px}}
+@media (prefers-reduced-motion:reduce){.vb *,.vb *::before,.vb *::after{animation:none!important;transition-duration:.01s!important}}
 </style>
 </head>
 <body>
@@ -538,16 +631,42 @@ footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
 
 
 <div class="vb" id="vb">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="vbFace" viewBox="0 0 40 40"><rect x="9" y="5" width="22" height="31" rx="6" fill="#0a6870"/><rect x="11.5" y="8.5" width="17" height="24" rx="4" fill="#fffaf2"/><ellipse cx="17" cy="18" rx="1.7" ry="2.1" fill="#1f4757"/><ellipse cx="23" cy="18" rx="1.7" ry="2.1" fill="#1f4757"/><path d="M16.5 22.5q3.5 3.4 7 0" stroke="#1f4757" stroke-width="1.5" stroke-linecap="round" fill="none"/><circle cx="14.6" cy="21.6" r="1.3" fill="#a5542a" opacity=".35"/><circle cx="25.4" cy="21.6" r="1.3" fill="#a5542a" opacity=".35"/><rect x="14" y="28.5" width="12" height="1.6" rx=".8" fill="#0a6870"/></symbol></defs></svg>
   <div class="vb-panel" id="vbPanel" role="dialog" aria-modal="false" aria-labelledby="vbTitle">
-    <div class="vb-head"><span class="vb-on" aria-hidden="true"></span><div><b id="vbTitle">Vibi, l'assistant</b><small>Je vous guide dans le site Haute Vibe</small></div><button class="vb-x" id="vbClose" type="button" aria-label="Fermer l'assistant">×</button></div>
-    <div class="vb-log" id="vbLog" aria-live="polite"></div>
-    <div class="vb-chips" id="vbChips">
-      <button type="button" data-q="devis">Demander un devis</button><button type="button" data-q="site">Un site web</button><button type="button" data-q="tiktok">Pub TikTok</button><button type="button" data-q="instagram">Pub Instagram</button><button type="button" data-q="packs">Nos packs</button><button type="button" data-q="delai">Délais</button><button type="button" data-q="methode">Comment ça marche ?</button><button type="button" data-q="contact">Vous contacter</button>
+    <div class="vb-head">
+      <div class="vb-glow" aria-hidden="true"></div>
+      <button class="vb-back" id="vbBack" type="button" aria-label="Revenir à l'accueil de l'assistant">←</button>
+      <span class="vb-av" aria-hidden="true"><svg><use href="#vbFace"/></svg></span>
+      <div class="vb-id"><b id="vbTitle">Vibi</b><small><i class="vb-on" aria-hidden="true"></i>En ligne · l'assistant Haute Vibe</small></div>
+      <button class="vb-x" id="vbClose" type="button" aria-label="Fermer l'assistant">×</button>
     </div>
-    <form class="vb-form" id="vbForm" autocomplete="off"><input id="vbIn" type="text" placeholder="Posez votre question…" aria-label="Votre question"><button type="submit" aria-label="Envoyer">→</button></form>
+    <div class="vb-body">
+      <section class="vb-view vb-home" id="vbHome" aria-label="Accueil de l'assistant">
+        <p class="vb-hi" id="vbHi">Bonjour 👋</p>
+        <h3 class="vb-h">Que <em>créons</em>-nous ensemble&nbsp;?</h3>
+        <p class="vb-sub">Je connais tout Haute Vibe : nos services, nos packs, notre méthode. Choisissez un sujet ou écrivez-moi.</p>
+        <button class="vb-ctx" id="vbCtx" type="button" hidden></button>
+        <div class="vb-grid">
+          <button class="vb-tile" type="button" data-q="site" style="--c:#0a6870"><span class="vb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M3 8h18"/></svg></span><b>Un site web</b><small>Vitrine, boutique</small></button>
+          <button class="vb-tile" type="button" data-q="tiktok" style="--c:#832e33"><span class="vb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></svg></span><b>Une pub TikTok</b><small>Vidéo 9:16</small></button>
+          <button class="vb-tile" type="button" data-q="instagram" style="--c:#a5542a"><span class="vb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".8" fill="currentColor"/></svg></span><b>Des contenus Insta</b><small>Reels, stories</small></button>
+          <button class="vb-tile" type="button" data-q="devis" style="--c:#b8860b"><span class="vb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><b>Un devis</b><small>Réponse sous 48 h</small></button>
+        </div>
+        <ul class="vb-rows">
+          <li><button type="button" data-q="packs">Comparer nos packs<span aria-hidden="true">→</span></button></li>
+          <li><button type="button" data-q="methode">Comment on travaille<span aria-hidden="true">→</span></button></li>
+          <li><button type="button" data-q="brief">Décrire mon projet<span aria-hidden="true">→</span></button></li>
+        </ul>
+      </section>
+      <section class="vb-view vb-chat" id="vbChat" aria-label="Discussion avec Vibi" aria-live="polite"></section>
+    </div>
+    <form class="vb-form" id="vbForm" autocomplete="off">
+      <div class="vb-field"><input id="vbIn" type="text" placeholder="Écrivez votre question…" aria-label="Votre question"><button type="submit" aria-label="Envoyer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      <small class="vb-note">Vibi répond avec les infos du site · l'équipe prend le relais sous 48 h</small>
+    </form>
   </div>
-  <div class="vb-tip" id="vbTip">Salut ! Un site ou une pub en tête ? Je vous guide 👋</div>
-  <button class="vb-btn" id="vbBtn" type="button" aria-expanded="false" aria-controls="vbPanel" aria-label="Ouvrir Vibi, l'assistant de Haute Vibe">
+  <div class="vb-tip" id="vbTip"><small>Vibi</small><span id="vbTipTxt">Salut ! Un site ou une pub en tête ? Je vous guide 👋</span></div>
+<button class="vb-btn" id="vbBtn" type="button" aria-expanded="false" aria-controls="vbPanel" aria-label="Ouvrir Vibi, l'assistant de Haute Vibe">
     <svg viewBox="0 0 120 140" aria-hidden="true">
       <defs>
         <linearGradient id="vbBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14808a"/><stop offset="1" stop-color="#1f4757"/></linearGradient>
@@ -572,12 +691,13 @@ footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
         <ellipse class="vb-mo" cx="60" cy="66" rx="3.6" ry="4.2" fill="#1f4757"/>
         <rect x="39" y="86" width="42" height="3.4" rx="1.7" fill="#e7d3ae"/><rect class="vb-bar" x="39" y="86" width="42" height="3.4" rx="1.7" fill="#0a6870"/>
         <path d="M44 78.5c0-2.2 3-2.8 3.9-.6c.9-2.2 3.9-1.6 3.9.6c0 2.3-3.9 4.4-3.9 4.4s-3.9-2.1-3.9-4.4z" fill="#832e33"/>
-        <circle cx="90" cy="15" r="7.5" fill="#e9b018" stroke="#fffaf2" stroke-width="2"/><text x="90" y="18.6" text-anchor="middle" font-size="10" font-weight="800" fill="#1f4757" font-family="Manrope,sans-serif">1</text>
+        <g class="vb-badge"><circle cx="90" cy="15" r="7.5" fill="#e9b018" stroke="#fffaf2" stroke-width="2"/><text x="90" y="18.6" text-anchor="middle" font-size="10" font-weight="800" fill="#1f4757" font-family="Manrope,sans-serif">1</text></g>
       </g>
       <path class="vb-spark" d="M110 18 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#e9b018"/>
     </svg>
   </button>
 </div>
+
 <script src="js/gsap.min.js"></script>
 <script src="js/ScrollTrigger.min.js"></script>
 <script>
@@ -1017,61 +1137,137 @@ form.querySelectorAll('input,textarea').forEach(el => el.addEventListener('input
 </script>
 
 <script>
-/* ---------- Vibi, l'assistant (réponses par mots-clés, sans service externe) ---------- */
+/* ---------- Vibi, l'assistant : réponses écrites à l'avance, mémoire de la conversation et de la section regardée ---------- */
 (() => {
   const root = document.getElementById('vb'); if (!root) return;
-  const btn = document.getElementById('vbBtn'), log = document.getElementById('vbLog'), form = document.getElementById('vbForm'), input = document.getElementById('vbIn'), tip = document.getElementById('vbTip');
+  const $id = x => document.getElementById(x);
+  const btn = $id('vbBtn'), chat = $id('vbChat'), form = $id('vbForm'), input = $id('vbIn'), tip = $id('vbTip'), tipTxt = $id('vbTipTxt'), ctxBtn = $id('vbCtx');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, small = () => innerWidth < 600;
-  const C = { l: 'Démarrer mon projet', need: '' }, MAIL = { l: 'Écrire un e-mail', href: 'mailto:bonjour@hautevibe.fr' };
-  const A = {
-    salut: { k: ['bonjour', 'salut', 'hello', 'coucou', 'bonsoir', 'hey', 'slt'], t: 'Bonjour ! Je suis <b>Vibi</b>. Dites-moi ce que vous cherchez : un site, une pub TikTok ou Instagram, nos packs, nos délais…' },
-    merci: { k: ['merci', 'parfait', 'genial', 'super', 'top', 'cool'], t: 'Avec plaisir ! Si vous avez un projet en tête, l\'équipe vous répond sous <b>48 h</b>.', b: [C] },
-    devis: { w: 2, k: ['devis', 'prix', 'tarif', 'cout', 'combien', 'budget', 'cher', 'payer'], t: 'Chaque projet est chiffré <b>sur mesure</b>, selon vos besoins. Décrivez-nous votre projet : on revient vers vous sous <b>48 h</b> avec une première idée et un devis.', b: [C, { l: 'Voir les packs', go: '#packs' }] },
-    site: { k: ['site', 'web', 'vitrine', 'boutique', 'ecommerce', 'e-commerce', 'landing', 'internet', 'shopify', 'wordpress', 'refonte'], t: 'On crée des <b>sites vitrines</b>, des <b>boutiques en ligne</b> et des landing pages : rapides, beaux sur mobile et pensés pour transformer les visites en clients.', b: [{ l: 'Je veux un site', need: 'Création de site web' }, { l: 'Voir les services', go: '#expertises' }] },
-    tiktok: { w: 2, k: ['tiktok', 'tik', 'ugc', 'vertical'], t: 'Nos <b>pubs TikTok</b> sont des vidéos 9:16 qui accrochent dès la première seconde : script, tournage, montage et sous-titres, prêtes à être sponsorisées.', b: [{ l: 'Je veux une pub TikTok', need: 'Pub TikTok' }, { l: 'Voir le showreel', go: '#showreel' }] },
-    instagram: { w: 2, k: ['instagram', 'insta', 'reel', 'reels', 'story', 'stories', 'carrousel', 'meta', 'facebook'], t: 'Sur <b>Instagram</b>, on réalise vos Reels, stories et carrousels pour montrer vos produits sous leur meilleur angle et faire revenir vos abonnés.', b: [{ l: 'Je veux une pub Instagram', need: 'Pub Instagram' }, { l: 'Voir les services', go: '#expertises' }] },
-    motion: { k: ['motion', 'animation', 'video', 'packshot', 'logo', 'montage', 'tournage', 'film'], t: 'Notre studio <b>motion design</b> crée animations, packshots, vidéos produit et logos animés pour donner une signature à votre marque.', b: [{ l: 'En parler', need: 'Autre' }, { l: 'Voir le showreel', go: '#showreel' }] },
-    packs: { w: 2, k: ['pack', 'packs', 'offre', 'offres', 'formule', 'formules', 'abonnement'], t: 'Nous avons 4 packs : <b>Vitrine</b> (votre site prêt à vendre), <b>TikTok</b> (trois pubs qui font parler), <b>Instagram</b> (un mois de contenus) et <b>360</b> (site, pubs et lancement).', b: [{ l: 'Voir les packs', go: '#packs' }, C] },
-    delai: { w: 2, k: ['combien de temps', 'delai', 'delais', 'temps', 'rapide', 'vite', 'quand', 'duree', 'urgent'], t: 'Un <b>premier concept sous 48 h</b> après notre échange. Ensuite, on vous donne un calendrier clair dès le départ, adapté à votre projet.', b: [{ l: 'Voir la méthode', go: '#methode' }, C] },
-    methode: { k: ['methode', 'etape', 'etapes', 'comment', 'fonctionne', 'marche', 'process', 'processus', 'deroule'], t: 'On avance en 4 étapes : <b>Brief</b>, <b>Concept</b> (vous validez chaque idée), <b>Production</b> puis <b>Lancement</b> avec le suivi des résultats.', b: [{ l: 'Voir la méthode', go: '#methode' }] },
-    contact: { w: 2, k: ['contact', 'contacter', 'appeler', 'telephone', 'tel', 'mail', 'email', 'rendez', 'rdv', 'joindre', 'parler', 'ecrire', 'numero'], t: 'Écrivez-nous à <b>bonjour@hautevibe.fr</b>, appelez le <b>+33 1 23 45 67 89</b>, ou remplissez le formulaire en bas de la page.', b: [{ l: 'Ouvrir le formulaire', need: '' }, MAIL] },
-    zone: { w: 2, k: ['etes ou', 'ou etes', 'ou se trouve', 'ou vous trouver', 'adresse', 'paris', 'ville', 'france', 'distance', 'localise', 'situe', 'bases', 'base', 'bureau'], t: 'Nous sommes basés à <b>Paris</b> et nous travaillons aussi <b>à distance</b>, avec des marques partout.', b: [C] },
-    outils: { k: ['plateforme', 'plateformes', 'outil', 'outils', 'capcut', 'figma', 'webflow', 'snapchat', 'youtube', 'shorts', 'logiciel'], t: 'On travaille sur TikTok, Instagram, Meta Ads, Shopify, WordPress, Webflow, CapCut, Figma et d\'autres.', b: [{ l: 'Voir nos terrains de jeu', go: '#outils' }] },
-    qui: { k: ['qui etes', 'vous etes', 'qui est', 'agence', 'equipe', 'associe', 'associes', 'fondateur', 'histoire', 'propos'], t: '<b>Haute Vibe</b> est une agence de communication à taille humaine : on crée les sites web et les pubs TikTok et Instagram qui font passer votre produit de « jamais vu » à « je le veux ».', b: [{ l: 'Voir ce qu\'on fait', go: '#expertises' }] },
-    exemples: { k: ['exemple', 'exemples', 'realisation', 'realisations', 'portfolio', 'travaux', 'showreel', 'references'], t: 'Le <b>showreel</b> vous donne un aperçu de notre style : sites, pubs TikTok, Instagram et motion design.', b: [{ l: 'Voir le showreel', go: '#showreel' }] }
+  const S = { topic: null, section: null, started: false, last: null };
+  const TOPIC = { site: 'votre site', tiktok: 'votre pub TikTok', instagram: 'vos contenus Instagram', motion: 'votre vidéo' };
+  const NEED = { site: 'Création de site web', tiktok: 'Pub TikTok', instagram: 'Pub Instagram', motion: 'Autre', '360': 'Site + pubs' };
+  const LBL = { devis: 'Combien ça coûte ?', delai: 'Quels délais ?', packs: 'Voir les packs', methode: 'Comment ça se passe ?', brief: 'Décrire mon projet', exemples: 'Voir le showreel', contact: 'Vous contacter', site: 'Un site web', tiktok: 'Une pub TikTok', instagram: 'Instagram', motion: 'Motion design', services: 'Tous vos services', zone: 'Où êtes-vous ?' };
+  const FACE = '<span class="vb-mav" aria-hidden="true"><svg><use href="#vbFace"/></svg></span>';
+
+  /* ---- ce que Vibi sait (uniquement le contenu du site) ---- */
+  const R = {
+    salut: { k: ['bonjour', 'salut', 'hello', 'coucou', 'bonsoir', 'hey', 'slt', 'yo'], a: () => ({ t: 'Bonjour ! Ravi de vous voir. Vous pensez plutôt à un <b>site web</b>, une <b>pub TikTok</b> ou des <b>contenus Instagram</b> ?', f: ['site', 'tiktok', 'instagram'] }) },
+    merci: { k: ['merci', 'parfait', 'genial', 'super', 'top', 'cool', 'nickel'], a: () => ({ t: 'Avec plaisir ! Quand vous êtes prêt, l\'équipe vous répond sous <b>48 h</b> avec une première idée.', b: [{ l: 'Décrire mon projet', q: 'brief' }], f: ['packs', 'exemples'] }) },
+    oui: { k: ['oui', 'ok', 'daccord', 'go', 'yes', 'carrement', 'volontiers', 'allons-y', 'vas-y', 'partant', 'interesse'], a: () => S.topic ? ({ t: `Super ! Dites-m'en un peu plus sur ${TOPIC[S.topic]} : je prépare le formulaire pour vous.`, ui: brief }) : ({ t: 'Avec plaisir ! Par quoi voulez-vous commencer ?', f: ['site', 'tiktok', 'instagram', 'packs'] }) },
+    non: { k: ['non', 'pas maintenant', 'plus tard', 'nan'], a: () => ({ t: 'Pas de souci ! Je reste ici, en bas à droite, si une question vous vient.', f: ['exemples', 'packs'] }) },
+    services: { k: ['service', 'services', 'proposez', 'faites', 'offrez', 'activite', 'metier'], a: () => ({ t: 'On fait passer votre produit de « jamais vu » à « je le veux », avec quatre savoir-faire :', ui: services, f: ['packs', 'devis'] }) },
+    site: { topic: 'site', k: ['site', 'web', 'vitrine', 'boutique', 'ecommerce', 'e-commerce', 'landing', 'internet', 'shopify', 'wordpress', 'refonte', 'webflow'], a: () => ({ t: 'On crée des <b>sites vitrines</b>, des <b>boutiques en ligne</b> et des landing pages : rapides, beaux sur mobile et pensés pour transformer les visites en clients.', b: [{ l: 'Je veux un site', q: 'brief' }, { l: 'Voir les services', go: '#expertises', alt: 1 }], f: ['devis', 'delai', 'packs'] }) },
+    tiktok: { topic: 'tiktok', w: 2, k: ['tiktok', 'tik', 'ugc', 'vertical'], a: () => ({ t: 'Nos <b>pubs TikTok</b> sont des vidéos 9:16 qui accrochent dès la première seconde : script, tournage, montage et sous-titres, prêtes à être sponsorisées.', b: [{ l: 'Je veux une pub TikTok', q: 'brief' }, { l: 'Voir le showreel', go: '#showreel', alt: 1 }], f: ['devis', 'delai', 'packs'] }) },
+    instagram: { topic: 'instagram', w: 2, k: ['instagram', 'insta', 'reel', 'reels', 'story', 'stories', 'carrousel', 'meta', 'facebook'], a: () => ({ t: 'Sur <b>Instagram</b>, on réalise vos Reels, stories et carrousels pour montrer vos produits sous leur meilleur angle et faire revenir vos abonnés.', b: [{ l: 'Je veux des contenus Insta', q: 'brief' }, { l: 'Voir le pack Instagram', go: '#packs', alt: 1 }], f: ['devis', 'delai', 'methode'] }) },
+    motion: { topic: 'motion', k: ['motion', 'animation', 'video', 'packshot', 'logo', 'montage', 'tournage', 'film'], a: () => ({ t: 'Notre studio <b>motion design</b> crée animations, packshots, vidéos produit et logos animés, pour donner une signature reconnaissable à votre marque.', b: [{ l: 'En parler', q: 'brief' }, { l: 'Voir le showreel', go: '#showreel', alt: 1 }], f: ['devis', 'delai'] }) },
+    devis: { w: 2, k: ['devis', 'prix', 'tarif', 'tarifs', 'cout', 'coute', 'combien', 'budget', 'cher', 'payer', 'facture'], a: () => ({ t: S.topic ? `Pour ${TOPIC[S.topic]}, le prix dépend de ce que vous voulez vraiment : chaque projet est <b>chiffré sur mesure</b>. Décrivez-le en deux lignes et on revient vers vous sous <b>48 h</b> avec une première idée et un devis.` : 'Chaque projet est <b>chiffré sur mesure</b>, selon vos besoins. Décrivez-le en deux lignes : on revient vers vous sous <b>48 h</b> avec une première idée et un devis.', b: [{ l: 'Décrire mon projet', q: 'brief' }, { l: 'Voir les packs', q: 'packs', alt: 1 }], f: ['delai', 'methode'] }) },
+    delai: { w: 2, k: ['combien de temps', 'delai', 'delais', 'temps', 'rapide', 'vite', 'quand', 'duree', 'urgent', 'presse'], a: () => ({ t: `${S.topic ? 'Pour ' + TOPIC[S.topic] + ' : ' : ''}un <b>premier concept sous 48 h</b> après notre échange. Ensuite, on vous donne un calendrier clair dès le départ, adapté à votre projet.`, f: ['methode', 'devis', 'brief'] }) },
+    methode: { k: ['methode', 'etape', 'etapes', 'comment ca', 'comment vous', 'fonctionne', 'marche', 'process', 'processus', 'deroule', 'travaillez'], a: () => ({ t: 'Quatre étapes, et vous gardez la main du début à la fin :', ui: steps, b: [{ l: 'Voir sur la page', go: '#methode', alt: 1 }], f: ['delai', 'brief'] }) },
+    packs: { w: 2, k: ['pack', 'packs', 'offre', 'offres', 'formule', 'formules', 'abonnement', 'comparer'], a: () => ({ t: 'Quatre formules claires pour démarrer vite. Faites glisser pour les comparer :', ui: packs, f: ['devis', 'brief'] }) },
+    brief: { w: 3, k: ['decrire', 'projet', 'commencer', 'demarrer', 'lancer', 'formulaire', 'je veux', 'brief'], a: () => ({ t: S.topic ? `Parfait, parlons de ${TOPIC[S.topic]}. Remplissez ces trois lignes : je prépare le formulaire de contact pour vous.` : 'Remplissez ces trois lignes : je prépare le formulaire de contact pour vous, il ne restera qu\'à l\'envoyer.', ui: brief }) },
+    contact: { w: 2, k: ['contact', 'contacter', 'appeler', 'telephone', 'tel', 'mail', 'email', 'rendez', 'rdv', 'joindre', 'parler a', 'numero', 'humain', 'quelqu'], a: () => ({ t: 'Vous pouvez joindre l\'équipe directement :', ui: contact, f: ['brief'] }) },
+    zone: { w: 2, k: ['etes ou', 'ou etes', 'ou se trouve', 'ou vous trouver', 'adresse', 'paris', 'ville', 'france', 'distance', 'localise', 'situe', 'bureau'], a: () => ({ t: 'Nous sommes basés à <b>Paris</b> et nous travaillons aussi <b>à distance</b>, avec des marques partout.', f: ['contact', 'brief'] }) },
+    outils: { k: ['plateforme', 'plateformes', 'outil', 'outils', 'capcut', 'figma', 'snapchat', 'youtube', 'shorts', 'logiciel'], a: () => ({ t: 'On travaille sur TikTok, Instagram, Meta Ads, Shopify, WordPress, Webflow, CapCut, Figma et d\'autres.', b: [{ l: 'Voir nos terrains de jeu', go: '#outils', alt: 1 }], f: ['services'] }) },
+    qui: { k: ['qui etes', 'vous etes qui', 'qui est', 'agence', 'equipe', 'associe', 'associes', 'fondateur', 'histoire', 'a propos'], a: () => ({ t: '<b>Haute Vibe</b> est une agence de communication à taille humaine : on crée les sites web et les pubs TikTok et Instagram qui font passer votre produit de « jamais vu » à « je le veux ».', f: ['services', 'exemples'] }) },
+    exemples: { k: ['exemple', 'exemples', 'realisation', 'realisations', 'portfolio', 'travaux', 'showreel', 'references', 'style'], a: () => ({ t: 'Le <b>showreel</b> vous donne un aperçu de notre style : sites, pubs TikTok, Instagram et motion design.', b: [{ l: 'Voir le showreel', go: '#showreel' }], f: ['services', 'brief'] }) },
+    formats: { k: ['format', 'formats', 'choisir', 'conseil', 'conseillez', 'lequel', 'meilleur'], a: () => ({ t: S.topic ? `Pour ${TOPIC[S.topic]}, on vous conseille le bon format dès le premier échange.` : 'Ça dépend de votre objectif : <b>présenter</b> votre marque (site vitrine), <b>vendre</b> en ligne (boutique), <b>faire découvrir</b> le produit (pub TikTok) ou <b>animer</b> votre communauté (Reels et stories).', b: [{ l: 'Voir les formats', go: '#formats', alt: 1 }], f: ['brief', 'packs'] }) }
   };
-  const norm = x => x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-  const find = q => { const n = norm(q), w = n.split(/[^a-z0-9-]+/).filter(Boolean); let best = null, bs = 0;
-    for (const id in A) { const e = A[id]; let sc = 0; e.k.forEach(k => { if (k.includes(' ') ? n.includes(k) : w.some(x => x === k || (k.length > 4 && x.startsWith(k)))) sc += e.w || 1; }); if (sc > bs) { bs = sc; best = id; } }
+
+  /* ---- contenus riches ---- */
+  function services() { const d = document.createElement('div'); d.className = 'vb-card';
+    [['site', '▭', 'Sites web : vitrines et boutiques'], ['tiktok', '▶', 'Pubs TikTok en 9:16'], ['instagram', '◎', 'Reels, stories et carrousels'], ['motion', '✦', 'Motion design et vidéos']].forEach(([q, i, l]) => { const a = document.createElement('a'); a.href = '#'; a.innerHTML = `<i>${i}</i>${l}`; a.addEventListener('click', e => { e.preventDefault(); ask(q, LBL[q]); }); d.append(a); });
+    return d; }
+  function packs() { const d = document.createElement('div'); d.className = 'vb-packs';
+    [['Vitrine', '#0a6870', 'Votre site, prêt à vendre', 'Site sur mesure, parfait sur mobile, avec formulaire et bases du référencement.', 'site'], ['TikTok', '#832e33', 'Trois pubs qui font parler', 'Trois vidéos 9:16 avec scripts, tournage, montage et sous-titres.', 'tiktok'], ['Instagram', '#a5542a', 'Un mois de contenus', 'Reels, stories et carrousels planifiés pour tout le mois.', 'instagram'], ['360', '#b8860b', 'Site, pubs et lancement', 'Tout pour lancer un produit : le site, les pubs et la diffusion.', '360']].forEach(([n, c, h, p, t]) => {
+      const k = document.createElement('div'); k.className = 'vb-pk'; k.style.setProperty('--c', c); k.innerHTML = `<small>Pack ${n}</small><b>${h}</b><p>${p}</p>`;
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Choisir ce pack'; b.addEventListener('click', () => { S.topic = t === '360' ? null : t; S.need = NEED[t]; say(`Le pack ${n} m'intéresse`, 'me'); reply('brief'); }); k.append(b); d.append(k); });
+    return d; }
+  function steps() { const o = document.createElement('ol'); o.className = 'vb-steps';
+    [['Brief', '#0a6870', 'On plonge dans votre marque et vos objectifs.'], ['Concept', '#e9b018', 'Vous validez chaque idée avant la production.'], ['Production', '#a5542a', 'Développement, tournage, montage, motion.'], ['Lancement', '#832e33', 'Mise en ligne, campagnes et suivi des résultats.']].forEach(([b, c, t]) => { const li = document.createElement('li'); li.style.setProperty('--c', c); li.innerHTML = `<b>${b}</b>${t}`; o.append(li); });
+    return o; }
+  function contact() { const d = document.createElement('div'); d.className = 'vb-card';
+    d.innerHTML = '<a href="mailto:bonjour@hautevibe.fr"><i>✉</i>bonjour@hautevibe.fr</a><a href="tel:+33123456789"><i>☏</i>+33 1 23 45 67 89</a><a href="#contact" data-go><i>✎</i>Le formulaire en bas de page</a>';
+    d.querySelector('[data-go]').addEventListener('click', e => { e.preventDefault(); goTo('#contact'); }); return d; }
+  function brief() { const f = document.createElement('form'); f.className = 'vb-brief'; f.noValidate = true;
+    const opts = ['Création de site web', 'Pub TikTok', 'Pub Instagram', 'Site + pubs', 'Autre'], cur = S.need || (S.topic ? NEED[S.topic] : opts[0]);
+    f.innerHTML = `<input name="n" placeholder="Votre prénom" aria-label="Votre prénom" autocomplete="given-name"><input name="e" type="email" placeholder="Votre e-mail" aria-label="Votre e-mail" autocomplete="email"><select name="b" aria-label="Votre besoin">${opts.map(o => `<option${o === cur ? ' selected' : ''}>${o}</option>`).join('')}</select><textarea name="m" placeholder="Votre produit en deux mots…" aria-label="Votre projet"></textarea><button type="submit">Préparer le formulaire</button>`;
+    f.addEventListener('submit', e => { e.preventDefault(); const v = k => f.elements[k].value.trim(), okE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('e'));
+      f.elements.n.classList.toggle('bad', !v('n')); f.elements.e.classList.toggle('bad', !okE);
+      if (!v('n') || !okE) { (v('n') ? f.elements.e : f.elements.n).focus(); return; }
+      const set = (id, val) => { const el = $id(id); if (el) { el.value = val; el.dispatchEvent(new Event('input', { bubbles: true })); } };
+      set('nom', v('n')); set('email', v('e')); set('besoin', v('b')); if (v('m')) set('message', v('m'));
+      [...f.elements].forEach(x => x.disabled = true);
+      say(`Merci ${v('n').replace(/[<>&]/g, '')} ! J'ai rempli le formulaire de contact pour vous. Il ne reste qu'à <b>vérifier et envoyer</b> : l'équipe vous répond sous 48 h.`, 'bot', { b: [{ l: 'Aller au formulaire', go: '#contact' }] }); mood('happy'); });
+    return f; }
+
+  /* ---- compréhension ---- */
+  const norm = x => x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, ' ');
+  const find = q => { const n = ' ' + norm(q) + ' ', w = n.split(/[^a-z0-9-]+/).filter(Boolean); let best = null, bs = 0;
+    for (const id in R) { const e = R[id]; let sc = 0; e.k.forEach(k => { if (k.includes(' ') ? n.includes(' ' + k) : w.some(x => x === k || (k.length > 4 && x.startsWith(k)))) sc += e.w || 1; }); if (sc && e.topic) { S.topic = e.topic; S.need = NEED[e.topic]; } if (sc > bs) { bs = sc; best = id; } }
+    if (!best && S.topic && /\b(et|ca|cela|aussi|plus|detail|details|encore)\b/.test(n)) return S.topic;
     return best; };
-  const scrollTo = sel => { const el = document.querySelector(sel); if (!el) return; if (small()) close(); el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); };
-  const act = b => {
-    if (b.href) { const a = document.createElement('a'); a.href = b.href; a.textContent = b.l; return a; }
-    const x = document.createElement('button'); x.type = 'button'; x.textContent = b.l;
-    x.addEventListener('click', () => { if (b.go) scrollTo(b.go); else { const sel = document.getElementById('besoin'); if (sel && b.need) sel.value = b.need; scrollTo('#contact'); setTimeout(() => { const n = document.getElementById('nom'); if (n) n.focus({ preventScroll: true }); }, 900); } });
-    return x; };
-  const say = (html, who, acts) => { const m = document.createElement('div'); m.className = 'vb-m ' + who; if (who === 'me') m.textContent = html; else m.innerHTML = html;
-    if (acts && acts.length) { const r = document.createElement('div'); r.className = 'vb-acts'; acts.forEach(b => r.append(act(b))); m.append(r); }
-    log.append(m); log.scrollTop = log.scrollHeight; return m; };
+
+  /* ---- affichage ---- */
+  const goTo = sel => { const el = document.querySelector(sel); if (!el) return; if (small()) close(); el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); if (sel === '#contact') setTimeout(() => { const n = $id('nom'); if (n && !n.value) n.focus({ preventScroll: true }); }, 900); };
+  const act = b => { if (b.href) { const a = document.createElement('a'); a.href = b.href; a.textContent = b.l; if (b.alt) a.className = 'alt'; return a; }
+    const x = document.createElement('button'); x.type = 'button'; x.textContent = b.l; if (b.alt) x.className = 'alt';
+    x.addEventListener('click', () => b.go ? goTo(b.go) : ask(b.q, b.l)); return x; };
+  const toBottom = () => { chat.scrollTo({ top: chat.scrollHeight, behavior: reduced ? 'auto' : 'smooth' }); };
+  function say(html, who, o = {}) {
+    const m = document.createElement('div'); m.className = 'vb-m ' + who;
+    const bub = document.createElement('div'); bub.className = 'vb-bub';
+    if (who === 'me') bub.textContent = html; else { m.innerHTML = FACE; bub.innerHTML = html; }
+    if (o.ui) { bub.classList.add('vb-wide'); bub.append(o.ui()); }
+    if (o.b && o.b.length) { const r = document.createElement('div'); r.className = 'vb-acts'; o.b.forEach(b => r.append(act(b))); bub.append(r); }
+    m.append(bub); chat.append(m);
+    chat.querySelectorAll('.vb-follow').forEach(x => x.remove());
+    if (o.f && o.f.length) { const fl = document.createElement('div'); fl.className = 'vb-follow'; o.f.filter(q => q !== S.last).slice(0, 3).forEach((q, i) => { const c = document.createElement('button'); c.type = 'button'; c.textContent = LBL[q]; c.style.animationDelay = (.15 + i * .08) + 's'; c.addEventListener('click', () => ask(q, LBL[q])); fl.append(c); }); chat.append(fl); }
+    requestAnimationFrame(toBottom); return m; }
   let moodT;
-  const mood = c => { root.classList.remove('happy', 'think'); if (c) root.classList.add(c); clearTimeout(moodT); if (c === 'happy') moodT = setTimeout(() => root.classList.remove('happy'), 2200); };
-  const answer = id => { mood('think'); const d = say('<span class="vb-dots" aria-label="Vibi écrit"><i></i><i></i><i></i></span>', 'bot');
-    setTimeout(() => { d.remove(); const e = A[id];
-      if (e) say(e.t, 'bot', e.b); else say('Bonne question ! Je n\'ai pas encore la réponse ici, mais l\'équipe vous répond sous <b>48 h</b>. Vous pouvez aussi toucher un des boutons juste en dessous.', 'bot', [C, MAIL]);
-      mood('happy'); }, reduced ? 0 : 550 + Math.random() * 450); };
-  let started = false;
-  const open = () => { root.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); tip.classList.remove('show');
-    if (!started) { started = true; say('Bonjour, je suis <b>Vibi</b>, l\'assistant de Haute Vibe ! Posez votre question ou touchez un des boutons juste en dessous.', 'bot'); mood('happy'); }
-    if (!small()) setTimeout(() => input.focus(), 300); };
+  const mood = c => { root.classList.remove('happy', 'think'); if (c) root.classList.add(c); clearTimeout(moodT); if (c === 'happy') moodT = setTimeout(() => root.classList.remove('happy'), 2400); };
+  function reply(id) {
+    mood('think');
+    const t = say('<span class="vb-type"><svg viewBox="0 0 48 20" aria-hidden="true"><path d="M2 11c5-9 8-9 11 0s7 9 11 0 7-9 11 0 7 9 11 0" fill="none" stroke="#0a6870" stroke-width="3" stroke-linecap="round"/></svg>Vibi écrit…</span>', 'bot');
+    setTimeout(() => { t.remove(); const e = R[id];
+      if (e) { if (e.topic) { S.topic = e.topic; S.need = NEED[e.topic]; } S.last = id; const r = e.a(); say(r.t, 'bot', r); }
+      else say(S.topic ? `Bonne question ! Je n'ai pas la réponse exacte sur ${TOPIC[S.topic]}, mais l'équipe vous répond sous <b>48 h</b>.` : 'Bonne question ! Je n\'ai pas la réponse ici, mais l\'équipe vous répond sous <b>48 h</b>. Je peux aussi vous parler de :', 'bot', { b: [{ l: 'Décrire mon projet', q: 'brief' }, { l: 'Écrire un e-mail', href: 'mailto:bonjour@hautevibe.fr', alt: 1 }], f: ['services', 'packs', 'devis'] });
+      mood('happy'); }, reduced ? 0 : 600 + Math.random() * 500); }
+  const toChat = () => { root.classList.add('chat'); $id('vbHome').setAttribute('aria-hidden', 'true'); };
+  const toHome = () => { root.classList.remove('chat'); $id('vbHome').removeAttribute('aria-hidden'); };
+  function ask(id, label) { toChat(); if (label) say(label, 'me'); reply(id); }
+
+  /* ---- contexte de la page : Vibi sait ce que vous regardez ---- */
+  const CTX = {
+    expertises: { tip: 'Vous regardez nos services : je vous aide à choisir ?', l: 'Quel service me correspond ?', q: 'services', name: 'nos services' },
+    packs: { tip: 'Un pack vous tente ? Je vous les compare en 10 secondes.', l: 'Comparer les 4 packs', q: 'packs', name: 'nos packs' },
+    formats: { tip: 'Quel format choisir ? Je vous conseille.', l: 'M\'aider à choisir un format', q: 'formats', name: 'nos formats' },
+    methode: { tip: 'Curieux de savoir comment on travaille ?', l: 'La méthode en 4 étapes', q: 'methode', name: 'notre méthode' },
+    showreel: { tip: 'Envie de ce style pour votre marque ?', l: 'Parler de mon projet', q: 'brief', name: 'le showreel' },
+    contact: { tip: 'Je peux remplir le formulaire avec vous.', l: 'Remplir le formulaire avec Vibi', q: 'brief', name: 'le formulaire' }
+  };
+  const shown = new Set(); let dwell, tipT;
+  const showTip = txt => { if (root.classList.contains('open')) return; tipTxt.textContent = txt; tip.classList.add('show'); root.classList.add('jump'); setTimeout(() => root.classList.remove('jump'), 760); clearTimeout(tipT); tipT = setTimeout(() => tip.classList.remove('show'), 8000); };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const id = e.target.id; S.section = id; updateCtx();
+    clearTimeout(dwell); if (CTX[id] && !shown.has(id) && shown.size < 3) dwell = setTimeout(() => { if (S.section === id) { shown.add(id); showTip(CTX[id].tip); } }, 5000); }), { threshold: .35 });
+  Object.keys(CTX).forEach(id => { const el = $id(id); if (el) io.observe(el); });
+  const hero = $id('hero'); if (hero) new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { S.section = 'hero'; updateCtx(); } }), { threshold: .5 }).observe(hero);
+  function updateCtx() { const c = CTX[S.section]; if (!c) { ctxBtn.hidden = true; return; } ctxBtn.hidden = false; ctxBtn.innerHTML = `<i aria-hidden="true">👀</i><span><small>Vous regardez ${c.name}</small><b>${c.l}</b></span>`; }
+  ctxBtn.addEventListener('click', () => { const c = CTX[S.section]; if (c) ask(c.q, c.l); });
+  const h = new Date().getHours(); $id('vbHi').textContent = (h >= 18 || h < 5 ? 'Bonsoir' : 'Bonjour') + ' 👋';
+
+  /* ---- ouverture / fermeture ---- */
+  const open = () => { root.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); tip.classList.remove('show'); mood('happy'); updateCtx(); if (!small()) setTimeout(() => input.focus(), 350); };
   const close = () => { root.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); };
   btn.addEventListener('click', () => { root.classList.contains('open') ? close() : open(); root.classList.add('jump'); setTimeout(() => root.classList.remove('jump'), 760); });
-  document.getElementById('vbClose').addEventListener('click', () => { close(); btn.focus(); });
-  tip.addEventListener('click', open);
+  $id('vbClose').addEventListener('click', () => { close(); btn.focus(); });
+  $id('vbBack').addEventListener('click', toHome);
+  tip.addEventListener('click', () => { open(); const c = CTX[S.section]; if (c && tipTxt.textContent === c.tip) ask(c.q, c.l); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('open')) { close(); btn.focus(); } });
-  document.getElementById('vbChips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; say(b.textContent, 'me'); answer(b.dataset.q); });
-  form.addEventListener('submit', e => { e.preventDefault(); const q = input.value.trim(); if (!q) return; say(q, 'me'); input.value = ''; answer(find(q)); });
-  setTimeout(() => { if (root.classList.contains('open')) return; tip.classList.add('show'); root.classList.add('jump'); setTimeout(() => root.classList.remove('jump'), 760); setTimeout(() => tip.classList.remove('show'), 9000); }, 4500);
+  $id('vbHome').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (!b) return; const lab = b.querySelector('b') ? b.querySelector('b').textContent : b.firstChild.textContent; ask(b.dataset.q, lab); });
+  form.addEventListener('submit', e => { e.preventDefault(); const q = input.value.trim(); if (!q) return; toChat(); say(q, 'me'); input.value = ''; reply(find(q)); });
+  setTimeout(() => { if (!root.classList.contains('open') && !tip.classList.contains('show')) showTip('Salut ! Un site ou une pub en tête ? Je vous guide 👋'); }, 4500);
 })();
 </script>
+
 </body>
 </html>
