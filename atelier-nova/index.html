@@ -14,17 +14,17 @@
 VOICE   : jeune studio, énergique et précis ; on vend des produits, chaque mouvement sert l'attention.
 IDEA    : la page se comporte comme une pub en tournage : compte, letterbox, timecode, plans, générique.
 PICTURE : plan d'ouverture WebGL aux couleurs de la marque, showreel et boucles en motion design (site, TikTok, Instagram, produit).
-COLOUR  : nuit violette, turquoise #00e1d1 en tête, aqua, lavande, violet, bleu canard, lime en étincelle.
+COLOUR  : nuit violette, turquoise #7bdefe en tête, aqua, lavande, violet, bleu canard, lime en étincelle.
 TYPE    : Anton pour les titres d'affiche, Manrope pour le texte, mono seulement pour le timecode.
 */
-:root{color-scheme:dark;--bg:#0d0614;--bg2:#170c22;--ink:#f2eef7;--mut:#a59cb2;--acc:#00e1d1;--aqua:#77d5d7;--lav:#9a6caa;--pur:#5e0970;--teal:#026a8f;--lime:#7eac01;--line:rgba(242,238,247,.12);--pad:max(5vw,18px);--ease:cubic-bezier(.16,1,.3,1)}
+:root{color-scheme:dark;--plume:'Great Vibes',cursive;--bg:#0f1530;--bg2:#18203f;--ink:#f3f7fb;--mut:#a3acbd;--acc:#7bdefe;--aqua:#a8ebfe;--lav:#979998;--pur:#343c61;--teal:#4f86c6;--lime:#d9d9d9;--line:rgba(243,247,251,.12);--pad:max(5vw,18px);--ease:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
 html{scroll-padding-top:72px}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:.95;text-transform:uppercase}
-h2{font-size:clamp(44px,7vw,112px)}
+h1,h2,h3{font-family:var(--plume);font-weight:400;line-height:1.08;text-transform:none;letter-spacing:0}
+h2{font-size:clamp(54px,8.4vw,136px)}
 .mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
 .band{padding:clamp(80px,12vw,160px) var(--pad)}
 .wrap{max-width:1400px;margin:0 auto}
@@ -44,14 +44,14 @@ h2{font-size:clamp(44px,7vw,112px)}
 
 /* Loader */
 #loader{position:fixed;inset:0;z-index:95;pointer-events:none}
-#loader .bar{position:absolute;left:0;right:0;height:50.5%;background:#06030a;transition:height 1.3s var(--ease)}
+#loader .bar{position:absolute;left:0;right:0;height:50.5%;background:#0a0e20;transition:height 1.3s var(--ease)}
 #loader .top{top:0}#loader .bot{bottom:0}
-#loader .lc{position:absolute;inset:0;display:grid;place-items:center;font-family:Anton,sans-serif;font-size:clamp(80px,18vw,240px);color:var(--acc);transition:opacity .4s}
+#loader .lc{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--plume);font-size:clamp(80px,18vw,240px);color:var(--acc);transition:opacity .4s}
 #loader .lc small{position:absolute;bottom:12vh;font:500 13px "JetBrains Mono",monospace;color:var(--mut)}
 #loader.done .bar{height:0}#loader.done .lc{opacity:0}
 
 /* Nav */
-.nav{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--pad);background:rgba(13,6,20,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:transform .5s var(--ease)}
+.nav{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--pad);background:rgba(15,21,48,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:transform .5s var(--ease)}
 .nav.hide{transform:translateY(-110%)}
 .logo{font-family:Anton,sans-serif;font-size:30px;text-transform:uppercase;display:flex;align-items:center;gap:10px}
 .mk{width:1.5em;height:1em;flex:none;overflow:visible}
@@ -78,7 +78,7 @@ h2{font-size:clamp(44px,7vw,112px)}
 
 .lk{position:relative;display:inline-block;padding:.32em 1.05em 0 0;line-height:1}
 .lv{display:block;font:400 1.45em/1 Anton,sans-serif;letter-spacing:.06em;background:linear-gradient(90deg,var(--acc),var(--lav) 55%,var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lh{position:absolute;left:44%;top:56%;transform:translate(-50%,-50%) rotate(-8deg);font:400 1.3em/1.2 'Great Vibes',cursive;font-style:normal;text-transform:none;white-space:nowrap;color:var(--ink);text-shadow:0 .06em .2em rgba(13,6,20,.85)}
+.lh{position:absolute;left:44%;top:56%;transform:translate(-50%,-50%) rotate(-8deg);font:400 1.3em/1.2 'Great Vibes',cursive;font-style:normal;text-transform:none;white-space:nowrap;color:var(--ink);text-shadow:0 .06em .2em rgba(15,21,48,.85)}
 .lw{position:absolute;right:-.15em;top:-.05em;width:1.05em;height:.7em;animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-.12em) rotate(-6deg)}}
 .links{display:flex;gap:28px;font-size:15px}
@@ -93,29 +93,28 @@ h2{font-size:clamp(44px,7vw,112px)}
 /* Hero */
 .hero{position:relative;height:100svh;min-height:600px;overflow:hidden;display:flex;align-items:flex-end;padding:0 var(--pad) calc(7vh + 48px)}
 #gl{position:absolute;inset:0;width:100%;height:100%}
-#gl.nogl{background:radial-gradient(circle at 70% 35%,#00e1d1 0,#026a8f 25%,#5e0970 55%,#0d0614 80%)}
-.hero::before,.hero::after{content:"";position:absolute;left:0;right:0;height:7vh;background:#06030a;z-index:2}
+#gl.nogl{background:radial-gradient(circle at 70% 35%,#7bdefe 0,#4f86c6 25%,#343c61 55%,#0f1530 80%)}
+.hero::before,.hero::after{content:"";position:absolute;left:0;right:0;height:7vh;background:#0a0e20;z-index:2}
 .hero::before{top:0}.hero::after{bottom:0}
-.hud{position:absolute;z-index:3;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;color:rgba(242,238,247,.75)}
+.hud{position:absolute;z-index:3;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;color:rgba(243,247,251,.75)}
 .hud.b{bottom:calc(7vh + 14px)}
 .rec{display:flex;align-items:center;gap:8px}
 .rec i{width:9px;height:9px;border-radius:50%;background:var(--lime);animation:blink 1.2s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
 .hero-in{position:relative;z-index:3;width:100%}
-.hero h1{font-size:clamp(52px,min(12vw,16vh),190px)}
-.hero h1 .l{display:block;overflow:hidden}
-.hero h1 .l:nth-child(3){padding-top:.14em;margin-top:-.04em}
+.hero h1{font-size:clamp(60px,min(13vw,17vh),210px);line-height:1}
+.hero h1 .l{display:block;overflow:hidden;padding:.14em .25em .12em 0;margin:-.14em 0 -.12em}
 .hero h1 .l span{display:block;transform:translateY(110%);transition:transform 1.4s var(--ease)}
 .hero.in h1 .l span{transform:none}
 .hero.in h1 .l:nth-child(2) span{transition-delay:.12s}
 .hero.in h1 .l:nth-child(3) span{transition-delay:.24s}
 .hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:28px;opacity:0;transform:translateY(20px);transition:opacity 1s .6s,transform 1.2s .6s var(--ease)}
 .hero.in .hero-row{opacity:1;transform:none}
-.hero-row p{max-width:44ch;color:rgba(242,238,247,.85);font-size:18px}
+.hero-row p{max-width:44ch;color:rgba(243,247,251,.85);font-size:18px}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
 
 /* Manifesto */
-.manifesto p{font-family:Anton,sans-serif;text-transform:uppercase;font-size:clamp(34px,5.4vw,84px);line-height:1.02;max-width:20ch}
+.manifesto p{font-family:var(--plume);font-size:clamp(42px,6.2vw,100px);line-height:1.12;max-width:22ch}
 .gs .manifesto .w{opacity:.14}
 .manifesto .w.hl{color:var(--acc)}
 .manifesto .w.hl2{color:var(--lime)}
@@ -126,10 +125,10 @@ h2{font-size:clamp(44px,7vw,112px)}
 .reel-frame:fullscreen{border-radius:0;aspect-ratio:auto}
 #reel{position:absolute;inset:0;width:100%;height:100%}
 .reel-ui{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(12px,2vw,24px);pointer-events:none}
-.reel-ui .row{display:flex;justify-content:space-between;align-items:center;gap:12px;color:rgba(242,238,247,.9)}
-.reel-ui .row.top span{background:rgba(13,6,20,.5);padding:4px 10px;border-radius:999px}
-.reel-ui button{pointer-events:auto;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(13,6,20,.6);backdrop-filter:blur(8px);font-size:14px;font-weight:500}
-.prog{height:3px;background:rgba(242,238,247,.2);margin-top:10px;position:relative;border-radius:3px;overflow:hidden}
+.reel-ui .row{display:flex;justify-content:space-between;align-items:center;gap:12px;color:rgba(243,247,251,.9)}
+.reel-ui .row.top span{background:rgba(15,21,48,.5);padding:4px 10px;border-radius:999px}
+.reel-ui button{pointer-events:auto;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(15,21,48,.6);backdrop-filter:blur(8px);font-size:14px;font-weight:500}
+.prog{height:3px;background:rgba(243,247,251,.2);margin-top:10px;position:relative;border-radius:3px;overflow:hidden}
 .prog i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--acc),var(--lime));width:0}
 .chapters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px;color:var(--mut);font-size:14px}
 .chapters span{border-top:2px solid var(--line);padding-top:10px;transition:color .3s,border-color .3s}
@@ -146,10 +145,10 @@ h2{font-size:clamp(44px,7vw,112px)}
 .pmeta p{color:var(--mut)}
 .tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
 .tags li{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 12px}
-.panel:nth-child(1) .tags li{border-color:rgba(0,225,209,.4)}
-.panel:nth-child(2) .tags li{border-color:rgba(154,108,170,.6)}
-.panel:nth-child(3) .tags li{border-color:rgba(126,172,1,.6)}
-.panel:nth-child(4) .tags li{border-color:rgba(119,213,215,.5)}
+.panel:nth-child(1) .tags li{border-color:rgba(123,222,254,.4)}
+.panel:nth-child(2) .tags li{border-color:rgba(151,153,152,.6)}
+.panel:nth-child(3) .tags li{border-color:rgba(217,217,217,.6)}
+.panel:nth-child(4) .tags li{border-color:rgba(168,235,254,.5)}
 
 /* Galerie */
 
@@ -160,7 +159,7 @@ h2{font-size:clamp(44px,7vw,112px)}
 .prow::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--acc),var(--aqua) 50%,var(--lime));transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--ease);z-index:0}
 .prow:hover::before{transform:scaleY(1)}
 .prow>*{position:relative;z-index:1;transition:transform .6s var(--ease),color .3s}
-.prow .rn{font-family:Anton,sans-serif;text-transform:uppercase;font-size:clamp(34px,5.6vw,88px);line-height:1}
+.prow .rn{font-family:var(--plume);font-size:clamp(42px,6.4vw,100px);line-height:1.15}
 .prow .rc{color:var(--mut)}
 .prow .ry{text-align:right;font-family:"JetBrains Mono",monospace;font-size:14px;color:var(--acc);white-space:nowrap}
 .prow:hover .rn{transform:translateX(24px);color:var(--bg)}
@@ -174,7 +173,7 @@ h2{font-size:clamp(44px,7vw,112px)}
 .ngrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
 .stat{padding:32px 20px 0 0}
 .stat+.stat{border-left:1px solid var(--line);padding-left:20px}
-.stat b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(56px,7vw,110px);line-height:1;white-space:nowrap}
+.stat b{display:block;font-family:var(--plume);font-weight:400;font-size:clamp(56px,7vw,110px);line-height:1;white-space:nowrap}
 .stat:nth-child(1) b{color:var(--acc)}.stat:nth-child(2) b{color:var(--lav)}.stat:nth-child(3) b{color:var(--lime)}.stat:nth-child(4) b{color:var(--aqua)}
 .stat>span{color:var(--mut);font-size:15px}
 .stat b span{font:inherit;color:inherit}
@@ -185,7 +184,7 @@ h2{font-size:clamp(44px,7vw,112px)}
 .rail i{position:absolute;inset:0;background:linear-gradient(90deg,var(--acc),var(--lav),var(--lime));transform-origin:left;transform:scaleX(var(--p));border-radius:3px}
 .step{position:relative}
 .step::before{content:"";position:absolute;top:-38px;left:0;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--line);transition:background .4s,border-color .4s,box-shadow .4s}
-.step.on::before{background:var(--acc);border-color:var(--acc);box-shadow:0 0 0 8px rgba(0,225,209,.15)}
+.step.on::before{background:var(--acc);border-color:var(--acc);box-shadow:0 0 0 8px rgba(123,222,254,.15)}
 .step .sd{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--acc)}
 .step h3{font-size:clamp(30px,3vw,44px);margin:8px 0 10px}
 .step p{color:var(--mut);font-size:15px}
@@ -193,14 +192,14 @@ h2{font-size:clamp(44px,7vw,112px)}
 /* Marquee */
 .mq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0}
 .mq-in{will-change:transform}
-.mq-track{display:inline-flex;white-space:nowrap;gap:56px;animation:mq 30s linear infinite;font-family:Anton,sans-serif;text-transform:uppercase;font-size:clamp(36px,5vw,72px);color:transparent;-webkit-text-stroke:1px rgba(242,238,247,.55)}
+.mq-track{display:inline-flex;white-space:nowrap;gap:56px;animation:mq 30s linear infinite;font-family:var(--plume);font-size:clamp(46px,6vw,86px);color:rgba(243,247,251,.35)}
 .mq-track span::after{content:"●";color:var(--lime);-webkit-text-stroke:0;font-size:.35em;margin-left:56px;vertical-align:middle}
 .mq-track span:nth-child(3n+2)::after{color:var(--acc)}
 .mq-track span:nth-child(3n)::after{color:var(--lav)}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* CTA */
-.cta{position:relative;overflow:hidden;background:linear-gradient(125deg,#00e1d1 0%,#77d5d7 38%,#9a6caa 100%);color:var(--bg)}
+.cta{position:relative;overflow:hidden;background:linear-gradient(125deg,#7bdefe 0%,#a8ebfe 40%,#d9d9d9 100%);color:var(--bg)}
 .cta h2{font-size:clamp(56px,10vw,170px)}
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);margin-top:clamp(40px,6vw,80px)}
 .info{display:grid;gap:8px;align-content:start;font-size:18px;font-weight:500}
@@ -210,7 +209,7 @@ form{display:grid;gap:22px}
 .field{display:grid;gap:6px}
 label{font-size:14px;font-weight:700}
 input,select,textarea{font:inherit;font-size:16px;background:transparent;border:0;border-bottom:1.5px solid var(--bg);padding:10px 0;color:var(--bg);outline:none;border-radius:0;min-height:44px}
-input::placeholder,textarea::placeholder{color:rgba(13,6,20,.55)}
+input::placeholder,textarea::placeholder{color:rgba(15,21,48,.55)}
 input:focus,select:focus,textarea:focus{border-bottom-width:3px}
 .invalid{border-bottom-style:dashed!important;border-bottom-color:#fff!important}
 textarea{resize:vertical;min-height:110px}
@@ -258,7 +257,7 @@ footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
   <div class="bar top"></div><div class="bar bot"></div>
   <div class="lc"><span id="lc">0</span><small>Haute Vibe — on monte le son</small></div>
 </div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="vibe" x1="0" x2="1"><stop offset="0" stop-color="#00e1d1"/><stop offset=".5" stop-color="#9a6caa"/><stop offset="1" stop-color="#7eac01"/></linearGradient></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="vibe" x1="0" x2="1"><stop offset="0" stop-color="#7bdefe"/><stop offset=".5" stop-color="#979998"/><stop offset="1" stop-color="#d9d9d9"/></linearGradient></defs></svg>
 <div class="grain" aria-hidden="true"></div>
 <div class="cursor" id="cur" aria-hidden="true"><span id="curtxt"></span></div>
 
@@ -408,7 +407,7 @@ const hasGS = !!(G && ST);
 if (hasGS) { G.registerPlugin(ST); document.documentElement.classList.add('gs'); }
 $('#yr').textContent = new Date().getFullYear();
 
-const ACC = '#00e1d1', AQUA = '#77d5d7', LAV = '#9a6caa', PUR = '#5e0970', TEAL = '#026a8f', LIME = '#7eac01', INK = '#f2eef7', BK = '#0d0614';
+const ACC = '#7bdefe', AQUA = '#a8ebfe', LAV = '#979998', PUR = '#343c61', TEAL = '#4f86c6', LIME = '#d9d9d9', INK = '#f3f7fb', BK = '#0f1530';
 const cl = x => Math.max(0, Math.min(1, x)), ez = x => 1 - Math.pow(1 - cl(x), 3);
 const tc = t => { const f = Math.floor(t * 24); return [Math.floor(f / 86400), Math.floor(f / 1440) % 60, Math.floor(f / 24) % 60, f % 24].map(v => String(v).padStart(2, '0')).join(':'); };
 
@@ -477,11 +476,11 @@ if (gl) {
   float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
   void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=(gl_FragCoord.xy-.5*r)/r.y;p+=(m-.5)*.25;
   float q=fbm(p*1.5+vec2(t*.04,t*.03));float w=fbm(p*2.1+q*2.2+vec2(-t*.05,t*.04));float f=fbm(p*1.1+w*1.9);
-  vec3 c=mix(vec3(.05,.02,.08),vec3(.37,.04,.44),smoothstep(.28,.6,f));
-  c=mix(c,vec3(.01,.42,.56),smoothstep(.5,.72,f));
-  c=mix(c,vec3(0.,.88,.82),smoothstep(.66,.9,f)*.9);
-  c+=vec3(.49,.67,0.)*pow(smoothstep(.72,1.,w),3.)*.8;
-  vec2 lp=vec2(.75*sin(t*.11),.25+.1*cos(t*.17));c+=vec3(.6,.42,.67)*.3*smoothstep(.95,0.,length(p-lp));
+  vec3 c=mix(vec3(.04,.06,.16),vec3(.20,.24,.40),smoothstep(.28,.6,f));
+  c=mix(c,vec3(.31,.53,.78),smoothstep(.5,.72,f));
+  c=mix(c,vec3(.48,.87,1.),smoothstep(.66,.9,f)*.9);
+  c+=vec3(.85,.85,.85)*pow(smoothstep(.72,1.,w),3.)*.6;
+  vec2 lp=vec2(.75*sin(t*.11),.25+.1*cos(t*.17));c+=vec3(.66,.92,1.)*.25*smoothstep(.95,0.,length(p-lp));
   c*=smoothstep(1.25,.25,length(uv-.5)*1.35);
   c+=(h(gl_FragCoord.xy+fract(t)*91.)-.5)*.05;
   gl_FragColor=vec4(c,1.);}`;
@@ -517,9 +516,9 @@ function vgrad(c, x0, y0, x1, y1, t) { const g = c.createLinearGradient(x0, y0, 
 function shape(c, sh, x, y, z) { c.beginPath(); if (sh === 0) c.arc(x, y, z, 0, 7); else if (sh === 1) rr(c, x - z, y - z, 2 * z, 2 * z, z * .3); else { c.moveTo(x, y - z * 1.15); c.lineTo(x + z * 1.1, y + z * .85); c.lineTo(x - z * 1.1, y + z * .85); c.closePath(); } c.fill(); }
 function poster(c, txt, x, y, s, bg, fg, rad) { c.fillStyle = bg; rr(c, x, y, s, s, rad); c.fill(); c.fillStyle = fg; c.textAlign = 'center'; c.textBaseline = 'middle'; let fs = s * .36; c.font = `${fs}px Anton, Impact, sans-serif`; const w = c.measureText(txt).width; if (w > s * .8) { fs *= s * .8 / w; c.font = `${fs}px Anton, Impact, sans-serif`; } c.fillText(txt, x + s / 2, y + s / 2 + fs * .04); }
 function title(c, W, H, s, u) {
-  const fs = Math.round(H * .095); s = s.toUpperCase();
-  c.font = `${fs}px Anton, Impact, sans-serif`; c.textAlign = 'left'; c.textBaseline = 'middle';
-  const bw = c.measureText(s).width + fs * .9, bh = fs * 1.4, x = W * .05, y = H * .72 - bh;
+  const fs = Math.round(H * .12);
+  c.font = `${fs}px 'Great Vibes', cursive`; c.textAlign = 'left'; c.textBaseline = 'middle';
+  const bw = c.measureText(s).width + fs * .9, bh = fs * 1.5, x = W * .05, y = H * .72 - bh;
   c.fillStyle = BK; c.fillRect(x, y, bw * ez(u * 3.2), bh);
   c.save(); c.beginPath(); c.rect(x, y, bw, bh); c.clip();
   c.fillStyle = INK; c.fillText(s, x + fs * .45, y + bh / 2 + (1 - ez(u * 3.2 - .2)) * bh); c.restore();
@@ -532,14 +531,14 @@ const SCENES = [
     const bw = Math.min(W * .78, H * 1.25), bh = bw * .6, bx = (W - bw) / 2, by = (H - bh) / 2, p = (t * .28) % 1;
     c.fillStyle = 'rgba(0,0,0,.35)'; rr(c, bx + bw * .02, by + bh * .04, bw, bh, bw * .02); c.fill();
     c.fillStyle = INK; rr(c, bx, by, bw, bh, bw * .02); c.fill();
-    c.fillStyle = '#e2dbe9'; rr(c, bx, by, bw, bh * .09, bw * .02); c.fill(); c.fillRect(bx, by + bh * .05, bw, bh * .04);
+    c.fillStyle = '#dde3ec'; rr(c, bx, by, bw, bh * .09, bw * .02); c.fill(); c.fillRect(bx, by + bh * .05, bw, bh * .04);
     [LIME, ACC, LAV].forEach((col, i) => { c.fillStyle = col; c.beginPath(); c.arc(bx + bw * (.03 + i * .03), by + bh * .045, bh * .018, 0, 7); c.fill(); });
     const ix = bx + bw * .05, iw = bw * .9, top = by + bh * .14;
     const k = i => ez(p * 6 - i * .7);
     c.fillStyle = BK; c.fillRect(ix, top, iw * .14 * k(0), bh * .035);
-    for (let i = 0; i < 3; i++) { c.fillStyle = '#b9aec6'; c.fillRect(ix + iw * (.62 + i * .13), top, iw * .09 * k(0), bh * .03); }
+    for (let i = 0; i < 3; i++) { c.fillStyle = '#b5bfd0'; c.fillRect(ix + iw * (.62 + i * .13), top, iw * .09 * k(0), bh * .03); }
     c.fillStyle = BK; c.fillRect(ix, top + bh * .1, iw * .42 * k(1), bh * .07); c.fillRect(ix, top + bh * .2, iw * .32 * k(1.3), bh * .07);
-    c.fillStyle = '#9c90aa'; c.fillRect(ix, top + bh * .31, iw * .38 * k(1.6), bh * .025); c.fillRect(ix, top + bh * .35, iw * .3 * k(1.7), bh * .025);
+    c.fillStyle = '#929db2'; c.fillRect(ix, top + bh * .31, iw * .38 * k(1.6), bh * .025); c.fillRect(ix, top + bh * .35, iw * .3 * k(1.7), bh * .025);
     c.fillStyle = ACC; rr(c, ix, top + bh * .41, iw * .16 * k(2), bh * .07, bh * .035); c.fill();
     const hg = c.createLinearGradient(ix + iw * .5, top, ix + iw, top + bh * .45); hg.addColorStop(0, ACC); hg.addColorStop(.5, LAV); hg.addColorStop(1, LIME);
     c.save(); c.globalAlpha = k(2.4);
@@ -549,7 +548,7 @@ const SCENES = [
       c.fillStyle = INK; c.font = `${Math.round(hh * .22)}px Anton, Impact, sans-serif`; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.fillText('NOUVEAU', hx + hw * .07, hy + hh * .3);
       c.fillStyle = LIME; rr(c, hx + hw * .07, hy + hh * .38, hw * .26, hh * .12, hh * .06); c.fill(); c.fillStyle = BK; c.font = `800 ${Math.round(hh * .075)}px Manrope, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('-30 %', hx + hw * .2, hy + hh * .44); c.restore(); }
     c.restore();
-    for (let i = 0; i < 3; i++) { const kk = k(3 + i * .4), cx0 = ix + i * iw * .34, cy0 = top + bh * .58 + (1 - kk) * bh * .1; c.save(); c.globalAlpha = kk; const cw = iw * .31, chh = bh * .2; c.fillStyle = ['#e9e3f0', '#e4f6f6', '#eef3df'][i]; rr(c, cx0, cy0, cw, chh, bw * .012); c.fill(); c.fillStyle = [LAV, TEAL, LIME][i]; c.save(); c.translate(cx0 + cw * .3, cy0 + chh * .5); c.rotate(t * (i - 1) * .8); shape(c, i, 0, 0, chh * .24 * (1 + .08 * Math.sin(t * 3 + i))); c.restore(); c.fillStyle = BK; c.fillRect(cx0 + cw * .56, cy0 + chh * .3, cw * .3, chh * .1); c.fillStyle = '#9c90aa'; c.fillRect(cx0 + cw * .56, cy0 + chh * .5, cw * .2, chh * .08); c.fillStyle = ACC; c.beginPath(); c.arc(cx0 + cw * .86, cy0 + chh * .74, chh * .1, 0, 7); c.fill(); c.restore(); }
+    for (let i = 0; i < 3; i++) { const kk = k(3 + i * .4), cx0 = ix + i * iw * .34, cy0 = top + bh * .58 + (1 - kk) * bh * .1; c.save(); c.globalAlpha = kk; const cw = iw * .31, chh = bh * .2; c.fillStyle = ['#e3e8f0', '#e2f5fd', '#eceef0'][i]; rr(c, cx0, cy0, cw, chh, bw * .012); c.fill(); c.fillStyle = [LAV, TEAL, LIME][i]; c.save(); c.translate(cx0 + cw * .3, cy0 + chh * .5); c.rotate(t * (i - 1) * .8); shape(c, i, 0, 0, chh * .24 * (1 + .08 * Math.sin(t * 3 + i))); c.restore(); c.fillStyle = BK; c.fillRect(cx0 + cw * .56, cy0 + chh * .3, cw * .3, chh * .1); c.fillStyle = '#929db2'; c.fillRect(cx0 + cw * .56, cy0 + chh * .5, cw * .2, chh * .08); c.fillStyle = ACC; c.beginPath(); c.arc(cx0 + cw * .86, cy0 + chh * .74, chh * .1, 0, 7); c.fill(); c.restore(); }
     { const n = p > .56 ? 1 : 0, bx0 = ix + iw * .985, by0 = top + bh * .015, sc = n && p < .66 ? 1 + .5 * Math.sin((p - .56) / .1 * Math.PI) : 1; c.fillStyle = BK; c.font = `${Math.round(bh * .045)}px sans-serif`; c.strokeStyle = BK; c.lineWidth = Math.max(1.5, bh * .006); c.beginPath(); c.moveTo(bx0 - bh * .06, by0); c.lineTo(bx0 - bh * .05, by0); c.lineTo(bx0 - bh * .04, by0 + bh * .035); c.lineTo(bx0 - bh * .01, by0 + bh * .035); c.lineTo(bx0, by0 + bh * .012); c.lineTo(bx0 - bh * .045, by0 + bh * .012); c.stroke();
       if (n) { c.fillStyle = LIME; c.beginPath(); c.arc(bx0, by0, bh * .018 * sc, 0, 7); c.fill(); c.fillStyle = BK; c.font = `800 ${Math.round(bh * .022 * sc)}px Manrope, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('1', bx0, by0 + 1); } }
     const cxp = ix + iw * .08 + Math.sin(p * Math.PI) * iw * .05, cyp = top + bh * .445 + (1 - ez(p * 3)) * bh * .3;
@@ -568,15 +567,15 @@ const SCENES = [
       const W4 = ['VU', 'SUR', 'TIKTOK'], wi = Math.floor(ph0 * 4), q = (ph0 * 4) % 1;
       c.textAlign = 'center'; c.textBaseline = 'middle';
       W4.forEach((w, j) => { if (j > wi) return; const sc = j === wi ? .6 + .4 * ez(q * 2.5) + .08 * Math.sin(Math.min(1, q * 2.5) * Math.PI) : 1, fs = pw * (j === 2 ? .24 : .26) * sc; c.font = `${fs}px Anton, Impact, sans-serif`; c.fillStyle = j === 2 ? LIME : INK; c.fillText(w, px + pw / 2, py + ph * (.18 + j * .14)); }); }
-    for (let j = 0; j < 3; j++) { const q = ((t * .45) + j / 3) % 1, by1 = py + ph * (.74 - q * .3), bw1 = pw * [.5, .42, .56][j]; c.globalAlpha = Math.min(1, (1 - q) * 3, q * 6); c.fillStyle = 'rgba(242,238,247,.92)'; rr(c, px + pw * .06, by1, bw1, ph * .04, ph * .02); c.fill(); c.fillStyle = [ACC, LAV, LIME][j]; c.beginPath(); c.arc(px + pw * .06 + ph * .02, by1 + ph * .02, ph * .012, 0, 7); c.fill(); c.fillStyle = BK; c.font = `700 ${Math.max(8, Math.round(pw * .038))}px Manrope, sans-serif`; c.textAlign = 'left'; c.fillText(['Je le veux !', 'Lien stp', 'Trop beau 😍'][j], px + pw * .06 + ph * .04, by1 + ph * .021); } c.globalAlpha = 1;
-    const sh = c.createLinearGradient(0, py + ph * .55, 0, py + ph); sh.addColorStop(0, 'rgba(13,6,20,0)'); sh.addColorStop(1, 'rgba(13,6,20,.85)'); c.fillStyle = sh; c.fillRect(px, py + ph * .55, pw, ph * .45);
-    const tp = c.createLinearGradient(0, py, 0, py + ph * .14); tp.addColorStop(0, 'rgba(13,6,20,.6)'); tp.addColorStop(1, 'rgba(13,6,20,0)'); c.fillStyle = tp; c.fillRect(px, py, pw, ph * .14);
+    for (let j = 0; j < 3; j++) { const q = ((t * .45) + j / 3) % 1, by1 = py + ph * (.74 - q * .3), bw1 = pw * [.5, .42, .56][j]; c.globalAlpha = Math.min(1, (1 - q) * 3, q * 6); c.fillStyle = 'rgba(243,247,251,.92)'; rr(c, px + pw * .06, by1, bw1, ph * .04, ph * .02); c.fill(); c.fillStyle = [ACC, LAV, LIME][j]; c.beginPath(); c.arc(px + pw * .06 + ph * .02, by1 + ph * .02, ph * .012, 0, 7); c.fill(); c.fillStyle = BK; c.font = `700 ${Math.max(8, Math.round(pw * .038))}px Manrope, sans-serif`; c.textAlign = 'left'; c.fillText(['Je le veux !', 'Lien stp', 'Trop beau 😍'][j], px + pw * .06 + ph * .04, by1 + ph * .021); } c.globalAlpha = 1;
+    const sh = c.createLinearGradient(0, py + ph * .55, 0, py + ph); sh.addColorStop(0, 'rgba(15,21,48,0)'); sh.addColorStop(1, 'rgba(15,21,48,.85)'); c.fillStyle = sh; c.fillRect(px, py + ph * .55, pw, ph * .45);
+    const tp = c.createLinearGradient(0, py, 0, py + ph * .14); tp.addColorStop(0, 'rgba(15,21,48,.6)'); tp.addColorStop(1, 'rgba(15,21,48,0)'); c.fillStyle = tp; c.fillRect(px, py, pw, ph * .14);
     c.fillStyle = INK; c.font = `700 ${Math.max(10, Math.round(pw * .055))}px Manrope, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('Pour toi', W / 2, py + ph * .06);
-    [0, 1, 2].forEach(i => { const yy = py + ph * (.5 + i * .1), pulse = i === 0 ? 1 + .25 * Math.max(0, Math.sin(t * 5)) : 1; c.fillStyle = 'rgba(242,238,247,.9)'; c.beginPath(); c.arc(px + pw * .88, yy, pw * .045, 0, 7); c.fill(); c.fillStyle = i === 0 ? LIME : PUR; if (i === 0) heart(c, px + pw * .88, yy - pw * .01, pw * .025 * pulse); else { c.beginPath(); c.arc(px + pw * .88, yy, pw * .018, 0, 7); c.fill(); } });
-    c.fillStyle = INK; c.fillRect(px + pw * .06, py + ph * .8, pw * .45, ph * .018); c.fillStyle = 'rgba(242,238,247,.7)'; c.fillRect(px + pw * .06, py + ph * .84, pw * .62, ph * .013); c.fillRect(px + pw * .06, py + ph * .87, pw * .38, ph * .013);
+    [0, 1, 2].forEach(i => { const yy = py + ph * (.5 + i * .1), pulse = i === 0 ? 1 + .25 * Math.max(0, Math.sin(t * 5)) : 1; c.fillStyle = 'rgba(243,247,251,.9)'; c.beginPath(); c.arc(px + pw * .88, yy, pw * .045, 0, 7); c.fill(); c.fillStyle = i === 0 ? LIME : PUR; if (i === 0) heart(c, px + pw * .88, yy - pw * .01, pw * .025 * pulse); else { c.beginPath(); c.arc(px + pw * .88, yy, pw * .018, 0, 7); c.fill(); } });
+    c.fillStyle = INK; c.fillRect(px + pw * .06, py + ph * .8, pw * .45, ph * .018); c.fillStyle = 'rgba(243,247,251,.7)'; c.fillRect(px + pw * .06, py + ph * .84, pw * .62, ph * .013); c.fillRect(px + pw * .06, py + ph * .87, pw * .38, ph * .013);
     c.fillStyle = LIME; rr(c, px + pw * .06, py + ph * .91, pw * .4, ph * .045, ph * .022); c.fill();
     c.fillStyle = BK; c.font = `700 ${Math.max(9, Math.round(pw * .045))}px Manrope, sans-serif`; c.fillText('Acheter', px + pw * .26, py + ph * .932);
-    c.fillStyle = 'rgba(242,238,247,.3)'; c.fillRect(px, py + ph - 4, pw, 4); c.fillStyle = ACC; c.fillRect(px, py + ph - 4, pw * p, 4);
+    c.fillStyle = 'rgba(243,247,251,.3)'; c.fillRect(px, py + ph - 4, pw, 4); c.fillStyle = ACC; c.fillRect(px, py + ph - 4, pw * p, 4);
     c.restore();
     c.strokeStyle = INK; c.lineWidth = Math.max(2, pw * .02); rr(c, px, py, pw, ph, pw * .12); c.stroke();
   } },
@@ -600,13 +599,13 @@ const SCENES = [
   { bg: PUR, word: 'En mouvement', draw(c, W, H, t) {
     const g = c.createRadialGradient(W / 2, H * .45, 0, W / 2, H * .45, Math.max(W, H) * .7); g.addColorStop(0, TEAL); g.addColorStop(.45, PUR); g.addColorStop(1, BK); c.fillStyle = g; c.fillRect(0, 0, W, H);
     const sweep = ((t * .35) % 1.4 - .2) * W; const lg = c.createLinearGradient(sweep - W * .15, 0, sweep + W * .15, 0); lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(.5, 'rgba(255,255,255,.12)'); lg.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = lg; c.fillRect(0, 0, W, H);
-    for (let i = 0; i < 16; i++) { const q = (t * .2 + i / 16) % 1; c.strokeStyle = `rgba(242,238,247,${(1 - q) * .5})`; c.lineWidth = 1.5; c.beginPath(); c.arc(W * (.1 + (i * 53 % 80) / 100), H * (1 - q), Math.max(3, H * .012) * (1 + q), 0, 7); c.stroke(); }
+    for (let i = 0; i < 16; i++) { const q = (t * .2 + i / 16) % 1; c.strokeStyle = `rgba(243,247,251,${(1 - q) * .5})`; c.lineWidth = 1.5; c.beginPath(); c.arc(W * (.1 + (i * 53 % 80) / 100), H * (1 - q), Math.max(3, H * .012) * (1 + q), 0, 7); c.stroke(); }
     wave(c, W * .1, H * .45, W * .8, H * .13, t, Math.max(6, H * .035));
     const cs = Math.min(W * .34, H * .66), per = 3;
     c.save(); c.translate(W / 2, H * .45 + Math.sin(t * 1.4) * H * .02); c.rotate(Math.sin(t * .9) * .05);
     { const m = (t / per) % 1, mm = .5 - .5 * Math.cos(m * Math.PI * 2), rad = cs * (.5 - .32 * mm); c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = cs * .18; c.shadowOffsetY = cs * .06; c.fillStyle = vgrad(c, -cs / 2, -cs / 2, cs / 2, cs / 2, t * 1.5); c.rotate(t * .4);
       if (Math.floor(t / per) % 2) blob(c, 0, 0, cs * .46, t * 1.6, 3); else rr(c, -cs * .42, -cs * .42, cs * .84, cs * .84, rad); c.fill(); c.shadowColor = 'transparent';
-      c.strokeStyle = 'rgba(242,238,247,.85)'; c.lineWidth = Math.max(2, cs * .015); c.beginPath(); c.arc(0, 0, cs * (.18 + .06 * Math.sin(t * 2.4)), 0, 7); c.stroke();
+      c.strokeStyle = 'rgba(243,247,251,.85)'; c.lineWidth = Math.max(2, cs * .015); c.beginPath(); c.arc(0, 0, cs * (.18 + .06 * Math.sin(t * 2.4)), 0, 7); c.stroke();
       c.fillStyle = INK; c.beginPath(); c.arc(0, 0, cs * .05, 0, 7); c.fill(); }
     c.restore();
     const R = Math.min(W, H) * .34;
