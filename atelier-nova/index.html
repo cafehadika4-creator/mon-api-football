@@ -303,6 +303,63 @@ footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
   .grain,.mq-track,.rec i,.wv,.lw{animation:none}
   .hero h1 .l span,.hero-row{transition:none}
 }
+
+/* Vibi, l'assistant */
+.hud.b{padding-right:86px}
+.vb{position:fixed;right:20px;bottom:18px;z-index:85;font-family:Manrope,system-ui,sans-serif;color:var(--ink)}
+.vb-btn{position:relative;display:block;width:70px;height:82px;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 8px 10px rgba(31,71,87,.22));-webkit-tap-highlight-color:transparent}
+.vb-btn svg{width:100%;height:100%;overflow:visible}
+.vb-btn:focus-visible{outline:3px solid var(--acc);outline-offset:4px;border-radius:22px}
+.vb-fig{animation:vbBob 2.6s ease-in-out infinite}
+.vb-sh{transform-box:fill-box;transform-origin:center;animation:vbSh 2.6s ease-in-out infinite}
+.vb-eye{transform-box:fill-box;transform-origin:center;animation:vbBlink 4.6s ease infinite}
+.vb-arm{transform-box:view-box;transform-origin:93px 66px;animation:vbWave 7s ease-in-out infinite}
+.vb-spark{transform-box:fill-box;transform-origin:center;animation:vbTw 2.8s ease-in-out infinite}
+.vb-bar{transform-box:fill-box;transform-origin:left;animation:vbBar 3.2s linear infinite}
+.vb-btn:hover .vb-fig,.vb.jump .vb-fig{animation:vbJump .75s cubic-bezier(.3,1.5,.5,1)}
+.vb-eh,.vb-mo{display:none}
+.vb.happy .vb-eye{display:none}.vb.happy .vb-eh{display:inline}
+.vb.think .vb-mouth{display:none}.vb.think .vb-mo{display:inline}
+@keyframes vbBob{50%{transform:translateY(-3px)}}
+@keyframes vbSh{50%{transform:scaleX(.86);opacity:.1}}
+@keyframes vbBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes vbWave{0%,62%,100%{transform:rotate(0)}66%,74%,82%{transform:rotate(-22deg)}70%,78%{transform:rotate(8deg)}}
+@keyframes vbTw{50%{transform:scale(.55) rotate(40deg);opacity:.5}}
+@keyframes vbBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes vbJump{0%{transform:translateY(0)}35%{transform:translateY(-16px) rotate(-4deg)}65%{transform:translateY(0) scale(1.05,.95)}100%{transform:none}}
+.vb-tip{position:absolute;right:72px;bottom:46px;width:max-content;max-width:230px;padding:11px 15px;border-radius:18px 18px 4px 18px;background:#fffdf9;border:1px solid var(--line);box-shadow:0 14px 34px -10px rgba(31,71,87,.35);font-size:15px;font-weight:600;line-height:1.35;cursor:pointer;opacity:0;transform:translateY(8px) scale(.94);transform-origin:right bottom;pointer-events:none;transition:opacity .35s var(--ease),transform .45s var(--ease)}
+.vb-tip.show{opacity:1;transform:none;pointer-events:auto}
+.vb-panel{position:absolute;right:0;bottom:92px;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 170px));display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:24px;box-shadow:0 30px 70px -20px rgba(31,71,87,.45);overflow:hidden;transform-origin:right bottom;opacity:0;visibility:hidden;transform:translateY(14px) scale(.95);transition:opacity .3s var(--ease),transform .45s var(--ease),visibility 0s .45s}
+.vb.open .vb-panel{opacity:1;visibility:visible;transform:none;transition:opacity .3s var(--ease),transform .45s var(--ease)}
+.vb.open .vb-tip{opacity:0;pointer-events:none}
+.vb-head{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 18px;background:linear-gradient(120deg,#f7d98a,#f4e6c8 70%);border-bottom:1px solid var(--line)}
+.vb-head b{display:block;font:400 22px/1.05 var(--plume);letter-spacing:-.02em}
+.vb-head small{font-size:13px;color:var(--mut)}
+.vb-on{width:9px;height:9px;border-radius:50%;background:#2fa36b;box-shadow:0 0 0 3px rgba(47,163,107,.2);flex:none}
+.vb-x{margin-left:auto;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,253,249,.75);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.vb-x:hover{background:#fff}
+.vb-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.vb-m{max-width:88%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.45;animation:vbIn .4s var(--ease)}
+.vb-m.bot{align-self:flex-start;background:#fffdf9;border:1px solid var(--line);border-bottom-left-radius:5px}
+.vb-m.me{align-self:flex-end;background:var(--acc);color:#fff;border-bottom-right-radius:5px}
+.vb-m b{color:var(--acc)}.vb-m.me b{color:#fff}
+.vb-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.vb-acts a,.vb-acts button{font:600 13px Manrope,sans-serif;padding:7px 12px;border-radius:999px;border:1.5px solid var(--acc);color:var(--acc);background:transparent;cursor:pointer;text-decoration:none;transition:background .25s,color .25s}
+.vb-acts a:hover,.vb-acts button:hover{background:var(--acc);color:#fff}
+.vb-dots{display:inline-flex;gap:4px}.vb-dots i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:vbDot 1s infinite}.vb-dots i:nth-child(2){animation-delay:.15s}.vb-dots i:nth-child(3){animation-delay:.3s}
+@keyframes vbDot{0%,60%,100%{opacity:.25;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+@keyframes vbIn{from{opacity:0;transform:translateY(8px)}}
+.vb-chips{display:flex;gap:6px;overflow-x:auto;padding:10px 14px 4px;border-top:1px solid var(--line);scrollbar-width:none}
+.vb-chips::-webkit-scrollbar{display:none}
+.vb-chips button{flex:none;font:600 13px Manrope,sans-serif;padding:7px 12px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .25s,color .25s}
+.vb-chips button:hover{background:var(--ink);color:#fff}
+.vb-form{display:flex;gap:8px;padding:10px 14px 14px}
+.vb-form input{flex:1;min-width:0;min-height:46px;padding:0 16px;border:1.5px solid var(--ink);border-radius:999px;background:#fffdf9;font-size:15px}
+.vb-form input:focus{border-width:2px;border-bottom-width:2px}
+.vb-form button{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:20px;cursor:pointer}
+.vb-form button:hover{background:var(--pur)}
+@media (max-width:600px){.vb{right:12px;bottom:12px}.vb-btn{width:60px;height:70px}.vb-tip{right:62px;bottom:40px;font-size:14px}.vb-panel{bottom:80px;height:min(540px,calc(100vh - 150px))}}
+@media (prefers-reduced-motion:reduce){.vb-fig,.vb-sh,.vb-eye,.vb-arm,.vb-spark,.vb-bar,.vb-m{animation:none!important}}
 </style>
 </head>
 <body>
@@ -479,6 +536,48 @@ footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
   <div class="legal"><span>© <span id="yr">2026</span> Haute Vibe. Tous droits réservés.</span><span><a href="#">Mentions légales</a> · <a href="#">Confidentialité</a></span></div>
 </footer>
 
+
+<div class="vb" id="vb">
+  <div class="vb-panel" id="vbPanel" role="dialog" aria-modal="false" aria-labelledby="vbTitle">
+    <div class="vb-head"><span class="vb-on" aria-hidden="true"></span><div><b id="vbTitle">Vibi, l'assistant</b><small>Je vous guide dans le site Haute Vibe</small></div><button class="vb-x" id="vbClose" type="button" aria-label="Fermer l'assistant">×</button></div>
+    <div class="vb-log" id="vbLog" aria-live="polite"></div>
+    <div class="vb-chips" id="vbChips">
+      <button type="button" data-q="devis">Demander un devis</button><button type="button" data-q="site">Un site web</button><button type="button" data-q="tiktok">Pub TikTok</button><button type="button" data-q="instagram">Pub Instagram</button><button type="button" data-q="packs">Nos packs</button><button type="button" data-q="delai">Délais</button><button type="button" data-q="methode">Comment ça marche ?</button><button type="button" data-q="contact">Vous contacter</button>
+    </div>
+    <form class="vb-form" id="vbForm" autocomplete="off"><input id="vbIn" type="text" placeholder="Posez votre question…" aria-label="Votre question"><button type="submit" aria-label="Envoyer">→</button></form>
+  </div>
+  <div class="vb-tip" id="vbTip">Salut ! Un site ou une pub en tête ? Je vous guide 👋</div>
+  <button class="vb-btn" id="vbBtn" type="button" aria-expanded="false" aria-controls="vbPanel" aria-label="Ouvrir Vibi, l'assistant de Haute Vibe">
+    <svg viewBox="0 0 120 140" aria-hidden="true">
+      <defs>
+        <linearGradient id="vbBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14808a"/><stop offset="1" stop-color="#1f4757"/></linearGradient>
+        <linearGradient id="vbScr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf2"/><stop offset="1" stop-color="#f7e2b8"/></linearGradient>
+        <linearGradient id="vbShoe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8703f"/><stop offset="1" stop-color="#a5542a"/></linearGradient>
+      </defs>
+      <ellipse class="vb-sh" cx="60" cy="134" rx="25" ry="3.8" fill="#1f4757" opacity=".18"/>
+      <g class="vb-fig">
+        <path d="M49 104 L48 121" stroke="#1f4757" stroke-width="3.6" stroke-linecap="round"/><path d="M71 104 L72 121" stroke="#1f4757" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M48 119.5c-6 0-11 2.5-11 6c0 2.6 3 3.6 7.5 3.6h6c2.6 0 3.5-1.6 3.5-4.2c0-3.2-2-5.4-6-5.4z" fill="url(#vbShoe)" stroke="#1f4757" stroke-width="2"/>
+        <path d="M72 119.5c6 0 11 2.5 11 6c0 2.6-3 3.6-7.5 3.6h-6c-2.6 0-3.5-1.6-3.5-4.2c0-3.2 2-5.4 6-5.4z" fill="url(#vbShoe)" stroke="#1f4757" stroke-width="2"/>
+        <path d="M28 68 Q18 74 17 83" stroke="#1f4757" stroke-width="3.6" stroke-linecap="round" fill="none"/><circle cx="17" cy="86.5" r="5" fill="#fffaf2" stroke="#1f4757" stroke-width="2"/>
+        <g class="vb-arm"><path d="M92 66 Q103 59 105 48" stroke="#1f4757" stroke-width="3.6" stroke-linecap="round" fill="none"/><circle cx="105.5" cy="44.5" r="5" fill="#fffaf2" stroke="#1f4757" stroke-width="2"/></g>
+        <rect x="27" y="12" width="66" height="96" rx="17" fill="url(#vbBody)" stroke="#1f4757" stroke-width="2"/>
+        <rect x="33.5" y="22" width="53" height="76" rx="11" fill="url(#vbScr)"/>
+        <rect x="51" y="15.5" width="18" height="3.6" rx="1.8" fill="#0f2d38"/>
+        <g class="vb-eye"><ellipse cx="49" cy="52" rx="4.6" ry="5.8" fill="#1f4757"/><circle cx="50.6" cy="49.8" r="1.6" fill="#fff"/></g>
+        <g class="vb-eye"><ellipse cx="71" cy="52" rx="4.6" ry="5.8" fill="#1f4757"/><circle cx="72.6" cy="49.8" r="1.6" fill="#fff"/></g>
+        <path class="vb-eh" d="M44 53 Q49 46 54 53 M66 53 Q71 46 76 53" stroke="#1f4757" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+        <ellipse cx="42" cy="63" rx="5" ry="3" fill="#a5542a" opacity=".28"/><ellipse cx="78" cy="63" rx="5" ry="3" fill="#a5542a" opacity=".28"/>
+        <path class="vb-mouth" d="M53 63 Q60 71 67 63" stroke="#1f4757" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+        <ellipse class="vb-mo" cx="60" cy="66" rx="3.6" ry="4.2" fill="#1f4757"/>
+        <rect x="39" y="86" width="42" height="3.4" rx="1.7" fill="#e7d3ae"/><rect class="vb-bar" x="39" y="86" width="42" height="3.4" rx="1.7" fill="#0a6870"/>
+        <path d="M44 78.5c0-2.2 3-2.8 3.9-.6c.9-2.2 3.9-1.6 3.9.6c0 2.3-3.9 4.4-3.9 4.4s-3.9-2.1-3.9-4.4z" fill="#832e33"/>
+        <circle cx="90" cy="15" r="7.5" fill="#e9b018" stroke="#fffaf2" stroke-width="2"/><text x="90" y="18.6" text-anchor="middle" font-size="10" font-weight="800" fill="#1f4757" font-family="Manrope,sans-serif">1</text>
+      </g>
+      <path class="vb-spark" d="M110 18 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#e9b018"/>
+    </svg>
+  </button>
+</div>
 <script src="js/gsap.min.js"></script>
 <script src="js/ScrollTrigger.min.js"></script>
 <script>
@@ -915,6 +1014,64 @@ form.addEventListener('submit', e => {
 });
 form.querySelectorAll('input,textarea').forEach(el => el.addEventListener('input', () => { el.classList.remove('invalid'); el.removeAttribute('aria-invalid'); }));
 }
+</script>
+
+<script>
+/* ---------- Vibi, l'assistant (réponses par mots-clés, sans service externe) ---------- */
+(() => {
+  const root = document.getElementById('vb'); if (!root) return;
+  const btn = document.getElementById('vbBtn'), log = document.getElementById('vbLog'), form = document.getElementById('vbForm'), input = document.getElementById('vbIn'), tip = document.getElementById('vbTip');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, small = () => innerWidth < 600;
+  const C = { l: 'Démarrer mon projet', need: '' }, MAIL = { l: 'Écrire un e-mail', href: 'mailto:bonjour@hautevibe.fr' };
+  const A = {
+    salut: { k: ['bonjour', 'salut', 'hello', 'coucou', 'bonsoir', 'hey', 'slt'], t: 'Bonjour ! Je suis <b>Vibi</b>. Dites-moi ce que vous cherchez : un site, une pub TikTok ou Instagram, nos packs, nos délais…' },
+    merci: { k: ['merci', 'parfait', 'genial', 'super', 'top', 'cool'], t: 'Avec plaisir ! Si vous avez un projet en tête, l\'équipe vous répond sous <b>48 h</b>.', b: [C] },
+    devis: { w: 2, k: ['devis', 'prix', 'tarif', 'cout', 'combien', 'budget', 'cher', 'payer'], t: 'Chaque projet est chiffré <b>sur mesure</b>, selon vos besoins. Décrivez-nous votre projet : on revient vers vous sous <b>48 h</b> avec une première idée et un devis.', b: [C, { l: 'Voir les packs', go: '#packs' }] },
+    site: { k: ['site', 'web', 'vitrine', 'boutique', 'ecommerce', 'e-commerce', 'landing', 'internet', 'shopify', 'wordpress', 'refonte'], t: 'On crée des <b>sites vitrines</b>, des <b>boutiques en ligne</b> et des landing pages : rapides, beaux sur mobile et pensés pour transformer les visites en clients.', b: [{ l: 'Je veux un site', need: 'Création de site web' }, { l: 'Voir les services', go: '#expertises' }] },
+    tiktok: { w: 2, k: ['tiktok', 'tik', 'ugc', 'vertical'], t: 'Nos <b>pubs TikTok</b> sont des vidéos 9:16 qui accrochent dès la première seconde : script, tournage, montage et sous-titres, prêtes à être sponsorisées.', b: [{ l: 'Je veux une pub TikTok', need: 'Pub TikTok' }, { l: 'Voir le showreel', go: '#showreel' }] },
+    instagram: { w: 2, k: ['instagram', 'insta', 'reel', 'reels', 'story', 'stories', 'carrousel', 'meta', 'facebook'], t: 'Sur <b>Instagram</b>, on réalise vos Reels, stories et carrousels pour montrer vos produits sous leur meilleur angle et faire revenir vos abonnés.', b: [{ l: 'Je veux une pub Instagram', need: 'Pub Instagram' }, { l: 'Voir les services', go: '#expertises' }] },
+    motion: { k: ['motion', 'animation', 'video', 'packshot', 'logo', 'montage', 'tournage', 'film'], t: 'Notre studio <b>motion design</b> crée animations, packshots, vidéos produit et logos animés pour donner une signature à votre marque.', b: [{ l: 'En parler', need: 'Autre' }, { l: 'Voir le showreel', go: '#showreel' }] },
+    packs: { w: 2, k: ['pack', 'packs', 'offre', 'offres', 'formule', 'formules', 'abonnement'], t: 'Nous avons 4 packs : <b>Vitrine</b> (votre site prêt à vendre), <b>TikTok</b> (trois pubs qui font parler), <b>Instagram</b> (un mois de contenus) et <b>360</b> (site, pubs et lancement).', b: [{ l: 'Voir les packs', go: '#packs' }, C] },
+    delai: { w: 2, k: ['combien de temps', 'delai', 'delais', 'temps', 'rapide', 'vite', 'quand', 'duree', 'urgent'], t: 'Un <b>premier concept sous 48 h</b> après notre échange. Ensuite, on vous donne un calendrier clair dès le départ, adapté à votre projet.', b: [{ l: 'Voir la méthode', go: '#methode' }, C] },
+    methode: { k: ['methode', 'etape', 'etapes', 'comment', 'fonctionne', 'marche', 'process', 'processus', 'deroule'], t: 'On avance en 4 étapes : <b>Brief</b>, <b>Concept</b> (vous validez chaque idée), <b>Production</b> puis <b>Lancement</b> avec le suivi des résultats.', b: [{ l: 'Voir la méthode', go: '#methode' }] },
+    contact: { w: 2, k: ['contact', 'contacter', 'appeler', 'telephone', 'tel', 'mail', 'email', 'rendez', 'rdv', 'joindre', 'parler', 'ecrire', 'numero'], t: 'Écrivez-nous à <b>bonjour@hautevibe.fr</b>, appelez le <b>+33 1 23 45 67 89</b>, ou remplissez le formulaire en bas de la page.', b: [{ l: 'Ouvrir le formulaire', need: '' }, MAIL] },
+    zone: { w: 2, k: ['etes ou', 'ou etes', 'ou se trouve', 'ou vous trouver', 'adresse', 'paris', 'ville', 'france', 'distance', 'localise', 'situe', 'bases', 'base', 'bureau'], t: 'Nous sommes basés à <b>Paris</b> et nous travaillons aussi <b>à distance</b>, avec des marques partout.', b: [C] },
+    outils: { k: ['plateforme', 'plateformes', 'outil', 'outils', 'capcut', 'figma', 'webflow', 'snapchat', 'youtube', 'shorts', 'logiciel'], t: 'On travaille sur TikTok, Instagram, Meta Ads, Shopify, WordPress, Webflow, CapCut, Figma et d\'autres.', b: [{ l: 'Voir nos terrains de jeu', go: '#outils' }] },
+    qui: { k: ['qui etes', 'vous etes', 'qui est', 'agence', 'equipe', 'associe', 'associes', 'fondateur', 'histoire', 'propos'], t: '<b>Haute Vibe</b> est une agence de communication à taille humaine : on crée les sites web et les pubs TikTok et Instagram qui font passer votre produit de « jamais vu » à « je le veux ».', b: [{ l: 'Voir ce qu\'on fait', go: '#expertises' }] },
+    exemples: { k: ['exemple', 'exemples', 'realisation', 'realisations', 'portfolio', 'travaux', 'showreel', 'references'], t: 'Le <b>showreel</b> vous donne un aperçu de notre style : sites, pubs TikTok, Instagram et motion design.', b: [{ l: 'Voir le showreel', go: '#showreel' }] }
+  };
+  const norm = x => x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const find = q => { const n = norm(q), w = n.split(/[^a-z0-9-]+/).filter(Boolean); let best = null, bs = 0;
+    for (const id in A) { const e = A[id]; let sc = 0; e.k.forEach(k => { if (k.includes(' ') ? n.includes(k) : w.some(x => x === k || (k.length > 4 && x.startsWith(k)))) sc += e.w || 1; }); if (sc > bs) { bs = sc; best = id; } }
+    return best; };
+  const scrollTo = sel => { const el = document.querySelector(sel); if (!el) return; if (small()) close(); el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); };
+  const act = b => {
+    if (b.href) { const a = document.createElement('a'); a.href = b.href; a.textContent = b.l; return a; }
+    const x = document.createElement('button'); x.type = 'button'; x.textContent = b.l;
+    x.addEventListener('click', () => { if (b.go) scrollTo(b.go); else { const sel = document.getElementById('besoin'); if (sel && b.need) sel.value = b.need; scrollTo('#contact'); setTimeout(() => { const n = document.getElementById('nom'); if (n) n.focus({ preventScroll: true }); }, 900); } });
+    return x; };
+  const say = (html, who, acts) => { const m = document.createElement('div'); m.className = 'vb-m ' + who; if (who === 'me') m.textContent = html; else m.innerHTML = html;
+    if (acts && acts.length) { const r = document.createElement('div'); r.className = 'vb-acts'; acts.forEach(b => r.append(act(b))); m.append(r); }
+    log.append(m); log.scrollTop = log.scrollHeight; return m; };
+  let moodT;
+  const mood = c => { root.classList.remove('happy', 'think'); if (c) root.classList.add(c); clearTimeout(moodT); if (c === 'happy') moodT = setTimeout(() => root.classList.remove('happy'), 2200); };
+  const answer = id => { mood('think'); const d = say('<span class="vb-dots" aria-label="Vibi écrit"><i></i><i></i><i></i></span>', 'bot');
+    setTimeout(() => { d.remove(); const e = A[id];
+      if (e) say(e.t, 'bot', e.b); else say('Bonne question ! Je n\'ai pas encore la réponse ici, mais l\'équipe vous répond sous <b>48 h</b>. Vous pouvez aussi toucher un des boutons juste en dessous.', 'bot', [C, MAIL]);
+      mood('happy'); }, reduced ? 0 : 550 + Math.random() * 450); };
+  let started = false;
+  const open = () => { root.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); tip.classList.remove('show');
+    if (!started) { started = true; say('Bonjour, je suis <b>Vibi</b>, l\'assistant de Haute Vibe ! Posez votre question ou touchez un des boutons juste en dessous.', 'bot'); mood('happy'); }
+    if (!small()) setTimeout(() => input.focus(), 300); };
+  const close = () => { root.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); };
+  btn.addEventListener('click', () => { root.classList.contains('open') ? close() : open(); root.classList.add('jump'); setTimeout(() => root.classList.remove('jump'), 760); });
+  document.getElementById('vbClose').addEventListener('click', () => { close(); btn.focus(); });
+  tip.addEventListener('click', open);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('open')) { close(); btn.focus(); } });
+  document.getElementById('vbChips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; say(b.textContent, 'me'); answer(b.dataset.q); });
+  form.addEventListener('submit', e => { e.preventDefault(); const q = input.value.trim(); if (!q) return; say(q, 'me'); input.value = ''; answer(find(q)); });
+  setTimeout(() => { if (root.classList.contains('open')) return; tip.classList.add('show'); root.classList.add('jump'); setTimeout(() => root.classList.remove('jump'), 760); setTimeout(() => tip.classList.remove('show'), 9000); }, 4500);
+})();
 </script>
 </body>
 </html>
