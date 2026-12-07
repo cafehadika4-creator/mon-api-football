@@ -17,7 +17,7 @@ PICTURE : plan d'ouverture WebGL aux couleurs de la marque, showreel et boucles 
 COLOUR  : nuit violette, turquoise #7bdefe en tête, aqua, lavande, violet, bleu canard, lime en étincelle.
 TYPE    : Anton pour les titres d'affiche, Manrope pour le texte, mono seulement pour le timecode.
 */
-:root{color-scheme:light;--plume:'Fraunces',Georgia,serif;--bg:#fbf5ec;--bg2:#f3e9da;--ink:#275465;--mut:#6b7b80;--acc:#0d7c85;--aqua:#e9b018;--lav:#a5542a;--pur:#832e33;--teal:#275465;--lime:#e9b018;--line:rgba(39,84,101,.15);--pad:max(5vw,18px);--ease:cubic-bezier(.16,1,.3,1)}
+:root{color-scheme:light;--plume:'Fraunces',Georgia,serif;--bg:#fbf6ee;--bg2:#f4ead9;--ink:#1f4757;--mut:#586a70;--acc:#0a6870;--aqua:#e9b018;--lav:#a5542a;--pur:#832e33;--teal:#1f4757;--lime:#e9b018;--line:rgba(31,71,87,.15);--pad:max(5vw,18px);--ease:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
 html{scroll-padding-top:72px}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -54,7 +54,7 @@ h2{font-size:clamp(44px,6.6vw,108px)}
 #loader.done .bar{height:0}#loader.done .lc{opacity:0}
 
 /* Nav */
-.nav{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--pad);background:rgba(251,245,236,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:transform .5s var(--ease)}
+.nav{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--pad);background:rgba(251,246,238,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:transform .5s var(--ease)}
 .nav.hide{transform:translateY(-110%)}
 .logo{font-family:Anton,sans-serif;font-size:30px;text-transform:uppercase;display:flex;align-items:center;gap:10px}
 .mk{width:1.5em;height:1em;flex:none;overflow:visible}
@@ -65,7 +65,7 @@ h2{font-size:clamp(44px,6.6vw,108px)}
 .glitch::before,.glitch::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;opacity:0}
 .glitch::before{color:var(--acc);animation:gl1 4.2s steps(1) infinite}
 .glitch::after{color:var(--lime);animation:gl2 4.2s steps(1) infinite}
-.glitch.dark::before{color:var(--pur)}.glitch.dark::after{color:var(--teal)}
+.glitch.dark::before{color:var(--acc)}h2 .glitch{color:var(--pur)}.glitch.dark::after{color:var(--teal)}
 @keyframes gl1{0%,86%,100%{opacity:0;transform:none;clip-path:none}87%{opacity:.9;transform:translate(-6px,2px);clip-path:inset(10% 0 60% 0)}89%{opacity:.9;transform:translate(5px,-2px);clip-path:inset(55% 0 20% 0)}91%{opacity:.9;transform:translate(-3px,0);clip-path:inset(30% 0 45% 0)}93%{opacity:0}}
 @keyframes gl2{0%,86%,100%{opacity:0;transform:none;clip-path:none}88%{opacity:.9;transform:translate(6px,-1px);clip-path:inset(65% 0 5% 0)}90%{opacity:.9;transform:translate(-5px,3px);clip-path:inset(5% 0 70% 0)}92%{opacity:.9;transform:translate(3px,0);clip-path:inset(40% 0 35% 0)}94%{opacity:0}}
 .glitch.jolt{animation:jolt 4.2s steps(1) infinite}
@@ -81,7 +81,7 @@ h2{font-size:clamp(44px,6.6vw,108px)}
 
 .lk{position:relative;display:inline-block;padding:.32em 1.05em 0 0;line-height:1}
 .lv{display:block;font:400 1.45em/1 Anton,sans-serif;letter-spacing:.06em;background:linear-gradient(90deg,var(--acc),var(--lav) 55%,var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lh{position:absolute;left:44%;top:56%;transform:translate(-50%,-50%) rotate(-8deg);font:400 1.3em/1.2 'Great Vibes',cursive;font-style:normal;text-transform:none;white-space:nowrap;color:var(--ink);text-shadow:0 .06em .2em rgba(251,245,236,.9)}
+.lh{position:absolute;left:44%;top:56%;transform:translate(-50%,-50%) rotate(-8deg);font:400 1.3em/1.2 'Great Vibes',cursive;font-style:normal;text-transform:none;white-space:nowrap;color:var(--ink);text-shadow:0 .06em .2em rgba(251,246,238,.9)}
 .lw{position:absolute;right:-.15em;top:-.05em;width:1.05em;height:.7em;animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-.12em) rotate(-6deg)}}
 .links{display:flex;gap:28px;font-size:15px}
@@ -99,7 +99,7 @@ h2{font-size:clamp(44px,6.6vw,108px)}
 #gl.nogl{background:radial-gradient(circle at 70% 35%,#e9b018 0,#f3d48a 30%,#fbf5ec 70%)}
 .hero::before,.hero::after{content:"";position:absolute;left:0;right:0;height:7vh;background:var(--bg2);z-index:2}
 .hero::before{top:0}.hero::after{bottom:0}
-.hud{position:absolute;z-index:3;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;color:rgba(39,84,101,.75)}
+.hud{position:absolute;z-index:3;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;color:rgba(31,71,87,.75)}
 .hud.b{bottom:calc(7vh + 14px)}
 .rec{display:flex;align-items:center;gap:8px}
 .rec i{width:9px;height:9px;border-radius:50%;background:var(--lime);animation:blink 1.2s steps(2) infinite}
@@ -113,7 +113,7 @@ h2{font-size:clamp(44px,6.6vw,108px)}
 .hero.in h1 .l:nth-child(3) span{transition-delay:.24s}
 .hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:28px;opacity:0;transform:translateY(20px);transition:opacity 1s .6s,transform 1.2s .6s var(--ease)}
 .hero.in .hero-row{opacity:1;transform:none}
-.hero-row p{max-width:44ch;color:rgba(39,84,101,.85);font-size:18px}
+.hero-row p{max-width:44ch;color:rgba(31,71,87,.85);font-size:18px}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
 
 /* Manifesto */
@@ -195,14 +195,14 @@ h2{font-size:clamp(44px,6.6vw,108px)}
 /* Marquee */
 .mq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0}
 .mq-in{will-change:transform}
-.mq-track{display:inline-flex;white-space:nowrap;gap:56px;animation:mq 30s linear infinite;font-family:var(--plume);font-style:italic;font-weight:330;font-size:clamp(38px,4.8vw,70px);color:rgba(39,84,101,.35)}
+.mq-track{display:inline-flex;white-space:nowrap;gap:56px;animation:mq 30s linear infinite;font-family:var(--plume);font-style:italic;font-weight:330;font-size:clamp(38px,4.8vw,70px);color:rgba(31,71,87,.35)}
 .mq-track span::after{content:"●";color:var(--lime);-webkit-text-stroke:0;font-size:.35em;margin-left:56px;vertical-align:middle}
 .mq-track span:nth-child(3n+2)::after{color:var(--acc)}
 .mq-track span:nth-child(3n)::after{color:var(--lav)}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* CTA */
-.cta{position:relative;overflow:hidden;background:linear-gradient(125deg,#e9b018 0%,#efc56a 45%,#f3dcc0 100%);color:var(--ink)}
+.cta{position:relative;overflow:hidden;background:linear-gradient(125deg,#f7d98a 0%,#f4e6c8 50%,#f9efe2 100%);color:var(--ink)}
 .cta h2{font-size:clamp(56px,10vw,170px)}
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);margin-top:clamp(40px,6vw,80px)}
 .info{display:grid;gap:8px;align-content:start;font-size:18px;font-weight:500}
@@ -212,7 +212,7 @@ form{display:grid;gap:22px}
 .field{display:grid;gap:6px}
 label{font-size:14px;font-weight:700}
 input,select,textarea{font:inherit;font-size:16px;background:transparent;border:0;border-bottom:1.5px solid var(--ink);padding:10px 0;color:var(--ink);outline:none;border-radius:0;min-height:44px}
-input::placeholder,textarea::placeholder{color:rgba(39,84,101,.6)}
+input::placeholder,textarea::placeholder{color:rgba(31,71,87,.6)}
 input:focus,select:focus,textarea:focus{border-bottom-width:3px}
 .invalid{border-bottom-style:dashed!important;border-bottom-color:#fff!important}
 textarea{resize:vertical;min-height:110px}
@@ -410,7 +410,7 @@ const hasGS = !!(G && ST);
 if (hasGS) { G.registerPlugin(ST); document.documentElement.classList.add('gs'); }
 $('#yr').textContent = new Date().getFullYear();
 
-const ACC = '#0d7c85', AQUA = '#e9b018', LAV = '#a5542a', PUR = '#832e33', TEAL = '#275465', LIME = '#e9b018', INK = '#fffaf2', BK = '#275465';
+const ACC = '#0d7c85', AQUA = '#e9b018', LAV = '#a5542a', PUR = '#832e33', TEAL = '#1f4757', LIME = '#e9b018', INK = '#fffaf2', BK = '#1f4757';
 const cl = x => Math.max(0, Math.min(1, x)), ez = x => 1 - Math.pow(1 - cl(x), 3);
 const tc = t => { const f = Math.floor(t * 24); return [Math.floor(f / 86400), Math.floor(f / 1440) % 60, Math.floor(f / 24) % 60, f % 24].map(v => String(v).padStart(2, '0')).join(':'); };
 
