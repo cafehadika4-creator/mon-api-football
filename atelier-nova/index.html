@@ -345,9 +345,9 @@ footer{padding:48px var(--pad) 36px;color:var(--mut);font-size:14px}
     </div>
   </section>
 
-  <section class="giant" id="succes">
-    <canvas id="gt" role="img" aria-label="Votre succès"></canvas>
-    <p class="giant-cap">Chaque image, chaque mot, chaque seconde travaille pour une seule chose : faire grandir votre marque.</p>
+  <section class="giant" id="vibrer">
+    <canvas id="gt" role="img" aria-label="Faites vibrer votre marque"></canvas>
+    <p class="giant-cap">Chaque image, chaque mot, chaque seconde est pensé pour faire vibrer votre marque auprès de vos futurs clients.</p>
   </section>
 
   <section class="reel" id="showreel">
@@ -783,7 +783,7 @@ const drawGiant = t => {
   for (let i = 0; i < 14; i++) { const row = i % 3, sp = W * .19, x = ((i * sp + (row === 1 ? -1 : 1) * t * W * .05) % (sp * 14) + sp * 14) % (sp * 14) - sp, y = H * (.06 + row * .33);
     c.save(); c.translate(x + ps / 2, y + ps / 2); c.rotate(Math.sin(t + i) * .12); poster(c, words[i % words.length], -ps / 2, -ps / 2, ps, cols[i % 5], cols[i % 5] === LIME ? BK : INK, ps * .14); c.restore(); }
   const sw = ((t * .3) % 1.6 - .3) * W, lg = c.createLinearGradient(sw - W * .12, 0, sw + W * .12, 0); lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(.5, 'rgba(255,255,255,.35)'); lg.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = lg; c.fillRect(0, 0, W, H);
-  const m = gmc; m.clearRect(0, 0, W, H); const l1 = 'Votre', l2 = 'succès', narrow = W < H * 1.4;
+  const m = gmc; m.clearRect(0, 0, W, H); const l1 = 'Faites', l2 = 'vibrer.', narrow = W < H * 1.4;
   let fs = H * .5; m.font = `700 ${fs}px Fraunces, Georgia, serif`; const w1 = m.measureText(l1).width; m.font = `italic 700 ${fs}px Fraunces, Georgia, serif`; const w2 = m.measureText(l2).width;
   const ind = narrow ? 0 : W * .14, k = Math.min(1, (W * .97) / Math.max(w1, w2 + ind)); fs *= k;
   m.fillStyle = '#000'; m.textBaseline = 'alphabetic'; m.textAlign = 'left';
@@ -880,7 +880,7 @@ if (hasGS && !reduced) {
   G.fromTo('#reelFrame', { clipPath: 'inset(8% 12% 8% 12% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 18px)', ease: 'none', scrollTrigger: { trigger: '#showreel', start: 'top 95%', end: 'top 25%', scrub: true } });
   ST.create({ trigger: '#steps', start: 'top 80%', end: 'bottom 45%', scrub: true, onUpdate: self => setP(self.progress) });
   const mm = G.matchMedia();
-  G.fromTo('#gt', { scale: .78, opacity: .4 }, { scale: 1, opacity: 1, ease: 'none', scrollTrigger: { trigger: '#succes', start: 'top bottom', end: 'center 60%', scrub: true } });
+  G.fromTo('#gt', { scale: .78, opacity: .4 }, { scale: 1, opacity: 1, ease: 'none', scrollTrigger: { trigger: '#vibrer', start: 'top bottom', end: 'center 60%', scrub: true } });
   G.from('.tile', { y: 80, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '.bento', start: 'top 85%' } });
   mm.add('(min-width: 901px)', () => {
     $$('.card').forEach((cd, i) => { const r = parseFloat(cd.style.getPropertyValue('--r')) || 0;
