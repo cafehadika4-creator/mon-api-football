@@ -235,7 +235,7 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13px}
         <span class="line"><span class="gold">Touzani</span></span>
       </h1>
       <div class="role"><span class="typed" id="typed"></span><span class="caret"></span></div>
-      <p class="lead">29 ans à ouvrir des marchés, sécuriser des cahiers des charges et transformer la prescription en chiffre d'affaires — du BTP à l'hôtellerie 5 étoiles. Basé à Casablanca, Maroc.</p>
+      <p class="lead">29 ans à ouvrir des marchés, sécuriser des cahiers des charges et transformer la prescription en chiffre d'affaires — près d'1 milliard de DH réalisés, du BTP à l'hôtellerie 5 étoiles. Basé à Casablanca, Maroc.</p>
       <div class="cta">
         <a class="btn btn-gold magnetic" href="#contact">Me contacter
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
@@ -247,7 +247,7 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13px}
       <div class="ring r2"></div><div class="ring"></div>
       <img src="photo.png" alt="Portrait d'Abdelhamid Touzani">
       <div class="chip c1"><b>29 ans</b>d'expérience B2B</div>
-      <div class="chip c2"><b>400 MDH</b>CA développé</div>
+      <div class="chip c2"><b>≈ 1 Md DH</b>de CA en 29 ans</div>
     </div>
   </div>
   <div class="scroll-hint">Défiler<i></i></div>
@@ -264,7 +264,7 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13px}
       <span class="eyebrow reveal">Impact mesurable</span>
       <h2 class="h2 reveal d1">Des résultats qui <em>parlent d'eux-mêmes</em>.</h2>
       <div class="stats">
-        <div class="stat reveal"><div class="num"><span data-count="29">0</span><small>ans</small></div><p>d'expérience en développement commercial B2B depuis 1997</p></div>
+        <div class="stat reveal"><div class="num"><small style="margin:0 4px 0 0">≈</small><span data-count="1000">0</span><small>MDH</small></div><p>près d'1 milliard de DH de chiffre d'affaires réalisé en 29 ans de carrière</p></div>
         <div class="stat reveal d1"><div class="num"><span data-count="400">0</span><small>MDH</small></div><p>de chiffre d'affaires développé en ~6 ans chez Comarbois</p></div>
         <div class="stat reveal d2"><div class="num"><span data-count="300">0</span><small>+</small></div><p>nouveaux clients ouverts et développés</p></div>
         <div class="stat reveal d3"><div class="num"><span data-count="2">0</span><small>MDH</small></div><p>générés seul en 3 mois — 15 clients ouverts chez Woodmat</p></div>
@@ -508,8 +508,8 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13px}
   // Reveal + counters + language bars + timeline nodes
   const count = n => {
     const end = +n.dataset.count, dur = 1800, t0 = performance.now();
-    const step = t => { const p = Math.min((t - t0) / dur, 1); n.textContent = Math.round(end * (1 - Math.pow(1 - p, 4))); if (p < 1) requestAnimationFrame(step); };
-    reduce ? n.textContent = end : requestAnimationFrame(step);
+    const step = t => { const p = Math.min((t - t0) / dur, 1); n.textContent = Math.round(end * (1 - Math.pow(1 - p, 4))).toLocaleString('fr-FR'); if (p < 1) requestAnimationFrame(step); };
+    reduce ? n.textContent = end.toLocaleString('fr-FR') : requestAnimationFrame(step);
   };
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
